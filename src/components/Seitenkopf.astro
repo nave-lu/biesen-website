@@ -16,8 +16,10 @@ interface Props {
   intro?: string;
   introHtml?: Record<string, string>;
   icon?: IconName;
+  /** dünne Überzeile über der Überschrift (wie „Lumière sur“ bei Krombach) */
+  eyebrow?: string;
 }
-const { pfadLabel, pfad, h1, intro, introHtml = {}, icon, farbe } = Astro.props;
+const { pfadLabel, pfad, h1, intro, introHtml = {}, icon, farbe, eyebrow } = Astro.props;
 ---
 <div class:list={['raster', 'seitenkopf', farbe && `farbe--${farbe}`]}>
   <div class="seitenkopf__inhalt">
@@ -37,6 +39,7 @@ const { pfadLabel, pfad, h1, intro, introHtml = {}, icon, farbe } = Astro.props;
       </ol>
     </nav>
     {icon && <span class="symbol symbol--gross seitenkopf__symbol" aria-hidden="true"><Icon name={icon} size={32} /></span>}
+    {eyebrow && <p class="eyebrow seitenkopf__eyebrow">{eyebrow}</p>}
     <h1>{h1}</h1>
     {intro && <p class="lead" set:html={rich(intro, introHtml)} />}
     <slot />

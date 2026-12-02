@@ -1,0 +1,1427 @@
+/*
+ * Startseite mit den Kabeln, Projekt-Check und Jobs (Dezember 2026, zweite Runde).
+ * Letzte Ebene nach global.css, feinschliff.css und handwerk.css (src/layouts/Base.astro).
+ */
+
+@layer components {
+  /* ------------------------------------------------------------------
+     Hero in Nachtblau (src/views/Home.astro)
+     In fünf Sekunden: Elektriker, wo, was, wie anfragen. Darunter die fünf Leistungen, in die
+     von oben die Kabel laufen (src/scripts/kabel.ts).
+  ------------------------------------------------------------------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: 36px 24px;
+    background-color: var(--color-nacht);
+    background-image:
+      radial-gradient(1100px 520px at 88% -12%, rgb(0 112 192 / 0.34), transparent 64%),
+      linear-gradient(180deg, #0d2547 0%, var(--color-nacht) 55%, var(--color-nacht-tief) 100%);
+    color: var(--color-mound);
+  }
+
+  /* Feines Raster wie auf einem Elektroplan, nach unten hin auslaufend */
+  .hero::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 75%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 75%, transparent 100%);
+  }
+
+  .kabel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hero__inhalt {
+    position: relative;
+    z-index: 2;
+    container-type: inline-size;
+  }
+
+  .hero__fakten {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 0;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    color: var(--color-mound);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hero__fakten li + li::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 12px;
+    background: var(--color-bletz-giel);
+    vertical-align: 0.12em;
+    transform: rotate(45deg);
+  }
+
+  .hero__titel {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-wrap: initial;
+  }
+
+  .hero__vor,
+  .hero__nach {
+    display: block;
+    font-weight: 350;
+    font-size: clamp(1.125rem, 0.85rem + 1.3vw, 2rem);
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+  }
+
+  /* Das eine Wort: so groß, dass „ELECTRICIAN“ gerade in die Spalte passt (8,8 em bei 800) */
+  .hero__wort {
+    display: block;
+    margin-block: 0.04em 0.08em;
+    color: var(--color-bletz-giel);
+    font-weight: 800;
+    font-size: min(11cqi, 6.25rem);
+    letter-spacing: 0;
+    line-height: 0.98;
+    hyphens: manual;
+  }
+
+  .hero__lead {
+    max-width: 36rem;
+    margin-top: 22px;
+    color: #dce5f0;
+    font-size: var(--lead);
+    line-height: 1.5;
+  }
+
+  .hero__aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  /* Die fünf Leistungen */
+  .wahl {
+    position: relative;
+    z-index: 0;
+    margin-top: 40px;
+  }
+
+  .hero.hat-kabel .wahl {
+    margin-top: 88px;
+  }
+
+  .wahl__liste {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kachel:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .kachel__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    min-height: 60px;
+    padding: 12px 14px;
+    border-radius: var(--radius-karte);
+    background: #ffffff;
+    color: var(--color-nuecht);
+    text-decoration: none;
+    transition: background-color 200ms ease;
+  }
+
+  .kachel__link:hover {
+    background: var(--color-bletz-giel);
+    color: var(--color-nuecht);
+  }
+
+  .kachel__link:focus-visible {
+    outline-color: var(--color-bletz-giel);
+    outline-offset: 3px;
+  }
+
+  .kachel__symbol {
+    display: inline-flex;
+    flex: none;
+    color: var(--color-text-blau);
+  }
+
+  .kachel__link:hover .kachel__symbol {
+    color: var(--color-nuecht);
+  }
+
+  .kachel__name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  .kachel__pfeil {
+    display: none;
+  }
+
+  /* Tablet: drei und zwei Kacheln */
+  @media (min-width: 40rem) {
+    .wahl__liste {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .kachel {
+      grid-column: span 2;
+    }
+
+    .kachel:nth-child(n + 4),
+    .kachel:last-child {
+      grid-column: span 3;
+    }
+  }
+
+  /* Ab 1024 px: fünf Kacheln in einer Reihe, die Kabel kommen von oben */
+  @media (min-width: 64rem) {
+    .hero {
+      padding-block: 48px 40px;
+    }
+
+    .hero__inhalt {
+      max-width: 74%;
+    }
+
+    .hero.hat-kabel .wahl {
+      margin-top: 112px;
+    }
+
+    .wahl__liste {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kachel,
+    .kachel:nth-child(n + 4),
+    .kachel:last-child {
+      grid-column: auto;
+    }
+
+    .kachel__link {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 112px;
+      padding: 22px 18px 18px;
+    }
+
+    .kachel__name {
+      font-size: 1.0625rem;
+    }
+
+    .kachel__pfeil {
+      display: inline-flex;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      color: var(--color-leiendaach);
+      transition: transform 220ms var(--sanft);
+    }
+
+    .kachel__link:hover .kachel__pfeil {
+      color: var(--color-nuecht);
+      transform: translate(2px, -2px);
+    }
+  }
+
+  /* Bildschirme mit wenig Höhe (Laptops): kompakter, damit die Leistungen im ersten Bild stehen */
+  @media (min-width: 64rem) and (max-height: 820px) {
+    .hero {
+      padding-block: 30px 28px;
+    }
+
+    .hero__fakten {
+      margin-bottom: 14px;
+    }
+
+    .hero__wort {
+      font-size: min(11cqi, 4.5rem);
+    }
+
+    .hero__vor,
+    .hero__nach {
+      font-size: clamp(1.125rem, 0.6rem + 1vw, 1.5rem);
+    }
+
+    .hero__lead {
+      margin-top: 14px;
+    }
+
+    .hero__aktionen {
+      margin-top: 18px;
+    }
+
+    .hero.hat-kabel .wahl {
+      margin-top: 100px;
+    }
+
+    .kachel__link {
+      min-height: 96px;
+      gap: 12px;
+      padding-block: 18px 14px;
+    }
+  }
+
+  /* Schmale Handys: etwas enger, damit alle fünf Leistungen im ersten Bild stehen */
+  @media (max-width: 29.999rem) {
+    .hero {
+      padding-block: 24px 20px;
+    }
+
+    .hero__fakten {
+      margin-bottom: 12px;
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* „Familienbetrieb“ steht mobil nicht in der Zeile (Leute und Ort reichen) */
+    .hero__fakten li:first-child {
+      display: none;
+    }
+
+    .hero__fakten li:nth-child(2)::before {
+      display: none;
+    }
+
+    .hero__lead {
+      margin-top: 14px;
+      font-size: 1.0625rem;
+    }
+
+    .hero__aktionen {
+      margin-top: 18px;
+      gap: 8px;
+    }
+
+    .hero__aktionen {
+      flex-wrap: nowrap;
+    }
+
+    .hero__aktionen .knopf {
+      min-height: 52px;
+      padding: 12px 14px;
+      gap: 6px;
+      font-size: 0.9375rem;
+    }
+
+    .hero__aktionen .knopf--giel {
+      flex: 1 1 auto;
+    }
+
+    .hero__aktionen .knopf--giel svg {
+      display: none;
+    }
+
+    .hero.hat-kabel .wahl {
+      margin-top: 70px;
+    }
+
+    .kachel__link {
+      min-height: 52px;
+      padding: 9px 11px;
+      gap: 9px;
+    }
+
+    .kachel__name {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* ---- Kabel (SVG aus src/scripts/kabel.ts) ---- */
+  .kabel path {
+    fill: none;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+  }
+
+  .kabel__schatten path {
+    stroke: rgb(2 8 18 / 0.5);
+  }
+
+  .ader__glimm {
+    stroke: var(--color-bletz-giel);
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  .ader.ist-an .ader__glimm {
+    opacity: 0.3;
+  }
+
+  .ader__glanz {
+    stroke: rgb(255 255 255 / 0.32);
+  }
+
+  .kabel .ader__puls,
+  .kabel .ader__puls-schein {
+    stroke-linecap: round;
+  }
+
+  .ader__puls-schein {
+    stroke: rgb(255 210 63 / 0.38);
+  }
+
+  .ader__puls {
+    stroke: #fff8d4;
+  }
+
+  .kabel__schellen rect {
+    fill: #e9eef4;
+    stroke: #8d9aaa;
+    stroke-width: 1;
+  }
+
+  .schelle__nagel {
+    fill: #5d6a7a;
+  }
+
+  .klemme__koerper {
+    fill: #e4e9ef;
+    stroke: #8794a3;
+    stroke-width: 1;
+  }
+
+  .klemme__schraube {
+    fill: #c6cdd6;
+    stroke: #6e7b8a;
+    stroke-width: 1;
+  }
+
+  .kabel .klemme__schlitz {
+    stroke: #4a5665;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .klemme__led {
+    fill: #3a4656;
+  }
+
+  .klemme__an,
+  .klemme__blink {
+    fill: #ffd23f;
+    opacity: 0;
+  }
+
+  .klemme__an {
+    transition: opacity 200ms ease;
+  }
+
+  .klemme.ist-an .klemme__an {
+    opacity: 1;
+  }
+
+  /* ------------------------------------------------------------------
+     Leistungen als Fotokarten (Startseite)
+  ------------------------------------------------------------------- */
+  .sektion__kopf--zeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 40px;
+    max-width: none;
+  }
+
+  .sektion__kopf--zeile > div {
+    max-width: 48rem;
+  }
+
+  .leistungskarten {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .leistungskarten {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .leistungskarte:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .leistungskarten {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 48px 24px;
+    }
+
+    .leistungskarte,
+    .leistungskarte:last-child {
+      grid-column: span 2;
+    }
+
+    .leistungskarte:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+
+  .leistungskarte__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .leistungskarte__bild {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-karte);
+    background: var(--color-himmel);
+  }
+
+  @media (min-width: 64rem) {
+    .leistungskarte:nth-child(-n + 2) .leistungskarte__bild {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  .leistungskarte__bild picture,
+  .leistungskarte__bild img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .leistungskarte__bild img {
+    object-fit: cover;
+    transition: scale 700ms var(--sanft);
+  }
+
+  /* Beim Überfahren: gelber Ton über dem Foto, wie bei Krombach */
+  .leistungskarte__bild::after,
+  .stellenkarte__bild::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-bletz-giel);
+    mix-blend-mode: multiply;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .leistungskarte__link:hover .leistungskarte__bild::after,
+  .stellenkarte__link:hover .stellenkarte__bild::after {
+    opacity: 0.6;
+  }
+
+  .leistungskarte__link:hover .leistungskarte__bild img,
+  .stellenkarte__link:hover .stellenkarte__bild img {
+    scale: 1.04;
+  }
+
+  .leistungskarte__pfeil,
+  .stellenkarte__pfeil {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-bottom-left-radius: var(--radius-karte);
+    background: var(--color-bletz-giel);
+    color: var(--color-nuecht);
+  }
+
+  .leistungskarte__pfeil svg,
+  .stellenkarte__pfeil svg {
+    transition: transform 240ms var(--sanft);
+  }
+
+  .leistungskarte__link:hover .leistungskarte__pfeil svg,
+  .stellenkarte__link:hover .stellenkarte__pfeil svg {
+    transform: translate(3px, -3px);
+  }
+
+  .leistungskarte__hinweis {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 1;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgb(11 31 58 / 0.78);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .leistungskarte__text {
+    display: grid;
+    gap: 6px;
+    padding-top: 18px;
+  }
+
+  .leistungskarte__nr {
+    color: var(--color-leiendaach);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .leistungskarte__titel {
+    color: var(--color-nuecht);
+    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    hyphens: auto;
+  }
+
+  .leistungskarte__link:hover .leistungskarte__titel {
+    text-decoration: underline;
+    text-decoration-color: var(--color-bletz-giel);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+
+  .leistungskarte__kurz {
+    color: var(--color-leiendaach);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  /* ------------------------------------------------------------------
+     Projekt-Check: Devis in 30 Sekunden (src/components/ProjektCheck.astro)
+  ------------------------------------------------------------------- */
+  .check {
+    background: var(--color-himmel);
+  }
+
+  .check__raster {
+    display: grid;
+    gap: 28px;
+  }
+
+  @media (min-width: 64rem) {
+    .check__raster {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .check__kopf {
+      position: sticky;
+      top: calc(var(--kopf-ist, 92px) + 32px);
+    }
+  }
+
+  .check__kopf .lead {
+    margin-top: 16px;
+    color: var(--color-leiendaach);
+  }
+
+  .check__anrufen {
+    margin-top: 18px;
+    color: var(--color-lei);
+    font-weight: 600;
+  }
+
+  .check__karte {
+    position: relative;
+    padding: 24px 20px;
+    border-top: 4px solid var(--color-bletz-giel);
+    border-radius: var(--radius-karte);
+    background: #ffffff;
+    box-shadow: var(--schatten-hoch);
+  }
+
+  @media (min-width: 48rem) {
+    .check__karte {
+      padding: 32px 36px;
+    }
+  }
+
+  .check__stand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .check__punkte {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .check__punkte li {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--linie);
+    transition: background-color 300ms ease;
+  }
+
+  .check__punkte li.ist-fertig {
+    background: var(--color-nacht);
+  }
+
+  .check__punkte li.ist-jetzt {
+    background: var(--color-bletz-giel);
+  }
+
+  .check__stand-text {
+    flex: none;
+    margin: 0;
+    color: var(--color-leiendaach);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .check__spur {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -6px 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .check__spur:empty {
+    display: none;
+  }
+
+  .check__spur li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: var(--color-himmel);
+    color: var(--color-nuecht);
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  .check__spur li::before {
+    content: '';
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(-45deg);
+  }
+
+  .check__frage {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .check__frage + .check__frage {
+    margin-top: 28px;
+  }
+
+  .check__titel {
+    display: block;
+    margin-bottom: 18px;
+    padding: 0;
+    color: var(--color-nuecht);
+    font-family: var(--font-display);
+    font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .check__optionen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 39.999rem) {
+    .check__option {
+      min-height: 92px;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .check__symbol {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .check__optionen {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .check__optionen--gebaeude,
+    .check__optionen--start {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .check__option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 108px;
+    padding: 14px;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius-karte);
+    background: #ffffff;
+    color: var(--color-nuecht);
+    cursor: pointer;
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .check__option:hover {
+    border-color: var(--color-nuecht);
+  }
+
+  .check__option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .check__option:has(input:focus-visible) {
+    outline: 3px solid var(--color-text-blau);
+    outline-offset: 2px;
+  }
+
+  .check__option:has(input:checked) {
+    border-color: var(--color-nacht);
+    background: var(--color-nacht);
+    color: #ffffff;
+  }
+
+  .check__symbol {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: var(--radius-ui);
+    color: var(--color-nuecht);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .check__option:hover .check__symbol {
+    border-color: var(--color-bletz-giel);
+    background: var(--color-bletz-giel);
+  }
+
+  .check__option:has(input:checked) .check__symbol {
+    border-color: var(--color-bletz-giel);
+    background: var(--color-bletz-giel);
+    color: var(--color-nuecht);
+  }
+
+  .check__text {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.25;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .check__ergebnis:focus {
+    outline: none;
+  }
+
+  .check__auswahl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .check__auswahl li {
+    padding: 8px 14px;
+    border-radius: var(--radius-ui);
+    background: var(--color-nacht);
+    color: #ffffff;
+    font-weight: 650;
+  }
+
+  .check__unter {
+    margin-bottom: 10px;
+    color: var(--color-lei);
+    font-weight: 700;
+  }
+
+  .check__liste {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .check__liste li {
+    position: relative;
+    padding-left: 30px;
+    line-height: 1.45;
+  }
+
+  .check__liste li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--color-bletz-giel);
+  }
+
+  .check__liste li::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: calc(0.2em + 5px);
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid var(--color-nuecht);
+    border-bottom: 2px solid var(--color-nuecht);
+    transform: rotate(-45deg);
+  }
+
+  .check__fuss {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linie);
+  }
+
+  .check__fuss [data-check-senden],
+  .check__fuss [data-check-weiter] {
+    margin-left: auto;
+  }
+
+  .check__zurueck {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--color-text-blau);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .check__zurueck:hover {
+    color: var(--color-text-blau-tief);
+  }
+
+  .check__pfeil-links {
+    transform: scaleX(-1);
+  }
+
+  .check__fuss .knopf[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Ohne JavaScript: alle drei Fragen untereinander, „Weiter zur Anfrage“ schickt das Formular ab */
+  .check__karte:not(.ist-js) .check__stand {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------------
+     Über uns (Startseite): kleines Foto, zwei Sätze
+  ------------------------------------------------------------------- */
+  .ueber-start__inhalt {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (min-width: 48rem) {
+    .ueber-start__inhalt {
+      grid-template-columns: 180px minmax(0, 40rem);
+      gap: 48px;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .ueber-start__inhalt {
+      grid-template-columns: 200px minmax(0, 44rem);
+      gap: 72px;
+    }
+  }
+
+  .portrait {
+    width: 160px;
+    margin: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .portrait {
+      width: 100%;
+    }
+  }
+
+  .portrait__bild {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-karte);
+    border-bottom: 4px solid var(--color-bletz-giel);
+  }
+
+  .portrait__text {
+    display: grid;
+    gap: 2px;
+    margin-top: 12px;
+  }
+
+  .portrait__name {
+    color: var(--color-nuecht);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .portrait__rolle,
+  .portrait__hinweis {
+    color: var(--color-leiendaach);
+    font-size: 0.875rem;
+  }
+
+  .portrait__hinweis {
+    font-size: 0.75rem;
+  }
+
+  .ueber-start__text .lead {
+    margin-top: 16px;
+    color: var(--color-lei);
+  }
+
+  .ueber-start__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    margin-top: 18px;
+  }
+
+  /* ------------------------------------------------------------------
+     Jobs (src/views/Jobs.astro, src/views/Job.astro): Karten wie bei Krombach
+  ------------------------------------------------------------------- */
+  .stellenkarten {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .stellenkarten {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .stellenkarten {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .stellenkarte__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .stellenkarte__bild {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-karte);
+    background: var(--color-himmel);
+  }
+
+  .stellenkarte__bild picture,
+  .stellenkarte__bild img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .stellenkarte__bild img {
+    object-fit: cover;
+    transition: scale 700ms var(--sanft);
+  }
+
+  /* Die Fotos der Stellen stehen immer leicht im gelben Ton, beim Überfahren kräftiger */
+  .stellenkarte__bild::after {
+    opacity: 0.28;
+  }
+
+  .stellenkarte__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 20px;
+  }
+
+  .stellenkarte__titel {
+    color: var(--color-nuecht);
+    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    hyphens: auto;
+  }
+
+  .stellenkarte__meta {
+    color: var(--color-leiendaach);
+    font-size: 0.9375rem;
+    font-style: italic;
+  }
+
+  .stellenkarte__kurz {
+    color: var(--color-lei);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .stellenkarte__mehr {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+    color: var(--color-nuecht);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .stellenkarte__mehr svg {
+    color: var(--color-text-blau);
+    transition: transform 220ms var(--sanft);
+  }
+
+  .stellenkarte__link:hover .stellenkarte__mehr {
+    text-decoration: underline;
+    text-decoration-color: var(--color-bletz-giel);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .stellenkarte__link:hover .stellenkarte__mehr svg {
+    transform: translateX(3px);
+  }
+
+  /* Initiativ bewerben: Fläche in Nachtblau statt Foto */
+  .stellenkarte--initiativ .stellenkarte__link {
+    justify-content: flex-end;
+    min-height: 260px;
+    padding: 28px;
+    border-radius: var(--radius-karte);
+    background: var(--color-nacht);
+    color: var(--color-mound);
+  }
+
+  .stellenkarte--initiativ .stellenkarte__titel,
+  .stellenkarte--initiativ .stellenkarte__mehr {
+    color: #ffffff;
+  }
+
+  .stellenkarte--initiativ .stellenkarte__kurz {
+    color: var(--color-mound);
+  }
+
+  .stellenkarte--initiativ .stellenkarte__mehr svg {
+    color: var(--color-bletz-giel);
+  }
+
+  .stellenkarte--initiativ .stellenkarte__text {
+    flex: 0;
+    padding-top: 0;
+  }
+
+  .stellenkarte--initiativ .stellenkarte__link::before {
+    content: '';
+    width: 44px;
+    height: 4px;
+    margin-bottom: auto;
+    background: var(--color-bletz-giel);
+  }
+
+  .stellen-hinweis {
+    margin-top: 32px;
+  }
+
+  /* So bewerben Sie sich: Band in Nachtblau */
+  .bewerben__inhalt {
+    display: grid;
+    gap: 20px 64px;
+  }
+
+  @media (min-width: 64rem) {
+    .bewerben__inhalt {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: end;
+    }
+  }
+
+  .bewerben .prosa {
+    color: #dce5f0;
+  }
+
+  .bewerben a:not(.knopf) {
+    color: #ffffff;
+    text-decoration-color: var(--color-bletz-giel);
+  }
+
+  .bewerben__aktion {
+    margin-top: 24px;
+  }
+
+  /* Eine Stelle: Eckdaten als Leiste, Inhalt links, Bewerbung rechts (klebt beim Scrollen) */
+  .eckdaten {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-block: 1px solid var(--linie);
+  }
+
+  @media (min-width: 64rem) {
+    .eckdaten {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .eckdaten > div {
+    padding: 18px 16px 18px 0;
+  }
+
+  .eckdaten > div + div {
+    padding-left: 16px;
+    border-left: 1px solid var(--linie);
+  }
+
+  @media (max-width: 63.999rem) {
+    .eckdaten > div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .eckdaten > div:nth-child(n + 3) {
+      border-top: 1px solid var(--linie);
+    }
+  }
+
+  .eckdaten dt {
+    color: var(--color-leiendaach);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .eckdaten dd {
+    margin: 6px 0 0;
+    color: var(--color-nuecht);
+    font-weight: 700;
+  }
+
+  .stelle__raster {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 64rem) {
+    .stelle__raster {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: 72px;
+      align-items: start;
+    }
+  }
+
+  .stelle__datum {
+    margin-top: 16px;
+    color: var(--color-leiendaach);
+    font-style: italic;
+  }
+
+  .stelle__block + .stelle__block {
+    margin-top: 44px;
+  }
+
+  .stelle__block h2 {
+    margin-bottom: 18px;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  }
+
+  .stelle__liste {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stelle__liste li {
+    position: relative;
+    padding-left: 26px;
+    line-height: 1.5;
+  }
+
+  .stelle__liste li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 9px;
+    height: 9px;
+    background: var(--color-bletz-giel);
+  }
+
+  .stelle__bewerben {
+    padding: 28px;
+    border-radius: var(--radius-karte);
+    background: var(--color-nacht);
+    color: var(--color-mound);
+  }
+
+  @media (min-width: 64rem) {
+    .stelle__bewerben {
+      position: sticky;
+      top: calc(var(--kopf-ist, 92px) + 24px);
+    }
+  }
+
+  .stelle__bewerben h2 {
+    color: #ffffff;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  }
+
+  .stelle__bewerben .prosa {
+    margin-top: 14px;
+    color: #dce5f0;
+  }
+
+  .stelle__bewerben a:not(.knopf) {
+    color: #ffffff;
+    text-decoration-color: var(--color-bletz-giel);
+  }
+
+  .stelle__bewerben .knopf {
+    margin-top: 22px;
+  }
+
+  .stelle__zurueck {
+    margin-top: 18px;
+  }
+
+  .stelle__bewerben .mehr-link {
+    color: #ffffff;
+  }
+
+  .stelle__bewerben .mehr-link svg {
+    color: var(--color-bletz-giel);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leistungskarte__link:hover .leistungskarte__bild img,
+  .stellenkarte__link:hover .stellenkarte__bild img {
+    scale: none;
+  }
+}

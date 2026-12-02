@@ -1,9 +1,10 @@
 ---
 /**
- * Projekt-Check (Extra, Dezember 2026): drei Fragen zum Antippen (Worum geht es, Gebäude, Wann),
- * danach ein „Auftragszettel“ mit der Auswahl und einer kurzen Liste, was für das Angebot hilft,
- * und der Weg ins Anfrageformular, vorausgefüllt (?anliegen=…&gebaeude=…&start=…, siehe
- * src/scripts/formular.ts).
+ * Projekt-Check („Devis in 30 Sekunden“), Dezember 2026 aufgeräumt: eine weiße Karte, oben ein
+ * Fortschrittsbalken, eine Frage nach der anderen als große Kacheln mit Symbol (Worum geht es,
+ * Gebäude, Wann), darüber die schon gewählten Antworten. Am Ende die Auswahl, eine kurze Liste,
+ * was für das Angebot hilft, und der Weg ins Anfrageformular, vorausgefüllt
+ * (?anliegen=…&gebaeude=…&start=…, siehe src/scripts/formular.ts).
  *
  * Ohne JavaScript ist es ein normales GET-Formular mit allen drei Fragen, das auf die Kontaktseite
  * führt. Mit JavaScript (src/scripts/projektcheck.ts) kommt eine Frage nach der anderen; nach der
@@ -13,6 +14,7 @@
 import Icon from './Icon.astro';
 import { escapeHtml, fmt, type Dict } from '@/i18n';
 import { path, type Lang } from '@/i18n/config';
+import { ANLIEGEN_ICON, GEBAEUDE_ICON, START_ICON, type IconName } from '@/lib/icons';
 import { site, telHref } from '@/lib/site';
 
 interface Props {
@@ -25,10 +27,10 @@ const f = t.formular;
 const ANLIEGEN = ['neubau', 'renovierung', 'licht', 'photovoltaik', 'ladestation', 'sicherheit', 'hausgeraet', 'anderes'] as const;
 const GEBAEUDE = ['haus', 'wohnung', 'betrieb', 'landwirtschaft', 'oeffentlich'] as const;
 const START = ['bald', 'dreiMonate', 'spaeter'] as const;
-const fragen = [
-  { name: 'anliegen', legende: f.anliegen.legende, optionen: ANLIEGEN.map((a) => [a, f.anliegen.optionen[a]] as const) },
-  { name: 'gebaeude', legende: f.gebaeude.legende, optionen: GEBAEUDE.map((g) => [g, f.gebaeude.optionen[g]] as const) },
-  { name: 'start', legende: f.start.label, optionen: START.map((s) => [s, f.start.optionen[s]] as const) },
+const fragen: { name: string; legende: string; optionen: (readonly [string, string, IconName])[] }[] = [
+  { name: 'anliegen', legende: f.anliegen.legende, optionen: ANLIEGEN.map((a) => [a, f.anliegen.optionen[a], ANLIEGEN_ICON[a]] as const) },
+  { name: 'gebaeude', legende: f.gebaeude.legende, optionen: GEBAEUDE.map((g) => [g, f.gebaeude.optionen[g], GEBAEUDE_ICON[g]] as const) },
+  { name: 'start', legende: f.start.label, optionen: START.map((s) => [s, f.start.optionen[s], START_ICON[s]] as const) },
 ];
 const anrufen = fmt(escapeHtml(c.anrufen), { tel: `<a href="${telHref}" class="zahl">${escapeHtml(site.telefon.anzeige)}</a>` });
 ---
@@ -38,12 +40,12 @@ const anrufen = fmt(escapeHtml(c.anrufen), { tel: `<a href="${telHref}" class="z
       <div class="check__kopf">
         <p class="eyebrow">{c.eyebrow}</p>
         <h2 id="check-h">{c.h2}</h2>
-        <p class="lead sektion__lead">{c.intro}</p>
+        <p class="lead">{c.intro}</p>
         <p class="check__anrufen" set:html={anrufen} />
       </div>
 
       <form
-        class="zettel"
+        class="check__karte"
         method="get"
         action={`${path(lang, 'kontakt')}#anfrage`}
         data-check
@@ -51,20 +53,24 @@ const anrufen = fmt(escapeHtml(c.anrufen), { tel: `<a href="${telHref}" class="z
         data-fertig={c.fertig}
         data-listen={JSON.stringify(c.listen)}
       >
-        <p class="zettel__kopf">
-          <span class="zettel__marke">{c.zettel}</span>
-          <span class="zettel__stand" data-check-stand aria-live="polite"></span>
-        </p>
+        <div class="check__stand">
+          <ol class="check__punkte" data-check-punkte aria-hidden="true"></ol>
+          <p class="check__stand-text" data-check-stand aria-live="polite"></p>
+        </div>
+        <ul class="check__spur" data-check-spur aria-hidden="true"></ul>
 
         {
           fragen.map((q, i) => (
-            <fieldset class="zettel__frage" data-frage={q.name} data-index={i}>
-              <legend class="zettel__titel">{q.legende}</legend>
-              <div class="zettel__optionen">
-                {q.optionen.map(([wert, text]) => (
-                  <label class="wahl-knopf">
+            <fieldset class="check__frage" data-frage={q.name} data-index={i}>
+              <legend class="check__titel">{q.legende}</legend>
+              <div class:list={['check__optionen', `check__optionen--${q.name}`]}>
+                {q.optionen.map(([wert, text, icon]) => (
+                  <label class="check__option">
                     <input type="radio" name={q.name} value={wert} />
-                    <span>{text}</span>
+                    <span class="check__symbol" aria-hidden="true">
+                      <Icon name={icon} size={24} />
+                    </span>
+                    <span class="check__text">{text}</span>
                   </label>
                 ))}
               </div>
@@ -72,23 +78,23 @@ const anrufen = fmt(escapeHtml(c.anrufen), { tel: `<a href="${telHref}" class="z
           ))
         }
 
-        <div class="zettel__ergebnis" data-check-ergebnis hidden tabindex="-1">
-          <p class="zettel__titel">{c.ergebnisH}</p>
-          <ul class="zettel__auswahl" data-check-auswahl></ul>
-          <p class="zettel__unter">{c.bereitlegen}</p>
-          <ul class="zettel__liste" data-check-liste></ul>
+        <div class="check__ergebnis" data-check-ergebnis hidden tabindex="-1">
+          <p class="check__titel">{c.ergebnisH}</p>
+          <ul class="check__auswahl" data-check-auswahl></ul>
+          <p class="check__unter">{c.bereitlegen}</p>
+          <ul class="check__liste" data-check-liste></ul>
         </div>
 
-        <div class="zettel__fuss">
-          <button type="button" class="zettel__zurueck" data-check-zurueck hidden>
-            <Icon name="pfeil" size={18} class="zettel__pfeil-links" />{c.zurueck}
+        <div class="check__fuss">
+          <button type="button" class="check__zurueck" data-check-zurueck hidden>
+            <Icon name="pfeil" size={18} class="check__pfeil-links" />{c.zurueck}
           </button>
-          <button type="button" class="zettel__zurueck" data-check-neu hidden>{c.neu}</button>
-          <button type="button" class="knopf knopf--hell zettel__weiter" data-check-weiter hidden>
+          <button type="button" class="check__zurueck" data-check-neu hidden>{c.neu}</button>
+          <button type="button" class="knopf knopf--hell" data-check-weiter hidden>
             {c.naechste}
             <Icon name="pfeil" size={18} />
           </button>
-          <button type="submit" class="knopf" data-check-senden>
+          <button type="submit" class="knopf knopf--giel" data-check-senden>
             {c.weiter}
             <Icon name="pfeil" size={20} />
           </button>

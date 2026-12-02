@@ -26,6 +26,9 @@ export const ICONS = {
   team: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/>',
   kamera: '<path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/>',
   blitz: '<path d="M13.6 2 5 13.4h6.2L9.6 22 19 10.4h-6.3Z" fill="currentColor" stroke="none"/>',
+  kalender: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  plan: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  schraeg: '<path d="M7 17 17 7"/><path d="M9 7h8v8"/>',
   werkzeug:
     '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z"/>',
   frage:
@@ -59,6 +62,13 @@ export const GEBAEUDE_ICON = {
   betrieb: 'halle',
   landwirtschaft: 'hof',
   oeffentlich: 'gemeinde',
+} as const satisfies Record<string, IconName>;
+
+/** Symbol je Antwort auf „Wann soll es losgehen?“ (Projekt-Check) */
+export const START_ICON = {
+  bald: 'blitz',
+  dreiMonate: 'kalender',
+  spaeter: 'plan',
 } as const satisfies Record<string, IconName>;
 
 /** Symbol je Leistung (Navigation, Karten, Seitenkopf) */

@@ -1,6 +1,7 @@
 ---
 /**
- * Fuß (C4): oben ein weißes Band mit dem Logo auf seinem eigenen Weiß, darunter in Nachtblau
+ * Fuß (C4): oben ein weißes Band mit dem Logo auf seinem eigenen Weiß (ohne eigenen Anfrage-Knopf:
+ * der steht direkt darüber in „Anrufen oder schreiben“, zweimal hintereinander war doppelt), darunter in Nachtblau
  * alle Leistungen, Name, Adresse und Telefon genau wie im JSON-LD, Zeiten kurz, E-Mail, Impressum,
  * Datenschutz, Facebook (sobald die URL da ist), Sprachumschalter, Gewerbegenehmigung.
  * Keine Logoleiste der Partner.
@@ -26,10 +27,6 @@ const { lang, t, alternates } = Astro.props;
       <div class="fuss__band-zeile">
         <a class="fuss__logo" href={path(lang, 'home')}><Logo alt={t.a11y.logo} loading="lazy" /></a>
         <p class="fuss__claim">{t.home.h1}</p>
-        <a class="knopf fuss__aktion" href={path(lang, 'kontakt')}>
-          {t.allgemein.angebotAnfragen}
-          <Icon name="pfeil" size={20} />
-        </a>
       </div>
     </div>
   </div>

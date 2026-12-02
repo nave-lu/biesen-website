@@ -6,6 +6,9 @@ import { site, telHref } from './site.ts';
 export const FAQ_KEYS = ['gebiet', 'angebot', 'kostenlos', 'fertighaus', 'ladestation', 'zuschuesse', 'hausgeraete', 'sprachen'] as const;
 export type FaqKey = (typeof FAQ_KEYS)[number];
 
+/** Startseite: nur die fünf häufigsten Fragen (weniger Text); die übrigen stehen auf den Leistungsseiten */
+export const FAQ_START = ['gebiet', 'angebot', 'kostenlos', 'ladestation', 'zuschuesse'] as const satisfies readonly FaqKey[];
+
 /** HTML für die Platzhalter in den Antworten */
 export function faqHtml(lang: Lang, t: Dict): Record<string, string> {
   return {

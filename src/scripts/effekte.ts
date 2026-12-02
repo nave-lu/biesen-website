@@ -4,7 +4,8 @@
  * - Sprungleiste: zeigt, in welchem Abschnitt man gerade ist, und rückt den Chip ins Bild
  *   (wie die lokale Navigation bei Nave und die Leiste unter dem Kopf bei Apple)
  * - gestapelte Karten: die untere wird kleiner und etwas dunkler, wenn die nächste darüberrutscht
- * - Lichtpunkt unter dem Mauszeiger auf Kacheln und Karten, magnetische Hauptknöpfe (nur Maus)
+ * - Lichtpunkt unter dem Mauszeiger auf Karten (nur Maus). Die magnetischen Knöpfe sind seit
+ *   Dezember 2026 weg: „Angebot anfragen“ soll ruhig stehen bleiben.
  * Was am Scrollen hängt, läuft gesammelt in einem requestAnimationFrame. Bei reduzierter Bewegung
  * bleiben nur Kopfhöhe und Sprungleiste. Effekte, die mit CSS allein gehen (Hero beim Scrollen,
  * Überschrift, Aufleuchten, Zähler), stehen in global.css.
@@ -33,9 +34,10 @@ const AUFTRITT = [
   '.ueber__jobs',
   '.aufruf__inhalt > *',
   '.zeigen',
-  '.dienst',
-  '.check__raster > *',
+  '.leistungskarte',
+  '.check__kopf > *',
   '.ueber-start__inhalt > *',
+  '.stellenkarte',
 ].join(',');
 
 export function initEffekte(): void {
@@ -108,7 +110,7 @@ export function initEffekte(): void {
     document.addEventListener(
       'pointermove',
       (e) => {
-        const el = (e.target as Element).closest?.<HTMLElement>('[data-licht], .karte');
+        const el = (e.target as Element).closest?.<HTMLElement>('.karte');
         if (!el) return;
         const r = el.getBoundingClientRect();
         el.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -117,18 +119,6 @@ export function initEffekte(): void {
       { passive: true },
     );
 
-    // Magnetische Hauptknöpfe: folgen dem Mauszeiger ein Stück
-    for (const k of document.querySelectorAll<HTMLElement>('.knopf--gross:not(.knopf--hell), .nav__aktion')) {
-      k.addEventListener('pointermove', (e) => {
-        const r = k.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.2;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
-        k.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
-      });
-      k.addEventListener('pointerleave', () => {
-        k.style.translate = '';
-      });
-    }
   }
 
   // Auftritte beim Scrollen (src/styles/feinschliff.css). Versteckt wird nur, was beim Laden unter

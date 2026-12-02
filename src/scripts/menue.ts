@@ -1,9 +1,10 @@
 /**
  * Menü (C4, C7):
- * - mobil: Fläche in Weiß, Fokusfalle, Schließen per Escape und Knopf, Fokus zurück auf „Menü“
- * - ab 768 px: „Leistungen“ klappt die fünf Leistungsseiten auf (Escape, Klick daneben, Fokus verlässt das Menü)
+ * - bis 1280 px: Fläche in Weiß, Fokusfalle, Schließen per Escape und Knopf, Fokus zurück auf „Menü“
+ * - ab 1280 px steht die Navigation in der Kopfzeile: „Leistungen“ klappt die fünf Leistungsseiten
+ *   auf (Escape, Klick daneben, Fokus verlässt das Menü). Die Grenze steht auch in global.css.
  */
-const DESKTOP = '(min-width: 48rem)';
+const DESKTOP = '(min-width: 80rem)';
 
 export function initMenue(): void {
   const nav = document.getElementById('navigation');
@@ -81,7 +82,7 @@ export function initMenue(): void {
   const unter = document.getElementById('nav-leistungen');
   if (!knopf || !unter) return;
 
-  // Mobil ist die Liste in der Fläche immer offen; ab 1024 px klappt sie auf
+  // In der Fläche ist die Liste immer offen; ab 1280 px klappt sie auf
   const sync = () => {
     if (mq.matches) unter.hidden = knopf.getAttribute('aria-expanded') !== 'true';
     else unter.hidden = false;

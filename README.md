@@ -8,7 +8,7 @@ Die Besonderheit ist **„Owend“**: Ein Biesen-Projekt wird vom selben Stativ 
 - Luxemburgische Texte zur Prüfung durch einen Muttersprachler: [`LB-REVIEW.md`](LB-REVIEW.md)
 - Maschinelle Sprachprüfung aller vier Sprachen (Werkzeuge, Funde, Korrekturen): [`SPRACHPRUEFUNG.md`](SPRACHPRUEFUNG.md)
 
-**Stand 02.12.2026:** Handwerk-Design (siehe „Gestaltung: Handwerk“): Papier und Tinte statt Vorlage, Überschriften in Fraunces, ein gezeichneter Blick ins Ösling auf der Startseite. Zwei Extras: der **Lichtschalter** (die ganze Seite wird Abend, im gezeichneten Dorf gehen die Fenster an) und der **Projekt-Check** (drei Fragen, danach ist die Anfrage vorausgefüllt). Kurzes „Über uns“ mit kleinem Foto von Claude Biesen auf der Startseite (bis zum echten Foto ein Symbolbild). SEO: Search-Console-Bestätigung vorbereitet, Kontaktpunkt und Änderungsdatum im JSON-LD, neues Vorschaubild. Es ist noch kein Projekt freigegeben und es gibt noch kein Fotopaar. Fotostellen zeigen eine helle Fläche mit Kamerasymbol („Foto folgt: …“), offene Angaben eine kleine Marke „Fehlt“ oder „Offen“ (Wortlaut über den Schalter „Offene Punkte zeigen“). So nicht live schalten.
+**Stand 02.12.2026 (zweite Runde):** Gestaltung nach dem Vorbild der Website von Krombach (siehe „Gestaltung: Kabel“): Nachtblau, Gelb und Weiß, Überschriften in breiten Versalien (Archivo Expanded). Startseite in fünf Sekunden verständlich: „Ihr / ELEKTRIKER / im Norden Luxemburgs“, ein Satz, Anfrage und Telefon; fünf Adern in den Farben der Hausinstallation laufen von oben in die fünf Leistungen, Strompulse inklusive. Viel weniger Text, nur noch fünf Fragen. Menü ab 1280 px in der Zeile, darunter als Fläche (vorher brach es auf dem MacBook um). Projekt-Check („Devis in 30 Sekunden“) aufgeräumt, Jobs als Karten wie bei Krombach. Der Lichtschalter ist wieder draußen, der doppelte Anfrage-Knopf im Fuß auch. Es ist noch kein Projekt freigegeben und es gibt noch kein Fotopaar. Fotostellen zeigen Symbolbilder mit Hinweis oder eine helle Fläche („Foto folgt: …“), offene Angaben eine kleine Marke „Fehlt“ oder „Offen“ (Wortlaut über den Schalter „Offene Punkte zeigen“). So nicht live schalten.
 
 ## Technik
 
@@ -19,7 +19,7 @@ Die Besonderheit ist **„Owend“**: Ein Biesen-Projekt wird vom selben Stativ 
 | Styling | Tailwind CSS 4 mit eigenen Tokens (`src/styles/global.css`), Standardfarben und -schatten von Tailwind entfernt |
 | Symbole | eigene SVG-Pfade in `src/lib/icons.ts` (`Icon.astro`), keine Icon-Bibliothek |
 | Animation | CSS Scroll-Driven Animations (Owend, Kopf, Einblenden), Fallback per Intersection Observer; ohne Unterstützung steht alles still und sichtbar |
-| Schrift | Schibsted Grotesk für Text (46 KB), Fraunces für Überschriften (54 KB, weiche Fassung), beide variabel und selbst gehostet |
+| Schrift | Schibsted Grotesk für Text (46 KB), Archivo Expanded für Überschriften, Überzeilen und Kacheln (26 KB, Breite 125, Gewicht 300–800), beide variabel und selbst gehostet |
 | Formular | Supabase Edge Function `anfrage` (EU), privater Bucket `anfragen`, Mail über einen EU-Anbieter |
 | Hosting | GitHub Pages über GitHub Actions |
 
@@ -82,8 +82,11 @@ src/
   content/site.json             Stammdaten (B1) – einzige Quelle für Impressum, Fuß und JSON-LD
   assets/projekte/              freigegebene Fotos (Originale)
   assets/_dev/                  Testflächen, nur Dev-Modus
-  scripts/                      menue.ts, formular.ts, regler.ts
+  scripts/                      menue.ts, formular.ts, regler.ts, effekte.ts, projektcheck.ts, kabel.ts (Kabel im Hero)
   styles/global.css             Tokens und alle Komponenten
+  styles/feinschliff.css        Bewegung beim Scrollen und Überfahren
+  styles/handwerk.css           Gestaltung: Farben, Schrift (Archivo Expanded), Knöpfe, Kopf, Unterseiten
+  styles/kabel.css              Startseite mit den Kabeln, Projekt-Check, Jobs
 supabase/                       Edge Functions anfrage und aufraeumen, Migration
 scripts/                        Prüfungen, Generatoren, Schrift, Favicon und OG-Bild
 tests/                          Vitest
@@ -294,9 +297,16 @@ python3 scripts/fonts/build-font.py
 - **Fehlende Zeichen:** U+202F (schmales geschütztes Leerzeichen, französische Typografie) und U+2011 (geschützter Bindestrich, Faxnummer) zeigen auf vorhandene Glyphen.
 - **Ausweichschrift:** Arial bzw. Arial Bold, vermessen mit `size-adjust` 104,57 % / 103,78 %, `ascent-override` und `descent-override` (`scripts/fonts/fallback.json`). Beim Laden springt nichts (CLS 0).
 
-### Fraunces (Überschriften, seit 02.12.2026)
+### Archivo Expanded (Überschriften, seit 02.12.2026, zweite Runde)
 
-Fraunces (Undercase Type, Lizenz SIL OFL 1.1 in `public/fonts/OFL-Fraunces.txt`) aus dem npm-Paket `@fontsource-variable/fraunces` (Datei `fraunces-latin-full-normal.woff2`), mit fontTools auf die weiche Fassung festgelegt (`SOFT` 100, `WONK` 0), Gewicht 500–800, optische Größe 24–144, nur Latein-1 und Satzzeichen: 54 KB WOFF2 in `src/assets/fonts/fraunces-soft.woff2`, wird vorgeladen. Ausweichschrift: Times New Roman Bold (unter Linux Liberation Serif), vermessen mit `size-adjust` 106,49 %, `ascent-override` 91,84 %, `descent-override` 23,95 % (in `src/styles/handwerk.css`).
+Archivo (Omnibus-Type, Lizenz SIL OFL 1.1 in `public/fonts/OFL-Archivo.txt`) aus dem npm-Paket `@fontsource-variable/archivo` 5.3.0 (Datei `archivo-latin-wdth-normal.woff2`), mit fontTools auf die breite Fassung festgelegt (Breite 125), Gewicht 300–800, nur Latein-1 und Satzzeichen; U+202F und U+2011 zeigen auf Leerzeichen und Bindestrich. 26 KB WOFF2 in `src/assets/fonts/archivo-breit.woff2`, wird vorgeladen:
+
+```bash
+npm pack @fontsource-variable/archivo@5.3.0 && tar xzf fontsource-variable-archivo-5.3.0.tgz
+python3 -I scripts/fonts/archivo.py package/files/archivo-latin-wdth-normal.woff2
+```
+
+Ausweichschrift: Arial Bold (unter Linux Liberation Sans Bold), vermessen mit `size-adjust` 127,31 %, `ascent-override` 68,96 %, `descent-override` 16,49 % (in `src/styles/handwerk.css`). Fraunces (vorher für Überschriften) ist entfernt.
 
 ## Favicon und Open-Graph-Bild
 
@@ -309,7 +319,7 @@ npm run build && npm run preview     # zweites Terminal
 node scripts/assets/og-bild.mjs      # CHROME_PATH=… nötig, falls Chrome nicht am Standardort liegt
 ```
 
-Favicon: bis die Vektordatei des Logos da ist, ein „B“ in Weiß auf Noutem-Blau. Vorschaubild (`public/og/biesen.png`, 1200 × 630, seit 02.12.2026): das gezeichnete Dorf am Abend mit erleuchteten Fenstern, daneben „Electricité Biesen“, Ort, „Elektriker · Électricien · Electrician“ und das Logo auf seinem Weiß. `og-bild.mjs` nimmt die gebaute Startseite als Vorlage, damit Schrift und Zeichnung genau wie auf der Website aussehen. Sobald das Startseiten-Fotopaar freigegeben ist, gilt `og/startseite.png` aus dem Abendfoto. Danach das Favicon aus dem gelben Blitz auf Noutem-Blau ableiten und `Logo.astro` auf die SVG umstellen. Das Logo wird nie nachgezeichnet oder verändert; bis dahin wird das Original-PNG nur verkleinert.
+Favicon: bis die Vektordatei des Logos da ist, ein „B“ in Weiß auf Noutem-Blau. Vorschaubild (`public/og/biesen.png`, 1200 × 630, seit 02.12.2026, zweite Runde): Nachtblau mit dem Raster eines Elektroplans, rechts die fünf Adern aus dem Hero mit Schellen und zwei Strompulsen, links das Logo auf seinem Weiß, Ort, „Electricité Biesen“ in breiten Versalien und „Elektriker · Électricien · Electrician“. `og-bild.mjs` nimmt die gebaute Startseite als Vorlage, damit die Schriften genau wie auf der Website aussehen. Sobald das Startseiten-Fotopaar freigegeben ist, gilt `og/startseite.png` aus dem Abendfoto. Danach das Favicon aus dem gelben Blitz auf Noutem-Blau ableiten und `Logo.astro` auf die SVG umstellen. Das Logo wird nie nachgezeichnet oder verändert; bis dahin wird das Original-PNG nur verkleinert.
 
 ## Google-Unternehmensprofil (G4, Aufgabe für Nave und den Kunden)
 
@@ -321,7 +331,25 @@ Favicon: bis die Vektordatei des Logos da ist, ein „B“ in Weiß auf Noutem-B
 - Zufriedene Kunden um eine Bewertung bitten (z. B. QR-Code auf der Rechnung), ohne Gegenleistung, nur echte Bewertungen.
 - Editus, Yellow und maison.lu auf dieselben NAP-Daten und Zeiten bringen.
 
-## Gestaltung: Handwerk (seit 02.12.2026)
+## Gestaltung: Kabel (seit 02.12.2026, zweite Runde)
+
+Rückmeldung von Nave zur ersten Fassung vom 02.12.: Krombach (krombach.lu) gefällt, das Menü bricht auf dem MacBook um, die Animation auf „Angebot anfragen“ ist zu stark, zu viele Fragen, zu viel Text auf der Startseite (in fünf Sekunden muss klar sein, worum es geht), der Lichtschalter soll erst einmal raus, im Hintergrund soll etwas mit Kabeln stehen, das heraussticht, der Projekt-Check soll aufgeräumter werden, „Angebot anfragen“ stand zweimal hintereinander, und die Jobs sollen aussehen wie bei Krombach. Die Website von Krombach ließ sich aus dieser Umgebung nicht laden; Vorlage war der Screenshot der Krombach-Jobseite von Nave. Nichts davon ist kopiert: keine Texte, Bilder oder Grafiken von Krombach, nur die Richtung (Nachtblau und Gelb, breite Versalien, Karten mit Pfeil).
+
+- **Farben und Formen** (`src/styles/handwerk.css`): Weiß und ein kühles Hellgrau (`#f1f4f8`) statt Papier und Korn; Nachtblau `#0b1f3a` für Hero, Kontakt, Bewerbung und Fuß; Gelb aus dem Logo für Knöpfe, Pfeile, Striche. Kanten mit 4 px Radius statt Pillen, Linien statt Schatten.
+- **Schrift:** Überschriften (h1, h2) in **Archivo Expanded**, Versalien, weit gesetzt; darüber die Überzeile dünn in denselben Versalien mit gelbem Strich davor („Leistungen“ / „ELEKTRIKER FÜR HAUS, HOF UND BETRIEB“, wie „Lumière sur / Nos offres d’emplois“ bei Krombach). Text, Menü und Knöpfe bleiben Schibsted Grotesk. Nur Wörter ab zehn Buchstaben werden getrennt (`hyphenate-limit-chars`).
+- **Knöpfe:** ruhig. Kein Magnet mehr, kein Sprung nach oben, kein Glanzstreifen, kein Leuchten; beim Überfahren nur ein Farbwechsel und der Pfeil rückt 3 px.
+- **Menü:** ab 1280 px alle Seiten in einer Zeile (nie umbrechend, keine Silbentrennung), darunter „Menü“ als Fläche wie bei Krombach, mit großen Punkten in breiten Versalien und den Leistungen in zwei Spalten. Zwischen 768 und 1280 px stehen im Kopf „Angebot anfragen“, „Anrufen“ und „Menü“. Grenze in `global.css` und `src/scripts/menue.ts`. Das Untermenü „Leistungen“ ist so breit wie der längste Eintrag (auf Französisch ragten die Einträge vorher aus der 380 px breiten Karte).
+- **Startseite** (`src/views/Home.astro`):
+  - **Hero in Nachtblau:** Zeile „Familienbetrieb · 26 Leute · Noutem bei Wiltz“, dann „Ihr / ELEKTRIKER / im Norden Luxemburgs“ (das eine Wort groß in Gelb, so groß, dass „ELECTRICIAN“ gerade in die Spalte passt), ein Satz („Strom, Licht und Sonnenenergie für Haus, Hof und Betrieb.“), „Angebot anfragen“ und die Telefonnummer. Darunter die fünf Leistungen als weiße Kacheln (Symbol, Name, Pfeil).
+  - **Die Kabel** (`src/scripts/kabel.ts`, Stil in `src/styles/kabel.css`): fünf Adern in den Farben der Hausinstallation (Braun, Schwarz, Grau, Blau, Grün-Gelb) kommen rechts von oben, biegen sauber im rechten Winkel ab (die Bögen liegen ineinander wie bei verlegten Leitungen), laufen mit Schellen über den Kacheln entlang (zwischen zwei Kacheln wird die Schelle schmaler, weil eine Ader weniger darunter liegt), und jede endet mit blankem Kupfer in einer Klemme auf ihrer Kachel. Beim Laden werden die Kabel verlegt, danach laufen Strompulse von oben bis in die Klemmen, dort blinkt die Leuchte; beim Überfahren einer Kachel leuchtet ihre Ader. Gezeichnet aus den echten Positionen der Kacheln (SVG, neu bei jeder Größenänderung). Unter 1000 px laufen die fünf Adern als Kabelkanal quer über den Hero. Ohne JavaScript keine Kabel (der Hero ist trotzdem vollständig); bei „Bewegung reduzieren“ liegen sie still, ohne Pulse; außerhalb des Bildes halten die Pulse an.
+  - **Leistungen als Fotokarten** wie bei Krombach: Foto (Symbolbild mit Hinweis), gelbes Feld mit Pfeil in der Ecke, Nummer, Name in Versalien, eine Zeile. Beim Überfahren legt sich ein gelber Ton über das Foto. Der lange Text und die Stichpunkte je Leistung stehen nur noch auf den Leistungsseiten.
+  - **Über uns** kurz: kleines Foto (Symbolbild bis zum echten Foto, gelbe Kante), Name, Rolle, zwei Sätze, „Mehr über uns“ und „Offene Stellen“.
+  - **Fragen:** nur noch fünf (`FAQ_START` in `src/lib/faq.ts`: Einsatzgebiet, was wir für ein Angebot brauchen, kostenlos, Ladestation, Zuschüsse); die übrigen stehen auf den Leistungsseiten. Das FAQPage-JSON-LD enthält nur die sichtbaren Fragen ohne offene Punkte.
+  - „Anrufen oder schreiben“ hat den einzigen Anfrage-Knopf; das weiße Band im Fuß zeigt nur noch Logo und Satz.
+- **Jobs** (`src/views/Jobs.astro`, `src/views/Job.astro`): dünne Überzeile „Wir suchen Verstärkung“ über der Überschrift, die Stellen als Karten mit Foto (leichter gelber Ton, beim Überfahren kräftiger; Symbolbild je Stelle in `STOCK_JOB`), Titel in Versalien, Ort und Vertrag kursiv (mit Datum, sobald es eingetragen ist), Kurztext und „Mehr lesen →“. Dazu eine Karte in Nachtblau für Initiativbewerbungen. „So bewerben Sie sich“ als Band in Nachtblau. Die Stellenseite: Eckdaten als Leiste, Aufgaben, Profil und Angebot mit gelben Punkten, rechts die Bewerbung in Nachtblau, die beim Scrollen mitläuft.
+- **Lichtschalter entfernt:** `Lichtschalter.astro`, `licht.ts`, die Zeichnung `Horizont.astro`, der Abendmodus (`html[data-licht]`) und das Skript im `<head>` sind gelöscht. Wer ihn wieder möchte: im Git-Verlauf bis Commit `c03912d`.
+
+## Gestaltung: Handwerk (erste Runde 02.12.2026, ersetzt durch „Gestaltung: Kabel“)
 
 Wunsch von Nave: weniger Vorlage, menschlicher, mit etwas, das begeistert. Die neue Ebene `src/styles/handwerk.css` liegt über `global.css` und `feinschliff.css`; was dort steht, gilt weiter, wo handwerk.css es nicht ändert.
 
@@ -332,7 +360,7 @@ Wunsch von Nave: weniger Vorlage, menschlicher, mit etwas, das begeistert. Die n
 - **Über uns auf der Startseite:** ein Absatz und ein **kleines Foto von Claude Biesen** wie ein Polaroid (180 px, leicht schräg, beim Überfahren gerade), mit Name und Rolle „Geschäftsleitung“. Bis das echte Foto da ist, steht dort ein Symbolbild (Unsplash-Porträt, siehe `src/assets/stock/QUELLEN.md`) mit dem Hinweis „Symbolbild“; Alt-Text „Platzhalter für das Foto von Claude Biesen“. Echtes Foto: Datei `src/assets/stock/portrait-platzhalter.jpg` ersetzen (quadratisch, mindestens 360 px) und den Hinweis in `Home.astro` entfernen. Name und Rolle sind noch zu bestätigen (offener Punkt).
 - **Unterseiten im selben Stil:** Seitenköpfe auf Papier, Fragen als Linien statt Kästen, Ablauf auf „Leistungen“ als Blätter auf einem Stapel (das erste mit gelber Nummer), Formular-Kacheln und Zeitleiste im selben Stil, Menü mit gelbem Strich unter der aktuellen Seite.
 
-### Extra 1: der Lichtschalter
+### Extra 1: der Lichtschalter (am 02.12.2026 wieder entfernt)
 
 Ein Wippschalter wie an der Wand (`src/components/Lichtschalter.astro`, groß neben der Zeichnung auf der Startseite, klein in der Kontaktleiste auf allen Seiten). Umlegen: Die ganze Website wird Abend (`html[data-licht='an']`), das Abendlicht breitet sich kreisförmig vom Schalter aus (View Transition), in der Zeichnung gehen Mond, Sterne, Laternen und nacheinander die Fenster an (nicht alle, wie in einem echten Dorf); das Wort „Elektriker“ leuchtet. Das kleine Orientierungslicht auf der Wippe brennt, solange das Licht aus ist, wie bei echten Schaltern.
 
@@ -343,7 +371,7 @@ Ein Wippschalter wie an der Wand (`src/components/Lichtschalter.astro`, groß ne
 
 ### Extra 2: der Projekt-Check
 
-Auf der Startseite ein „Auftragszettel“ (`src/components/ProjektCheck.astro`, `src/scripts/projektcheck.ts`): drei Fragen zum Antippen (Worum geht es? Was für ein Gebäude? Wann soll es losgehen?), eine nach der anderen; mit Maus oder Finger geht es nach der Auswahl von selbst weiter, mit der Tastatur über „Weiter“. Danach: die Auswahl und eine kurze Liste, was für das Angebot hilft (je Anliegen, z. B. bei der Ladestation Abstand zum Sicherungskasten, Foto vom Sicherungskasten, ob es eine Photovoltaikanlage gibt), und der Knopf „Weiter zur Anfrage“. Er öffnet das Formular mit Anliegen, Gebäude und Start schon ausgewählt (`/de/kontakt/?anliegen=…&gebaeude=…&start=…#anfrage`); die passenden Zusatzfragen sind gleich offen. Bei Hausgeräten entfällt die Frage nach dem Gebäude, wie im Formular.
+Auf der Startseite eine weiße Karte (`src/components/ProjektCheck.astro`, `src/scripts/projektcheck.ts`; seit der zweiten Runde ohne Zettel-Optik: oben ein Fortschrittsbalken je Frage, darüber die schon gewählten Antworten mit Haken, jede Antwort als große Kachel mit Symbol): drei Fragen zum Antippen (Worum geht es? Was für ein Gebäude? Wann soll es losgehen?), eine nach der anderen; mit Maus oder Finger geht es nach der Auswahl von selbst weiter, mit der Tastatur über „Weiter“. Danach: die Auswahl und eine kurze Liste, was für das Angebot hilft (je Anliegen, z. B. bei der Ladestation Abstand zum Sicherungskasten, Foto vom Sicherungskasten, ob es eine Photovoltaikanlage gibt), und der Knopf „Weiter zur Anfrage“. Er öffnet das Formular mit Anliegen, Gebäude und Start schon ausgewählt (`/de/kontakt/?anliegen=…&gebaeude=…&start=…#anfrage`); die passenden Zusatzfragen sind gleich offen. Bei Hausgeräten entfällt die Frage nach dem Gebäude, wie im Formular.
 
 - Ohne JavaScript ist es ein normales Formular mit allen drei Fragen, das auf die Kontaktseite führt.
 - Es wird nichts gespeichert oder verschickt: Der Check füllt nur das Formular vor. Optionen und Beschriftungen kommen aus dem Anfrageformular, die Listen aus `check.listen` in den vier Sprachen.
@@ -427,6 +455,19 @@ Die Website ist technisch fertig für Google (Lighthouse SEO 100, strukturierte 
 - **TypeScript 6 statt 7:** `astro check` unterstützt TypeScript 7 noch nicht.
 
 ## Prüfprotokoll
+
+**02.12.2026, zweite Runde (Kabel, Menü, Krombach-Stil):**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Vitest, `astro check`, Build-Prüfung | 103 Tests grün; 0 Fehler, 0 Warnungen; 73 HTML-Dateien ohne Befund |
+| Erster Bildschirm | `scripts/dev/erster-bildschirm.mjs`: **40 von 40** (vier Sprachen, zehn Größen von 360 × 740 bis 1920 × 1080): Überschrift, Satz, Anfrage, Telefon, Ort und alle fünf Leistungen ohne Scrollen. Zwischendurch passte auf 360 px die fünfte Kachel nicht; danach mobil „Familienbetrieb“ aus der Zeile, die Knöpfe nebeneinander und der Kabelkanal schmaler |
+| Menü | vier Sprachen bei 768, 1024, 1180, 1279, 1280, 1366, 1440 und 1512 px: kein Menüpunkt bricht um, nichts ragt aus dem Kopf; unter 1280 px „Menü“ als Fläche. Untermenü „Leistungen“ auf Französisch 419 px breit, kein Eintrag abgeschnitten (vorher fest 380 px), kein Fokusrahmen nach Mausklick |
+| Projekt-Check | in Chromium angetippt: Frage 1 → 2 → 3 mit Fortschrittsbalken und gewählten Antworten darüber, Ergebnis „Photovoltaik, Haus, In den nächsten drei Monaten“ mit zwei Punkten, „Weiter zur Anfrage“ öffnet `/de/kontakt/?anliegen=photovoltaik&gebaeude=haus&start=dreiMonate#anfrage` |
+| Barrierefreiheit (axe-core 4) | 18 Seiten (davon 4 Startseiten, Jobs und eine Stelle), 1440 und 390 px, WCAG 2.1 AA und Best Practices: **0 Verstöße**. Gefunden und behoben: Namen im Markenband auf Hellgrau nur 2,85 : 1 (jetzt über 4 : 1) |
+| Lighthouse 13 mobil | `/fr/` und `/de/jobs/`: 100 / 100 / 100 / 100; LCP 0,8 und 1,7 s, CLS 0,015 und 0, TBT 30 und 10 ms |
+| Layout | 12 Seiten bei 360, 390, 768, 1024, 1280, 1440 und 1920 px (84 Aufrufe): kein waagerechtes Scrollen, keine Konsolenfehler |
+| Sprache | neue Texte mit Hunspell in vier Sprachen und der n-Regel: LB „trotzdem“ → „trotzdeem“, „Mir sichen Verstäerkung“ → „Mir siche Verstäerkung“ (n-Regel), „Spontan bewerben“ → „Bewerbung schécken“; DE „Initiativ bewerben“ → „Initiativbewerbung schicken“. Übrig nur Eigennamen (Wiltz) und britisches „enquiry“. In `LB-REVIEW.md` zur muttersprachlichen Durchsicht |
 
 **02.12.2026, Handwerk-Design, Lichtschalter, Projekt-Check, SEO:**
 

@@ -62,3 +62,9 @@ export const STOCK_PAAR: Record<string, StockId> = {
   'oesling-haus': 'wohnhausGarten',
   halle: 'linienlicht',
 };
+
+/** Jobs: Bild der Stellenkarte und oben auf der Stellenseite (Stellen-ID → Foto), sonst der Verteiler */
+export const STOCK_JOB: Record<string, StockId> = {
+  elektromonteur: 'monteur',
+  hilfsmonteur: 'montage',
+};

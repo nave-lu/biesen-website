@@ -1171,8 +1171,8 @@
     text-decoration-color: var(--color-bletz-giel);
   }
 
-  /* Mobil ohne JavaScript steht die ganze Navigation im Kopf: dann scrollt er normal mit */
-  @media (max-width: 47.999rem) {
+  /* Ohne JavaScript steht unter 1280 px die ganze Navigation im Kopf: dann scrollt er normal mit */
+  @media (max-width: 79.999rem) {
     html:not(.js) .kopf {
       position: relative;
     }
@@ -1209,8 +1209,9 @@
     gap: 12px;
   }
 
-  /* Mobil mit JavaScript: Menü als Fläche */
-  @media (max-width: 47.999rem) {
+  /* Bis 1280 px mit JavaScript: Menü als Fläche (vorher ab 768 px in der Kopfzeile; auf dem
+     MacBook brachen „Leistungen“, „Projekte“ … dann um oder wurden abgeschnitten) */
+  @media (max-width: 79.999rem) {
     .js .menueknopf {
       display: inline-flex;
       align-items: center;
@@ -1328,12 +1329,19 @@
     }
   }
 
-  /* Ab 768 px: Navigation in der Kopfzeile */
+  /* Ab 768 px: größerer Kopf, Logo größer */
   @media (min-width: 48rem) {
     .kopf {
       padding-block: 12px;
     }
 
+    .kopf__logo img {
+      height: 60px;
+    }
+  }
+
+  /* Ab 1280 px: Navigation in der Kopfzeile, jeder Punkt in einer Zeile */
+  @media (min-width: 80rem) {
     .kopf__zeile {
       flex-wrap: nowrap;
       gap: 40px;
@@ -1341,10 +1349,6 @@
 
     .kopf__logo {
       margin-right: 0;
-    }
-
-    .kopf__logo img {
-      height: 60px;
     }
 
     .kopf__mobil {
@@ -1376,6 +1380,8 @@
     .nav__knopf {
       padding-inline: 14px;
       border-radius: 999px;
+      white-space: nowrap;
+      hyphens: manual;
       transition:
         background-color 200ms ease,
         color 160ms ease;
@@ -1410,7 +1416,9 @@
       top: calc(100% + 20px);
       left: -28px;
       z-index: 40;
-      width: 380px;
+      /* so breit wie der längste Eintrag (auf Französisch länger als 380 px) */
+      width: max-content;
+      min-width: 340px;
       padding: 10px;
       border: 1px solid rgb(7 26 51 / 0.06);
       border-radius: 18px;
@@ -1471,39 +1479,13 @@
     }
   }
 
-  @media (min-width: 48rem) and (max-width: 79.999rem) {
-    .nav__liste--haupt {
-      gap: 18px;
-    }
-
-    .kopf__zeile {
-      gap: 24px;
-    }
-  }
-
-  /* Zwischen 768 und 1024 px ist der Platz für Logo und alle Seiten da; den Knopf übernimmt
-     die Kontaktleiste mit der Telefonnummer */
-  @media (min-width: 48rem) and (max-width: 63.999rem) {
-    .nav__aktion {
-      display: none;
-    }
-
-    .nav__liste--haupt {
-      gap: 16px;
-    }
-
-    .nav__link,
-    .nav__knopf {
-      font-size: 1rem;
-    }
-  }
 
   /* Telefon und Sprachen stehen am Desktop in der Kontaktleiste, im mobilen Menü in der Fläche */
   .nav__sprachen {
     display: none;
   }
 
-  @media (max-width: 47.999rem) {
+  @media (max-width: 79.999rem) {
     .js .nav__sprachen {
       display: block;
     }
@@ -1513,7 +1495,7 @@
     }
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 80rem) {
     .nav__telefon {
       display: none;
     }

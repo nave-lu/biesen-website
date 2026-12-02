@@ -3,7 +3,7 @@
 Jeder luxemburgische Text ist ein Entwurf und trägt das Flag `review: "lb-native"`, bis er in `src/i18n/lb-geprueft.json` eingetragen ist.
 Diese Datei schreibt `npm run lb-review`; bitte nicht von Hand ändern. Korrekturen direkt in `src/i18n/lb.ts` bzw. in den YAML-Dateien, danach den Schlüssel in `lb-geprueft.json` eintragen.
 
-Stand: 569 Texte offen, 0 geprüft.
+Stand: 570 Texte offen, 0 geprüft.
 
 ## Übersetzungsdatei src/i18n/lb.ts
 
@@ -82,12 +82,9 @@ Stand: 569 Texte offen, 0 geprüft.
 | `owend.testTag` | Test Tag | Test Dag |
 | `owend.testAbend` | Test Abend | Test Owend |
 | `owend.motivStartseite` | Wohnhaus mit Außen- und Gartenbeleuchtung | Wunnhaus mat Liicht dobaussen an am Gaart |
-| `licht.label` | Licht | Liicht |
-| `licht.titel` | Licht an: die Seite am Abend | Liicht un: d’Säit owes |
 | `check.eyebrow` | Projekt-Check | Projet-Check |
 | `check.h2` | In 30 Sekunden zu Ihrer Anfrage | An 30 Sekonnen zu Ärer Ufro |
-| `check.intro` | Drei kurze Fragen, Sie tippen nur die Antwort an. Danach ist Ihre Anfrage vorausgefüllt, und Sie sehen, was wir für ein Angebot brauchen. | Dräi kuerz Froen, Dir dréckt just op d’Äntwert. Duerno ass Är Ufro schonn ausgefëllt, an Dir gesitt, wat mir fir eng Offer brauchen. |
-| `check.zettel` | Auftragszettel | Projet-Fiche |
+| `check.intro` | Drei Antworten antippen, fertig. Ihre Anfrage ist danach schon ausgefüllt. | Dräi Äntwerten undrécken, fäerdeg. Duerno ass Är Ufro schonn ausgefëllt. |
 | `check.schritt` | Frage {n} von {gesamt} | Fro {n} vun {gesamt} |
 | `check.fertig` | Fertig | Fäerdeg |
 | `check.naechste` | Weiter | Weider |
@@ -117,21 +114,20 @@ Stand: 569 Texte offen, 0 geprüft.
 | `check.listen.anderes[0]` | Ein paar Sätze, was gemacht werden soll und wo | E puer Sätz, wat gemaach soll ginn a wou |
 | `check.listen.anderes[1]` | Fotos, wenn Sie welche haben | Fotoen, wann Dir der hutt |
 | `home.h1` | Ihr Elektriker im Norden Luxemburgs | Ären Elektriker am Norde vu Lëtzebuerg |
-| `home.lead` | Elektroinstallation, Licht, Photovoltaik, Ladestationen, Alarmanlagen und Hausgeräte für Haus, Hof und Betrieb. Ein Familienbetrieb mit 26 Leuten in Noutem (Nothum), nahe Wiltz. | Elektroinstallatioun, Liicht, Photovoltaik, Luedstatiounen, Alarmanlagen an Haushaltsapparater fir Haus, Haff a Betrib. E Familljebetrib mat 26 Leit zu Noutem (Nothum), no bei Wolz. |
+| `home.lead` | Strom, Licht und Sonnenenergie für Haus, Hof und Betrieb. | Stroum, Liicht a Sonnenenergie fir Haus, Haff a Betrib. |
 | `home.leistungenH2` | Elektriker für Haus, Hof und Betrieb | Elektriker fir Haus, Haff a Betrib |
 | `home.wahl` | Worum geht es bei Ihnen? | Ëm wat geet et bei Iech? |
-| `home.leistungenIntro` | Wir arbeiten in fünf Bereichen, in Wohnhäusern, auf Höfen und in Betrieben. Wählen Sie einen Bereich, um mehr zu erfahren. | Mir schaffen a fënnef Beräicher, an Haiser, op Häff an a Betriber. Wielt e Beräich, fir méi ze erfueren. |
 | `home.alleLeistungen` | Alle Leistungen im Überblick | All d’Leeschtungen op ee Bléck |
-| `home.fakten.leute` | Leute auf den Baustellen und im Büro | Leit op de Chantieren an am Büro |
-| `home.fakten.bereiche` | Leistungen für Haus, Hof und Betrieb | Beräicher fir Haus, Haff a Betrib |
+| `home.fakten.familie` | Familienbetrieb | Familljebetrib |
+| `home.fakten.leute` | Leute | Leit |
 | `home.fakten.ortTitel` | Noutem | Noutem |
-| `home.fakten.ort` | in der Stauseegemeinde, etwa 8 km von Wiltz | an der Stauséigemeng, ongeféier 8 km vu Wolz |
+| `home.fakten.ort` | bei Wiltz | no bei Wolz |
 | `home.markenH2` | Marken und Mitgliedschaften | Marken a Memberschaften |
 | `home.marken` | Hausgeräte, die wir verkaufen | Haushaltsapparater, déi mir verkafen |
 | `home.projekteH2` | Wo wir gearbeitet haben | Wou mir geschafft hunn |
 | `home.alleProjekte` | Alle Projekte | All d’Projeten |
 | `home.teamH2` | 26 Leute in Noutem | 26 Leit zu Noutem |
-| `home.team` | Electricité Biesen ist ein Familienbetrieb. Bei uns arbeiten 26 Leute, auf den Baustellen und im Büro. Wenn Sie anrufen, erreichen Sie jemanden, der Ihnen weiterhilft. | Electricité Biesen ass e Familljebetrib. Bei eis schaffe 26 Leit, op de Chantieren an am Büro. Wann Dir urufft, kritt Dir een um Telefon, deen Iech weiderhëlleft. |
+| `home.team` | Ein Familienbetrieb mit 26 Leuten auf den Baustellen und im Büro. Wer anruft, erreicht jemanden, der weiterhilft. | E Familljebetrib mat 26 Leit op de Chantieren an am Büro. Wann Dir urufft, kritt Dir een um Telefon, deen Iech weiderhëlleft. |
 | `home.teamFoto` | Teamfoto | Equipefoto |
 | `home.jobs` | Wir suchen Monteurinnen und Monteure. | Mir siche Monteurinnen a Monteuren. |
 | `home.jobsLink` | Offene Stellen | Fräi Plazen |
@@ -288,7 +284,12 @@ Stand: 569 Texte offen, 0 geprüft.
 | `seiten.ueberUns.jobsH2` | Bei uns arbeiten | Bei eis schaffen |
 | `seiten.jobs.h1` | Jobs bei Electricité Biesen in Noutem | Jobs bei Electricité Biesen zu Noutem |
 | `seiten.jobs.intro` | Wir arbeiten in Wohnhäusern, Betrieben, Hallen und Ställen im Norden des Landes. Wir suchen Leute, die mit anpacken. Arbeitsort ist Noutem. | Mir schaffen a Wunnhaiser, Betriber, Hallen a Ställ am Norde vum Land. Mir siche Leit, déi mat upaken. Aarbechtsplaz ass Noutem. |
+| `seiten.jobs.eyebrow` | Wir suchen Verstärkung | Mir siche Verstäerkung |
 | `seiten.jobs.offenH2` | Offene Stellen | Fräi Plazen |
+| `seiten.jobs.mehr` | Mehr lesen | Méi liesen |
+| `seiten.jobs.initiativH` | Nichts Passendes dabei? | Näischt Passendes derbäi? |
+| `seiten.jobs.initiativText` | Schicken Sie uns trotzdem eine Bewerbung. | Schéckt eis trotzdeem eng Bewerbung. |
+| `seiten.jobs.initiativLink` | Initiativbewerbung schicken | Bewerbung schécken |
 | `seiten.jobs.keine` | Im Moment haben wir keine offene Stelle. Eine Bewerbung können Sie uns trotzdem schicken: {email}. | Am Moment hu mir keng fräi Plaz. Eng Bewerbung kënnt Dir eis trotzdeem schécken: {email}. |
 | `seiten.jobs.bewerbenH2` | So bewerben Sie sich | Esou bewerbt Dir Iech |
 | `seiten.jobs.bewerben` | Schicken Sie Ihren Lebenslauf und ein paar Sätze zu Ihnen an {email}. Oder rufen Sie an: {tel}. | Schéckt Äre Liewenslaf an e puer Sätz iwwer Iech op {email}. Oder rufft eis un: {tel}. |

@@ -1,84 +1,69 @@
 /*
- * Handwerk (Dezember 2026): menschlicheres Design
+ * Gestaltung, zweite Runde (Dezember 2026): klar und technisch, angelehnt an die Website von Krombach
  *
- * Wird als letzte Ebene nach global.css und feinschliff.css geladen (src/layouts/Base.astro).
- * Ziel: weniger Vorlage, mehr Betrieb.
- * - Papier statt kaltem Weiß, ein feines Korn darauf; Tinte statt Leuchtflecken und Verläufen
- * - Überschriften in Fraunces (weich, mit Charakter), links statt mittig
- * - Überzeilen als schlichte Zeile mit Strich statt Pillen mit Blitz
- * - Linien statt Schatten, ruhige Radien, Knöpfe mit einer festen Kante statt Glanz
- * - eine Akzentfarbe (Noutem-Blau) und der gelbe Marker aus dem Logo, keine bunten Kacheln
- * Abendmodus: html[data-licht='an'] (Lichtschalter, src/components/Lichtschalter.astro) stellt die
- * Farben der ganzen Seite auf Abend; die Flächen-, Schrift- und Bandfarben dafür stehen in global.css.
+ * Wird als vorletzte Ebene nach global.css und feinschliff.css geladen (src/layouts/Base.astro);
+ * danach kommt nur noch src/styles/kabel.css (Startseite mit den Kabeln, Projekt-Check, Jobs).
+ * - Weiß und ein kühles Hellgrau statt Papier; Nachtblau für Hero, Kontakt und Fuß; Gelb aus dem Logo
+ * - Überschriften und Überzeilen in Archivo Expanded, Versalien, weit gesetzt (wie bei Krombach);
+ *   der Fließtext bleibt in Schibsted Grotesk
+ * - Überzeile dünn über der fetten Überschrift: zwei Zeilen, eine Aussage
+ * - Kanten statt Pillen, Linien statt Schatten, ruhige Knöpfe ohne Sprung, Glanz und Magnet
+ * Der Lichtschalter (Abendmodus) ist seit dieser Runde weg.
  */
 
-/* Fraunces (Undercase Type, SIL OFL 1.1, public/fonts/OFL-Fraunces.txt): weiche Fassung (SOFT 100,
-   WONK 0), Gewicht 500–800, optische Größe 24–144, nur Latein-1; scripts/fonts/fraunces.py */
+/* Archivo (Omnibus-Type, SIL OFL 1.1, public/fonts/OFL-Archivo.txt): Breite 125 (Expanded),
+   Gewicht 300–800, nur Latein-1; gebaut mit scripts/fonts/archivo.py */
 @font-face {
-  font-family: 'Fraunces';
-  src: url('../assets/fonts/fraunces-soft.woff2') format('woff2');
-  font-weight: 500 800;
+  font-family: 'Archivo Breit';
+  src: url('../assets/fonts/archivo-breit.woff2') format('woff2');
+  font-weight: 300 800;
   font-style: normal;
   font-display: swap;
 }
 
-/* Ausweichschrift auf Fraunces 700 vermessen (Times New Roman Bold, unter Linux Liberation Serif) */
+/* Ausweichschrift auf Archivo Expanded 700 vermessen (Arial Bold, unter Linux Liberation Sans Bold) */
 @font-face {
-  font-family: 'Fraunces Fallback';
-  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('LiberationSerif-Bold');
+  font-family: 'Archivo Breit Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
   font-weight: 700;
-  size-adjust: 106.49%;
-  ascent-override: 91.84%;
-  descent-override: 23.95%;
+  size-adjust: 127.31%;
+  ascent-override: 68.96%;
+  descent-override: 16.49%;
   line-gap-override: 0%;
 }
 
 /* ------------------------------------------------------------------
-   Farben: Tag (Papier und Tinte) und Abend (Lichtschalter)
+   Farben und Maße
 ------------------------------------------------------------------- */
 :root {
-  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
-  --color-papier: #f6f1e7;
-  --color-karte: #fffdf8;
-  /* Schrift in Blau etwas dunkler als das Logo-Blau, damit sie auch auf den beigen Flächen 4,5 : 1 erreicht */
+  --font-display: 'Archivo Breit', 'Archivo Breit Fallback', 'Arial Black', Arial, sans-serif;
+  --color-papier: #ffffff;
+  --color-karte: #ffffff;
+  /* Schrift in Blau etwas dunkler als das Logo-Blau, damit sie auch auf Hellgrau 4,5 : 1 erreicht */
   --color-text-blau: #0064ac;
   --color-text-blau-tief: #00508c;
-  --color-himmel: #efe8da;
-  --color-himmel-rand: #ddd3c1;
-  --color-sonn: #fbf1d8;
-  --color-kalkputz: #efe9dd;
-  --color-lei: #2a2f38;
-  --color-leiendaach: #5b6170;
-  --color-nuecht: #142033;
-  --color-nacht: #0e1a2b;
-  --linie: var(--color-himmel-rand);
-  --linie-stark: #b9ad97;
+  --color-himmel: #f1f4f8;
+  --color-himmel-rand: #dce3ec;
+  --color-sonn: #fff7dc;
+  --color-kalkputz: #eef1f5;
+  --color-lei: #26303c;
+  --color-leiendaach: #556173;
+  --color-nuecht: #0b1f3a;
+  --color-nacht: #0b1f3a;
+  --color-nacht-tief: #071528;
+  --color-mound: #b9c7d8;
+  --linie: #dfe5ed;
+  --linie-stark: #b3bfcd;
   --marker: rgb(255 202 36 / 0.62);
-  --korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
-  --radius-karte: 16px;
+  --korn: none;
+  --radius-karte: 4px;
+  --radius-ui: 4px;
   --schatten-karte: none;
-  --schatten-hoch: 0 1px 0 rgb(20 32 51 / 0.04), 0 14px 30px -18px rgb(20 32 51 / 0.35);
+  --schatten-hoch: 0 1px 0 rgb(11 31 58 / 0.04), 0 22px 44px -26px rgb(11 31 58 / 0.5);
   --schatten-blau: none;
   --schatten-giel: none;
-}
-
-html[data-licht='an'] {
-  --color-papier: #0f1928;
-  --color-karte: #162334;
-  --color-himmel: #1a283b;
-  --color-himmel-rand: #2c3d55;
-  --color-sonn: #1d2737;
-  --color-kalkputz: #1a2533;
-  --color-lei: #e6dece;
-  --color-leiendaach: #aeb6c4;
-  --color-nuecht: #f8f1e3;
-  --color-nacht: #091321;
-  --color-text-blau: #8fcaff;
-  --color-text-blau-tief: #b9ddff;
-  --linie-stark: #44587a;
-  --marker: rgb(255 202 36 / 0.42);
-  --korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .8 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
-  color-scheme: dark;
+  /* breite Versalien: Abstand zwischen den Buchstaben */
+  --sperrung: 0.02em;
 }
 
 @layer base {
@@ -88,79 +73,85 @@ html[data-licht='an'] {
   }
 
   body {
-    background-image: var(--korn);
-  }
-
-  /* Beim Umschalten gleiten Flächen und Schrift (nur Farben, kein Layout) */
-  html.licht-wechsel,
-  html.licht-wechsel * {
-    transition:
-      background-color 700ms ease,
-      border-color 700ms ease,
-      color 500ms ease !important;
+    background-image: none;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
+  }
+
+  /* Überschriften in breiten Versalien; lange Wörter dürfen trennen, statt aus dem Bild zu ragen */
+  h1,
+  h2 {
+    text-transform: uppercase;
+    letter-spacing: var(--sperrung);
+    hyphens: auto;
   }
 
   h1 {
-    font-weight: 680;
-    letter-spacing: -0.018em;
-    line-height: 1.03;
+    font-weight: 750;
+    font-size: clamp(1.875rem, 1.2rem + 2.5vw, 3.375rem);
+    line-height: 1.06;
   }
 
   h2 {
-    font-weight: 660;
-    letter-spacing: -0.014em;
-    line-height: 1.08;
+    font-weight: 750;
+    font-size: clamp(1.4375rem, 1.1rem + 1.25vw, 2.25rem);
+    line-height: 1.12;
   }
 
   h3,
   .h3 {
-    font-weight: 620;
-    letter-spacing: -0.006em;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    letter-spacing: 0;
+    line-height: 1.3;
   }
 
   ::selection {
     background: var(--color-bletz-giel);
-    color: #1a1405;
+    color: var(--color-nuecht);
   }
 
-  /* Gelber Marker aus dem Logo, wie von Hand über ein Wort gezogen */
+  /* Nur lange Wörter trennen (nicht „An-frage“ oder „Kame-ras“); die Eigenschaft wird vererbt */
+  html {
+    hyphenate-limit-chars: 10 4 4;
+  }
+
   .marker {
     background: linear-gradient(176deg, transparent 0 52%, var(--marker) 52% 90%, transparent 90%) no-repeat;
-    background-size: 100% 100%;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    padding-inline: 0.06em;
-    margin-inline: -0.06em;
   }
 }
 
 @layer components {
   /* ------------------------------------------------------------------
-     Überzeile, Abschnittskopf, Flächen
+     Überzeile: dünne breite Versalien über der fetten Überschrift (wie „Lumière sur“ bei Krombach),
+     davor ein kurzer gelber Strich
   ------------------------------------------------------------------- */
   .eyebrow,
   .eyebrow--pille,
-  .eyebrow--hell,
-  .label,
-  .wahl__titel,
-  .markenband__titel {
-    gap: 12px;
+  .eyebrow--hell {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
     padding: 0;
     border: 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
-    color: var(--color-leiendaach);
-    font-size: 0.75rem;
-    font-weight: 650;
+    color: var(--color-nuecht);
+    font-family: var(--font-display);
+    font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
+    font-weight: 350;
     letter-spacing: 0.14em;
+    line-height: 1.25;
+    text-transform: uppercase;
   }
 
   .eyebrow svg {
@@ -171,13 +162,24 @@ html[data-licht='an'] {
     content: '';
     flex: none;
     width: 28px;
-    height: 1.5px;
-    background: currentColor;
+    height: 3px;
+    background: var(--color-bletz-giel);
   }
 
   .eyebrow--hell,
   .label--hell {
     color: var(--color-mound);
+  }
+
+  .label,
+  .wahl__titel,
+  .markenband__titel {
+    color: var(--color-leiendaach);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   .sektion__kopf--mitte {
@@ -195,33 +197,38 @@ html[data-licht='an'] {
 
   .flaeche {
     background-color: var(--color-himmel);
-    background-image: var(--korn);
+    background-image: none;
   }
 
   .flaeche--warm {
     background: var(--color-sonn);
   }
 
-  /* Akzentfarben je Leistung: ruhig, eine Farbe für alle (die bunten Kacheln wirkten wie eine Vorlage) */
+  /* Akzentfarben je Leistung: eine ruhige Farbe für alle */
   .farbe--installation,
   .farbe--licht,
   .farbe--photovoltaik,
   .farbe--sicherheit,
   .farbe--hausgeraete {
-    --akzent: var(--color-noutem-blau);
+    --akzent: var(--color-nacht);
     --akzent-hell: transparent;
     --akzent-text: var(--color-text-blau);
     --akzent-leucht: var(--color-bletz-giel);
   }
 
   /* ------------------------------------------------------------------
-     Knöpfe: feste Kante unten statt Glanz und Schein
+     Knöpfe: Kanten, kräftige Farbe, beim Überfahren nur ein Farbwechsel und der Pfeil rückt
   ------------------------------------------------------------------- */
   .knopf {
-    border-radius: 12px;
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
-    font-weight: 650;
-    letter-spacing: 0;
+    gap: 12px;
+    min-height: 52px;
+    padding: 14px 24px;
+    border-radius: var(--radius-ui);
+    background: var(--color-nacht);
+    color: #ffffff;
+    box-shadow: none;
+    font-weight: 700;
+    letter-spacing: 0.005em;
   }
 
   .knopf::after {
@@ -230,19 +237,33 @@ html[data-licht='an'] {
 
   .knopf:hover,
   .knopf:active {
-    transform: translateY(-1px);
+    background: #17365f;
+    color: #ffffff;
+    transform: none;
   }
 
   .knopf:active {
-    transform: translateY(1px);
-    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18);
+    scale: 0.98;
+  }
+
+  .knopf:hover svg:last-child:not(:first-child) {
+    transform: translateX(3px);
   }
 
   .knopf--giel,
   .knopf--giel:hover,
   .knopf--giel:active {
-    color: #1a1405;
-    box-shadow: inset 0 -3px 0 rgb(120 80 0 / 0.28);
+    color: var(--color-nuecht);
+    box-shadow: none;
+  }
+
+  .knopf--giel {
+    background: var(--color-bletz-giel);
+  }
+
+  .knopf--giel:hover,
+  .knopf--giel:active {
+    background: #ffd84f;
   }
 
   .knopf--hell {
@@ -257,15 +278,67 @@ html[data-licht='an'] {
     border-color: var(--color-nuecht);
     background: var(--color-karte);
     color: var(--color-nuecht);
-    box-shadow: none;
   }
 
   .knopf--rand {
+    border: 1.5px solid rgb(255 255 255 / 0.45);
+    background: transparent;
+    color: #ffffff;
     box-shadow: none;
   }
 
+  .knopf--rand:hover,
+  .knopf--rand:active {
+    border-color: #ffffff;
+    background: rgb(255 255 255 / 0.1);
+    color: #ffffff;
+  }
+
+  .knopf--rand svg {
+    color: var(--color-bletz-giel);
+  }
+
+  .knopf--gross {
+    min-height: 56px;
+    padding: 16px 26px;
+    font-size: 1.0625rem;
+  }
+
+  /* „Mehr lesen“ wie bei Krombach: breite Versalien, Pfeil */
+  .mehr-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--color-nuecht);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .mehr-link svg {
+    flex: none;
+    color: var(--color-text-blau);
+    transition: transform 220ms var(--sanft);
+  }
+
+  .mehr-link:hover {
+    color: var(--color-text-blau-tief);
+    text-decoration: underline;
+    text-decoration-color: var(--color-bletz-giel);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .mehr-link:hover svg {
+    transform: translateX(3px);
+  }
+
   /* ------------------------------------------------------------------
-     Symbole: Linienzeichnung im Kreis statt Pastellkachel
+     Symbole: Linienzeichnung in einem Quadrat mit leicht runden Ecken
   ------------------------------------------------------------------- */
   .symbol,
   .symbol--gross,
@@ -275,7 +348,7 @@ html[data-licht='an'] {
   .nav__leistung .symbol,
   .seitenkopf .symbol {
     border: 1.5px solid var(--linie-stark);
-    border-radius: 50%;
+    border-radius: var(--radius-ui);
     background: transparent;
     color: var(--color-nuecht);
     box-shadow: none;
@@ -287,14 +360,14 @@ html[data-licht='an'] {
   }
 
   .karte:hover .symbol {
-    background: transparent;
-    color: var(--color-text-blau);
-    border-color: var(--color-text-blau);
+    background: var(--color-bletz-giel);
+    color: var(--color-nuecht);
+    border-color: var(--color-bletz-giel);
     transform: none;
   }
 
   /* ------------------------------------------------------------------
-     Karten und Listen: Linien statt Schatten, kein Lichtpunkt, kein Abheben
+     Karten und Listen: Linien statt Schatten, kein Abheben
   ------------------------------------------------------------------- */
   .karte,
   .karten--kompakt .karte {
@@ -318,7 +391,7 @@ html[data-licht='an'] {
   .karte .stichpunkte li,
   .stichpunkte li {
     border: 1px solid var(--linie);
-    border-radius: 8px;
+    border-radius: var(--radius-ui);
     background: transparent;
     color: var(--color-lei);
   }
@@ -334,70 +407,196 @@ html[data-licht='an'] {
 
   .leistungsblock {
     border: 1px solid var(--linie);
-    border-top: 1px solid var(--linie);
+    border-top: 3px solid var(--color-bletz-giel);
     border-radius: var(--radius-karte);
     background-color: var(--color-karte);
   }
 
   .leistungsblock__punkte {
     border: 1px solid var(--linie);
-    background: var(--color-papier);
+    background: var(--color-himmel);
   }
 
   .jobkarte {
-    border-radius: 12px;
+    border-radius: var(--radius-karte);
   }
 
   /* ------------------------------------------------------------------
-     Kopf: weiß wie das Logo, eine Linie darunter, Menüpunkt als Strich statt Pille
+     Kopf: weiß wie das Logo, eine Linie darunter
   ------------------------------------------------------------------- */
+  .topbar {
+    background: var(--color-nacht-tief);
+  }
+
   .kopf {
     background: #ffffff;
     border-bottom: 1px solid var(--linie);
     box-shadow: none;
   }
 
-  html[data-licht='an'] .kopf {
-    background: var(--color-nacht);
+  /* Menüknopf wie bei Krombach: drei Striche und „Menü“ in Versalien, ohne Rahmen */
+  .menueknopf {
+    gap: 12px;
+    padding: 0 6px 0 12px;
+    border: 0;
+    border-radius: var(--radius-ui);
+    background: transparent;
+    color: var(--color-nuecht);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
-  /* Das Logo steht immer auf seinem Weiß: am Abend wie ein beleuchtetes Schild */
-  html[data-licht='an'] .kopf__logo img,
-  html[data-licht='an'] .fuss__logo img {
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: #ffffff;
-    box-shadow: 0 0 24px rgb(255 202 36 / 0.25);
+  .menueknopf:hover {
+    background: var(--color-himmel);
+  }
+
+  .menueknopf__striche {
+    width: 22px;
+    height: 2.5px;
+    box-shadow:
+      0 -7px 0 currentColor,
+      0 7px 0 currentColor;
+  }
+
+  @media (max-width: 29.999rem) {
+    .menueknopf {
+      gap: 9px;
+      padding-inline: 8px 4px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  [data-menue-zu].menueknopf {
+    border: 1.5px solid var(--linie-stark);
+    padding-inline: 14px;
+  }
+
+  .kopf__aktion {
+    display: none;
+  }
+
+  /* „Anrufen“ im Kopf: kompakter als die anderen Knöpfe; unter 416 px nur das Symbol (die Nummer
+     steht in der Kontaktleiste und im Hero), damit Logo, Anrufen und Menü in eine Zeile passen */
+  .kopf__anrufen {
+    min-height: 44px;
+    padding: 10px 14px;
+    gap: 8px;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 25.999rem) {
+    .kopf__anrufen {
+      min-width: 46px;
+      padding-inline: 12px;
+    }
+
+    .kopf__anrufen-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .kopf__mobil {
+      gap: 12px;
+    }
+
+    .kopf__aktion {
+      display: inline-flex;
+      min-height: 46px;
+      padding: 10px 18px;
+      font-size: 1rem;
+    }
+
+    .kopf__anrufen {
+      min-height: 46px;
+      border: 1.5px solid var(--linie-stark);
+      background: transparent;
+      color: var(--color-nuecht);
+    }
+
+    .kopf__anrufen:hover {
+      border-color: var(--color-nuecht);
+      background: transparent;
+      color: var(--color-nuecht);
+    }
+  }
+
+  .nav__aktion {
+    min-height: 48px;
+    padding: 12px 20px;
+  }
+
+  /* Menü als Fläche (bis 1280 px): große Punkte in breiten Versalien */
+  @media (max-width: 79.999rem) {
+    .js .nav__liste--haupt > li > .nav__link,
+    .js .nav__gruppe {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .js .nav__liste--haupt > li > .nav__link {
+      font-size: clamp(1.25rem, 1rem + 1.4vw, 1.75rem);
+      font-weight: 700;
+    }
+
+    .js .nav__unter {
+      border-radius: var(--radius-karte);
+    }
+
+    .js .nav__unter .nav__link {
+      border-radius: var(--radius-ui);
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 79.999rem) {
+    .js .nav__unter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 52rem;
+    }
   }
 
   /* ------------------------------------------------------------------
-     Seitenkopf der Unterseiten: Papier, kein Raster, keine Verläufe
+     Seitenkopf der Unterseiten: weiß, Linie darunter, Überschrift in breiten Versalien
   ------------------------------------------------------------------- */
-  .hero,
   .seitenkopf {
-    background: none;
+    background: #ffffff;
+    border-bottom: 1px solid var(--linie);
   }
 
-  .hero::before,
   .seitenkopf::before {
     display: none;
   }
 
-  .seitenkopf {
-    border-bottom: 1px solid var(--linie);
-  }
-
   .seitenkopf h1 {
-    max-width: 20ch;
-    font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.25rem);
+    max-width: 24ch;
+    font-size: clamp(1.875rem, 1.2rem + 2.5vw, 3.375rem);
   }
 
   .seitenkopf .lead {
+    max-width: 44rem;
     color: var(--color-leiendaach);
   }
 
+  .seitenkopf__eyebrow {
+    margin-top: 28px;
+  }
+
+  .seitenkopf__eyebrow + h1 {
+    margin-top: 0;
+  }
+
   /* ------------------------------------------------------------------
-     Fragen: Linien statt Kästen
+     Fragen: Linien statt Kästen, ein Plus in Gelb
   ------------------------------------------------------------------- */
   .faq-bereich {
     margin-inline: 0;
@@ -426,38 +625,35 @@ html[data-licht='an'] {
   }
 
   .faq__frage {
-    font-family: var(--font-display);
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-weight: 700;
   }
 
   /* ------------------------------------------------------------------
-     Anrufen oder schreiben, Abschluss: ruhiges Nachtblau statt Verlauf
+     Anrufen oder schreiben, Fuß: Nachtblau
   ------------------------------------------------------------------- */
   .flaeche--blau {
     background-color: var(--color-nacht);
-    background-image: var(--korn);
+    background-image: none;
     color: var(--color-mound);
   }
 
   .flaeche--blau h2,
   .flaeche--blau h3,
   .flaeche--blau .h3 {
-    color: #fbf4e4;
+    color: #ffffff;
   }
 
   .flaeche--blau .grosse-nummer,
   .flaeche--blau a.grosse-nummer {
     font-family: var(--font-display);
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
 
-  /* ------------------------------------------------------------------
-     Fuß
-  ------------------------------------------------------------------- */
   .fuss {
-    background-color: var(--color-nacht);
-    background-image: var(--korn);
+    background-color: var(--color-nacht-tief);
+    background-image: none;
   }
 
   .fuss__band {
@@ -465,1467 +661,37 @@ html[data-licht='an'] {
     border-top: 1px solid var(--linie);
   }
 
-  html[data-licht='an'] .fuss__band {
-    background: var(--color-karte);
-    border-top-color: var(--linie);
+  /* Namen im Markenband: dunkel genug für 3 : 1 auf Hellgrau (große Schrift) */
+  .markenband__marke {
+    color: color-mix(in srgb, var(--color-nuecht) 60%, transparent);
+    letter-spacing: 0;
   }
 
   .fuss__claim {
-    font-weight: 650;
-  }
-}
-
-/* ------------------------------------------------------------------
-   Gezeichneter Ösling-Horizont (src/components/Horizont.astro)
-------------------------------------------------------------------- */
-@layer components {
-  .horizont {
-    --hz-linie: #1d2a3c;
-    --hz-wand: #fffaf0;
-    --hz-dach: #687283;
-    --hz-huegel-fern: #ebe2cf;
-    --hz-huegel: #e2d7c1;
-    --hz-boden: #d9ccb3;
-    --hz-wald: #b6bc9f;
-    --hz-strasse: #f4eddf;
-    --hz-fenster: #d3dee8;
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  html[data-licht='an'] .horizont {
-    --hz-linie: rgb(243 234 214 / 0.55);
-    --hz-wand: #22324a;
-    --hz-dach: #33455f;
-    --hz-huegel-fern: #142235;
-    --hz-huegel: #18293f;
-    --hz-boden: #13233a;
-    --hz-wald: #1d3349;
-    --hz-strasse: #1c2b41;
-    --hz-fenster: #2c3d57;
-  }
-
-  .horizont :is(path, circle, rect, line) {
-    stroke: var(--hz-linie);
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-    transition:
-      fill 900ms ease,
-      stroke 900ms ease,
-      opacity 900ms ease;
-  }
-
-  /* Flächen ohne Kontur, damit an den Bildrändern kein Rahmen entsteht; die Kanten zeichnen
-     eigene Linien. Zu den Rändern hin läuft die Zeichnung weich ins Papier aus. */
-  .horizont .hz-flaeche {
-    stroke: none;
-  }
-
-  .hz-kante {
-    fill: none;
-  }
-
-  .horizont {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 92%, transparent 100%), linear-gradient(180deg, #000 90%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 92%, transparent 100%), linear-gradient(180deg, #000 90%, transparent 100%);
-    mask-composite: intersect;
-  }
-
-  .hz-huegel-fern {
-    fill: var(--hz-huegel-fern);
-  }
-
-  .hz-huegel {
-    fill: var(--hz-huegel);
-  }
-
-  .hz-boden {
-    fill: var(--hz-boden);
-  }
-
-  .hz-strasse {
-    fill: var(--hz-strasse);
-  }
-
-  .hz-tanne {
-    fill: var(--hz-wald);
-  }
-
-  .hz-wand {
-    fill: var(--hz-wand);
-  }
-
-  .hz-dach {
-    fill: var(--hz-dach);
-  }
-
-  .hz-strich,
-  .hz-draht,
-  .hz-sonne line {
-    fill: none;
-  }
-
-  .hz-draht {
-    stroke-width: 1.1 !important;
-  }
-
-  .hz-wolke {
-    fill: var(--color-papier);
-    opacity: 0.9;
-  }
-
-  .hz-sonne circle {
-    fill: #ffe08a;
-  }
-
-  /* Fenster: am Tag Glas, am Abend gehen sie nacheinander an */
-  .hz-fenster rect,
-  .hz-fenster circle {
-    fill: var(--hz-fenster);
-    stroke-width: 1.2;
-    transition: fill 500ms ease var(--d, 0ms);
-  }
-
-  .hz-schein :is(rect, circle) {
-    fill: #ffcc3d;
-    stroke: none;
-    opacity: 0;
-    transition: opacity 700ms ease var(--d, 0ms);
-  }
-
-  .hz-mond,
-  .hz-sterne,
-  .hz-bus__licht {
-    opacity: 0;
-  }
-
-  .hz-mond__scheibe {
-    fill: #fff1bf;
-  }
-
-  .hz-mond__schatten {
-    fill: var(--color-papier);
-    stroke: none !important;
-  }
-
-  .hz-sterne path {
-    stroke: #fff1bf;
-  }
-
-  .hz-laterne__kopf {
-    fill: var(--hz-wand);
-  }
-
-  .hz-laterne__schein {
-    stroke: none !important;
-    opacity: 0;
-    transition: opacity 700ms ease var(--d, 0ms);
-  }
-
-  .hz-blitz {
-    fill: var(--color-bletz-giel);
-    stroke-width: 1 !important;
-  }
-
-  .hz-rad {
-    fill: var(--hz-linie);
-  }
-
-  .hz-bus__licht {
-    fill: url(#hz-schein);
-    stroke: none !important;
-  }
-
-  html[data-licht='an'] .hz-sonne,
-  html[data-licht='an'] .hz-wolke {
-    opacity: 0;
-  }
-
-  html[data-licht='an'] .hz-mond {
-    opacity: 1;
-    transition-delay: 300ms;
-  }
-
-  html[data-licht='an'] .hz-sterne {
-    opacity: 1;
-  }
-
-  html[data-licht='an'] .hz-sterne path {
-    animation: funkeln 3.6s ease-in-out infinite;
-    animation-delay: var(--d, 0s);
-  }
-
-  html[data-licht='an'] .hz-fenster .an {
-    fill: #ffd257;
-  }
-
-  html[data-licht='an'] .hz-schein :is(rect, circle) {
-    opacity: 0.95;
-  }
-
-  html[data-licht='an'] .hz-laterne__schein,
-  html[data-licht='an'] .hz-bus__licht {
-    opacity: 1;
-  }
-
-  html[data-licht='an'] .hz-laterne__kopf {
-    fill: #ffe08a;
-  }
-}
-
-@keyframes funkeln {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* ------------------------------------------------------------------
-   Startseite (src/views/Home.astro)
-------------------------------------------------------------------- */
-@layer components {
-  /* ---------- Hero: Überschrift links, Zeichnung rechts ---------- */
-  .hero {
-    position: relative;
-    padding-block: 36px 0;
-  }
-
-  .hero__marke {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--color-leiendaach);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .hero__marke::before {
-    content: '';
-    flex: none;
-    width: 28px;
-    height: 1.5px;
-    background: currentColor;
-  }
-
-  .hero__titel {
-    margin-top: 16px;
-    max-width: 15ch;
-    font-size: clamp(2.5rem, 1.35rem + 4.3vw, 5.125rem);
-    line-height: 1;
-    letter-spacing: -0.022em;
-  }
-
-  .hero__lead {
-    margin-top: 22px;
-    max-width: 44ch;
-    color: var(--color-leiendaach);
-    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
-    line-height: 1.5;
-  }
-
-  .hero__aktionen {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .hero__pfeil {
-    display: contents;
-  }
-
-  .hero__fakten {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 28px;
-    list-style: none;
-    margin: 20px 0 0;
-    padding: 0;
-    color: var(--color-leiendaach);
-    font-size: 0.9375rem;
-    line-height: 1.35;
-  }
-
-  .hero__fakten li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hero__fakten svg {
-    color: var(--color-nuecht);
-  }
-
-  .hero__fakten strong {
-    color: var(--color-nuecht);
-  }
-
-  /* Zeichnung mit Schalter: mobil unter den Fakten, über die ganze Breite */
-  .hero__bild-raster {
-    margin-top: 28px;
-  }
-
-  .hero__bild {
-    position: relative;
-  }
-
-  .hero__schalter {
-    position: absolute;
-    left: 0;
-    top: 0;
-  }
-
-  @media (max-width: 63.999rem) {
-    .hero__bild {
-      grid-column: voll;
-    }
-
-    .hero__schalter {
-      left: var(--rand);
-      top: 8px;
-    }
-  }
-
-  /* Desktop: die Zeichnung steht rechts neben dem Text, der Schalter hängt links daneben */
-  @media (min-width: 64rem) {
-    .hero {
-      padding-top: 52px;
-    }
-
-    .hero__inhalt {
-      grid-column: 2 / 9;
-    }
-
-    .hero__titel {
-      font-size: clamp(3.25rem, 1.2rem + 3.9vw, 4.875rem);
-    }
-
-    .hero__bild-raster {
-      position: absolute;
-      inset: 96px 0 auto;
-      margin: 0;
-      pointer-events: none;
-    }
-
-    /* Die Zeichnung läuft rechts bis an den Bildschirmrand aus */
-    .hero__bild {
-      grid-column: 9 / -1;
-      max-width: 780px;
-      pointer-events: auto;
-    }
-
-    .hero__horizont {
-      margin-left: 36px;
-      width: calc(100% - 36px);
-    }
-
-    .hero__schalter {
-      left: -12px;
-      top: 26px;
-    }
-  }
-
-  /* ---------- Die fünf Leistungen: wie die Beschriftung im Verteiler ---------- */
-  .wahl {
-    margin-top: 40px;
-  }
-
-  .wahl__titel {
-    margin-bottom: 12px;
-  }
-
-  .wahl__liste {
-    display: grid;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 2px solid var(--color-nuecht);
-    border-bottom: 1px solid var(--linie-stark);
-  }
-
-  .kachel {
-    display: flex;
-    min-width: 0;
-  }
-
-  .kachel__link {
-    position: relative;
-    display: grid;
-    flex: 1;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      'nr nr'
-      'symbol name'
-      'symbol kurz';
-    align-content: start;
-    column-gap: 12px;
-    row-gap: 2px;
-    padding: 14px 16px 16px;
-    color: var(--color-nuecht);
-    text-decoration: none;
-    transition: background-color 220ms ease;
-  }
-
-  .kachel__link:hover {
-    background: var(--color-himmel);
-    color: var(--color-nuecht);
-  }
-
-  .kachel__link:focus-visible {
-    outline-offset: -3px;
-    border-radius: 0;
-  }
-
-  .kachel__nr {
-    grid-area: nr;
-    margin-bottom: 10px;
-    color: var(--color-leiendaach);
-    font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.14em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .kachel__symbol {
-    grid-area: symbol;
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border: 1.5px solid var(--linie-stark);
-    border-radius: 50%;
-    color: var(--color-nuecht);
-    transition:
-      border-color 220ms ease,
-      background-color 220ms ease;
-  }
-
-  .kachel__link:hover .kachel__symbol {
-    border-color: var(--color-nuecht);
-    background: var(--color-karte);
-  }
-
-  .kachel__name {
-    grid-area: name;
-    align-self: center;
     font-family: var(--font-display);
-    font-size: 1.1875rem;
-    font-weight: 640;
-    line-height: 1.15;
-    hyphens: manual;
-    overflow-wrap: normal;
-  }
-
-  .kachel__kurz {
-    grid-area: kurz;
-    margin-top: 4px;
-    color: var(--color-leiendaach);
-    font-size: 0.875rem;
-    line-height: 1.35;
-  }
-
-  .kachel__link:hover .kachel__name {
-    text-decoration: underline;
-    text-decoration-color: var(--color-bletz-giel);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.18em;
-  }
-
-  /* Desktop: fünf Felder nebeneinander, getrennt durch feine Linien; Symbol und Nummer in einer Zeile */
-  @media (min-width: 64rem) {
-    .wahl__liste {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .kachel + .kachel {
-      border-left: 1px solid var(--linie);
-    }
-
-    .kachel__link {
-      grid-template-columns: auto minmax(0, 1fr);
-      grid-template-areas:
-        'symbol nr'
-        'name name'
-        'kurz kurz';
-      padding: 16px 18px 18px;
-    }
-
-    .kachel__nr {
-      align-self: start;
-      justify-self: end;
-      margin: 0;
-    }
-
-    .kachel__symbol {
-      margin-bottom: 12px;
-    }
-  }
-
-  /* Zeile über den Leistungen: Frage links, Leute und Ort rechts (mobil: Fakten zuerst, unter den Knöpfen) */
-  .hero__leiste {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    margin-top: 20px;
-  }
-
-  .hero__leiste .hero__fakten {
-    order: -1;
-    margin: 0;
-  }
-
-  .hero__leiste .wahl__titel {
-    margin: 0;
-  }
-
-  .hero__leiste + .wahl {
-    margin-top: 10px;
-  }
-
-  @media (min-width: 64rem) {
-    .hero__leiste {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 32px;
-      margin-top: 36px;
-    }
-
-    .hero__leiste .hero__fakten {
-      order: 0;
-      gap: 4px 24px;
-      font-size: 0.875rem;
-    }
-  }
-
-  /* Laptops: Text etwas breiter, die Zeichnung etwas schmaler */
-  @media (min-width: 64rem) and (max-width: 79.999rem) {
-    .hero__inhalt {
-      grid-column: 2 / 10;
-    }
-
-    .hero__bild {
-      grid-column: 10 / -1;
-    }
-  }
-
-  /* Tablet: drei und zwei */
-  @media (min-width: 48rem) and (max-width: 63.999rem) {
-    .wahl__liste {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    .kachel:nth-child(-n + 3) {
-      grid-column: span 2;
-    }
-
-    .kachel:nth-child(n + 4) {
-      grid-column: span 3;
-      border-top: 1px solid var(--linie);
-    }
-
-    .kachel:not(:first-child):not(:nth-child(4)) {
-      border-left: 1px solid var(--linie);
-    }
-
-    .kachel__nr {
-      margin-bottom: 8px;
-    }
-  }
-
-  /* Handy: zwei Spalten, die letzte über die ganze Breite; nur Symbol und Name */
-  @media (max-width: 47.999rem) {
-    .hero__leiste {
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .hero__leiste + .wahl {
-      margin-top: 8px;
-    }
-
-    .wahl__liste {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .kachel:nth-child(even) {
-      border-left: 1px solid var(--linie);
-    }
-
-    .kachel:nth-child(n + 3) {
-      border-top: 1px solid var(--linie);
-    }
-
-    .kachel:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-
-    .kachel__link {
-      grid-template-areas: 'symbol name';
-      column-gap: 10px;
-      align-items: center;
-      min-height: 56px;
-      padding: 8px 10px;
-    }
-
-    .kachel__nr,
-    .kachel__kurz {
-      display: none;
-    }
-
-    .kachel__symbol {
-      width: 32px;
-      height: 32px;
-    }
-
-    .kachel__symbol svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .kachel__name {
-      font-size: clamp(0.875rem, 0.2rem + 3.3vw, 1rem);
-      line-height: 1.15;
-      hyphens: auto;
-    }
-
-    .hero__aktionen {
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .hero__aktionen .knopf--gross {
-      min-height: 52px;
-      padding: 13px 18px;
-      font-size: 1rem;
-    }
-  }
-
-  /* Schmale Handys: Kopfleiste und Logo nennen den Betrieb schon; die Frage über den Leistungen
-     bleibt für Vorleser (sie benennt die Navigation), damit alle fünf Leistungen ins Bild passen */
-  @media (max-width: 29.999rem) {
-    .hero {
-      padding-top: 24px;
-    }
-
-    .hero__leiste {
-      gap: 0;
-    }
-
-    .hero__leiste .wahl__titel {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .hero__fakten {
-      gap: 4px;
-      font-size: 0.875rem;
-    }
-
-    .hero__leiste + .wahl {
-      margin-top: 14px;
-    }
-
-    .kachel__link {
-      min-height: 50px;
-      padding-block: 6px;
-    }
-
-    .hero__marke,
-    .hero__pfeil {
-      display: none;
-    }
-
-    .hero__titel {
-      margin-top: 0;
-    }
-
-    .hero__aktionen .knopf--gross {
-      padding-inline: 12px;
-    }
-  }
-
-  @media (max-width: 23.999rem) {
-    .hero__titel {
-      font-size: 2.125rem;
-    }
-
-    .hero__lead {
-      margin-top: 14px;
-      font-size: 1.03rem;
-      line-height: 1.45;
-    }
-
-    .hero__aktionen {
-      margin-top: 18px;
-    }
-  }
-
-  /* Laptops mit wenig Höhe: kompakter, damit die Leistungen im ersten Bildschirm stehen. Die
-     Überzeile entfällt (das Logo nennt den Betrieb schon), die Schrift richtet sich nach der Höhe. */
-  @media (min-width: 64rem) and (max-height: 940px) {
-    .hero {
-      padding-top: 26px;
-    }
-
-    .hero__lead {
-      max-width: 52ch;
-    }
-
-    .hero__aktionen {
-      margin-top: 20px;
-    }
-
-    .hero__leiste {
-      margin-top: 24px;
-    }
-
-    .hero__marke {
-      display: none;
-    }
-
-    .hero__titel {
-      margin-top: 0;
-      font-size: clamp(2.5rem, 7.2vh, 4.25rem);
-    }
-
-    .hero__fakten {
-      margin-top: 14px;
-    }
-
-    .hero__lead {
-      margin-top: 14px;
-      font-size: 1.125rem;
-    }
-
-    .hero__aktionen {
-      margin-top: 20px;
-    }
-
-    .hero__aktionen .knopf--gross {
-      min-height: 50px;
-      padding: 12px 22px;
-    }
-
-    .hero__leiste + .wahl {
-      margin-top: 8px;
-    }
-
-    .kachel__symbol {
-      margin-bottom: 8px;
-    }
-
-    .kachel__link {
-      padding-block: 12px 14px;
-    }
-
-    .kachel__symbol {
-      width: 36px;
-      height: 36px;
-    }
-
-    .kachel__kurz {
-      font-size: 0.8125rem;
-    }
-
-    .hero__bild-raster {
-      inset-block-start: 64px;
-    }
-  }
-
-  /* ---------- Leistungen ausführlich: eine Reihe je Leistung ---------- */
-  .dienste__liste {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--linie);
-  }
-
-  .dienst {
-    display: grid;
-    gap: 20px 32px;
-    padding-block: 32px;
-    border-bottom: 1px solid var(--linie);
-  }
-
-  .dienst__foto img {
-    aspect-ratio: 3 / 2;
-    border-radius: 12px;
-  }
-
-  .dienst__nr {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: var(--color-leiendaach);
-    font-size: 0.8125rem;
     font-weight: 650;
-    letter-spacing: 0.14em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .dienst__symbol {
-    display: inline-grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border: 1.5px solid var(--linie-stark);
-    border-radius: 50%;
-    color: var(--color-nuecht);
-  }
-
-  .dienst__titel {
-    margin-top: 14px;
-    font-size: clamp(1.625rem, 1.25rem + 1.3vw, 2.375rem);
-  }
-
-  /* Titel-Link: der gelbe Marker zieht beim Überfahren unter dem Wort durch */
-  .dienst__titel a {
-    color: inherit;
-    text-decoration: none;
-    background-image: linear-gradient(var(--marker), var(--marker));
-    background-position: 0 92%;
-    background-repeat: no-repeat;
-    background-size: 0 0.36em;
-    transition: background-size 450ms var(--sanft);
-  }
-
-  .dienst__titel a:hover,
-  .dienst__titel a:focus-visible {
-    background-size: 100% 0.36em;
-  }
-
-  .dienst__beschreibung {
-    margin-top: 12px;
-    max-width: 56ch;
-    color: var(--color-lei);
-  }
-
-  .dienst__punkte {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 22px;
-    list-style: none;
-    margin: 16px 0 0;
-    padding: 0;
-    color: var(--color-leiendaach);
-    font-size: 0.9375rem;
-  }
-
-  .dienst__punkte li {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .dienst__punkte li::before {
-    content: '';
-    flex: none;
-    width: 10px;
-    height: 1.5px;
-    background: var(--linie-stark);
-    translate: 0 -0.3em;
-  }
-
-  .dienst__link {
-    margin-top: 14px;
-  }
-
-  @media (min-width: 48rem) {
-    .dienst {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: center;
-    }
-
-    .dienst--rechts .dienst__foto {
-      order: 2;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .dienst {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      column-gap: 64px;
-      padding-block: 44px;
-    }
-
-    .dienst--rechts {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    }
-  }
-
-  /* ---------- Projekt-Check: der Auftragszettel ---------- */
-  .check__raster {
-    display: grid;
-    gap: 32px;
-    isolation: isolate;
-  }
-
-  .check__anrufen {
-    margin-top: 20px;
-    color: var(--color-leiendaach);
-  }
-
-  .check__anrufen a {
-    font-weight: 650;
-  }
-
-  @media (min-width: 64rem) {
-    .check__raster {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      column-gap: 72px;
-      align-items: start;
-    }
-
-    .check__kopf {
-      position: sticky;
-      top: calc(var(--kopf-ist, 92px) + 32px);
-    }
-  }
-
-  .zettel {
-    position: relative;
-    padding: 34px 26px 24px;
-    border: 1px solid var(--linie);
-    border-radius: 6px;
-    background: var(--color-karte);
-    box-shadow:
-      0 1px 0 rgb(20 32 51 / 0.04),
-      0 22px 40px -30px rgb(20 32 51 / 0.55);
-  }
-
-  /* Ein zweites Blatt dahinter (liegt im Stapelkontext von .check__raster, also hinter dem Zettel), leicht verdreht: der Block liegt auf dem Tisch */
-  .zettel::after {
-    content: '';
-    position: absolute;
-    inset: 8px -7px -9px 7px;
-    z-index: -1;
-    border: 1px solid var(--linie);
-    border-radius: 6px;
-    background: var(--color-karte);
-    rotate: 1.6deg;
-  }
-
-  /* Abrisskante oben, wie bei einem Block */
-  .zettel::before {
-    content: '';
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    top: 14px;
-    height: 3px;
-    background-image: radial-gradient(circle, var(--linie-stark) 1.3px, transparent 1.6px);
-    background-size: 11px 3px;
-  }
-
-  @media (min-width: 48rem) {
-    .zettel {
-      padding: 40px 36px 30px;
-    }
-  }
-
-  .zettel__kopf {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 16px;
-    color: var(--color-leiendaach);
-    font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .zettel__stand {
-    font-variant-numeric: tabular-nums;
     letter-spacing: 0.06em;
-  }
-
-  .zettel__frage {
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .zettel__frage + .zettel__frage {
-    margin-top: 28px;
-  }
-
-  .zettel__titel {
-    display: block;
-    margin: 18px 0 16px;
-    padding: 0;
-    color: var(--color-nuecht);
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-    font-weight: 630;
-    line-height: 1.15;
-  }
-
-  .zettel__optionen {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
-    gap: 8px;
-  }
-
-  .wahl-knopf {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 54px;
-    padding: 12px 14px;
-    border: 1.5px solid var(--linie);
-    border-radius: 10px;
-    background: var(--color-papier);
-    color: var(--color-nuecht);
-    font-weight: 560;
-    line-height: 1.25;
-    cursor: pointer;
-    hyphens: manual;
-    transition:
-      border-color 180ms ease,
-      background-color 180ms ease,
-      color 180ms ease;
-  }
-
-  .wahl-knopf input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .wahl-knopf:hover {
-    border-color: var(--color-nuecht);
-  }
-
-  .wahl-knopf:has(input:checked) {
-    border-color: var(--color-nuecht);
-    background: var(--color-nuecht);
-    color: var(--color-papier);
-  }
-
-  .wahl-knopf:has(input:focus-visible) {
-    outline: 3px solid var(--color-text-blau);
-    outline-offset: 2px;
-  }
-
-  .zettel__ergebnis:focus {
-    outline: none;
-  }
-
-  .zettel__auswahl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .zettel__auswahl li {
-    padding: 6px 12px;
-    border-radius: 8px;
-    background: var(--color-nuecht);
-    color: var(--color-papier);
-    font-weight: 600;
-  }
-
-  .zettel__unter {
-    margin-top: 22px;
-    color: var(--color-nuecht);
-    font-weight: 650;
-  }
-
-  .zettel__liste {
-    display: grid;
-    gap: 8px;
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 0;
-  }
-
-  /* Kästchen zum Abhaken, wie auf einem Zettel */
-  .zettel__liste li {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .zettel__liste li::before {
-    content: '';
-    flex: none;
-    width: 14px;
-    height: 14px;
-    border: 1.5px solid var(--linie-stark);
-    border-radius: 3px;
-    translate: 0 2px;
-  }
-
-  .zettel__fuss {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
-    margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1px dashed var(--linie-stark);
-  }
-
-  .zettel__fuss .knopf {
-    margin-left: auto;
-  }
-
-  .zettel__zurueck {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-text-blau);
-    font: inherit;
-    font-weight: 650;
-    cursor: pointer;
-  }
-
-  .zettel__zurueck:hover {
-    text-decoration: underline;
-  }
-
-  .zettel__pfeil-links {
-    rotate: 180deg;
-  }
-
-  .zettel__weiter[disabled] {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  .zettel [hidden] {
-    display: none !important;
-  }
-
-  /* ---------- Über uns: kleines Porträt wie ein Polaroid ---------- */
-  .ueber-start__inhalt {
-    display: grid;
-    gap: 28px;
-    align-items: center;
-  }
-
-  @media (min-width: 48rem) {
-    .ueber-start__inhalt {
-      grid-template-columns: 210px minmax(0, 1fr);
-      gap: 56px;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .ueber-start__inhalt {
-      grid-template-columns: 240px minmax(0, 46rem);
-      column-gap: 80px;
-    }
-  }
-
-  .portrait {
-    justify-self: start;
-    margin: 0;
-  }
-
-  .portrait__rahmen {
-    width: 180px;
-    padding: 9px 9px 11px;
-    border-radius: 3px;
-    background: #ffffff;
-    box-shadow:
-      0 1px 2px rgb(20 32 51 / 0.14),
-      0 16px 30px -18px rgb(20 32 51 / 0.55);
-    rotate: -2.5deg;
-    transition: rotate 500ms var(--sanft);
-  }
-
-  .portrait:hover .portrait__rahmen {
-    rotate: 0deg;
-  }
-
-  .portrait__bild,
-  .portrait__bild img {
-    display: block;
-    width: 100%;
-  }
-
-  .portrait__bild img {
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 2px;
-    object-fit: cover;
-  }
-
-  .portrait__text {
-    display: grid;
-    gap: 2px;
-    margin-top: 16px;
-  }
-
-  .portrait__name {
-    color: var(--color-nuecht);
-    font-family: var(--font-display);
-    font-size: 1.1875rem;
-    font-weight: 650;
-  }
-
-  .portrait__rolle {
-    color: var(--color-leiendaach);
-    font-size: 0.9375rem;
-  }
-
-  .portrait .foto__hinweis {
-    margin-top: 4px;
-  }
-
-  .ueber-start__text .lead {
-    margin-top: 18px;
-    color: var(--color-lei);
-  }
-
-  .ueber-start__links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 28px;
-    margin-top: 18px;
-  }
-
-  .ueber-start__jobs {
-    color: var(--color-leiendaach);
-  }
-
-  .ueber-start__stellen {
-    list-style: none;
-    margin: 8px 0 0;
-    padding: 0;
-  }
-
-  .ueber-start__stellen li + li {
-    margin-top: 4px;
-  }
-
-  html[data-licht='an'] .hero__titel .marker {
-    background: none;
-    color: #ffd257;
-    text-shadow: 0 0 28px rgb(255 202 36 / 0.45);
-  }
-
-  html[data-licht='an'] .portrait__rahmen {
-    background: #ece6da;
-  }
-}
-
-/* ------------------------------------------------------------------
-   Lichtschalter (src/components/Lichtschalter.astro)
-------------------------------------------------------------------- */
-@layer components {
-  .schalter {
-    --platte: 84px;
-    --wippe: 52px;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-leiendaach);
-    font: inherit;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
     text-transform: uppercase;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
-
-  html:not(.js) .schalter {
-    display: none;
-  }
-
-  .schalter__platte {
-    display: grid;
-    place-items: center;
-    width: var(--platte);
-    height: var(--platte);
-    border: 1px solid #d6cdbc;
-    border-radius: 12px;
-    background: linear-gradient(155deg, #ffffff 0%, #f1ece1 100%);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 2px 3px rgb(20 32 51 / 0.14),
-      0 12px 24px -14px rgb(20 32 51 / 0.55);
-    transition: box-shadow 300ms ease;
-  }
-
-  .schalter__wippe {
-    position: relative;
-    width: var(--wippe);
-    height: var(--wippe);
-    border-radius: 8px;
-    background: linear-gradient(180deg, #fdfcf9 0%, #e6dfd1 100%);
-    box-shadow:
-      inset 0 -7px 9px -6px rgb(0 0 0 / 0.16),
-      0 4px 3px -2px rgb(0 0 0 / 0.22);
-    transform: perspective(220px) rotateX(12deg);
-    transition:
-      transform 240ms cubic-bezier(0.3, 1.5, 0.5, 1),
-      box-shadow 240ms ease,
-      background 240ms ease;
-  }
-
-  .schalter[aria-pressed='true'] .schalter__wippe {
-    background: linear-gradient(0deg, #fdfcf9 0%, #e6dfd1 100%);
-    box-shadow:
-      inset 0 7px 9px -6px rgb(0 0 0 / 0.16),
-      0 -3px 3px -2px rgb(0 0 0 / 0.16);
-    transform: perspective(220px) rotateX(-12deg);
-  }
-
-  /* Orientierungslicht: leuchtet, solange das Licht aus ist */
-  .schalter__led {
-    position: absolute;
-    left: 50%;
-    bottom: 9px;
-    width: 6px;
-    height: 6px;
-    margin-left: -3px;
-    border-radius: 50%;
-    background: #ffae3d;
-    box-shadow: 0 0 6px 1px rgb(255 160 50 / 0.85);
-    transition:
-      background 300ms ease,
-      box-shadow 300ms ease;
-  }
-
-  .schalter[aria-pressed='true'] .schalter__led {
-    background: #b9b2a3;
-    box-shadow: none;
-  }
-
-  .schalter:hover .schalter__platte {
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 2px 3px rgb(20 32 51 / 0.14),
-      0 16px 30px -14px rgb(20 32 51 / 0.6);
-  }
-
-  .schalter:focus-visible {
-    outline: none;
-  }
-
-  .schalter:focus-visible .schalter__platte {
-    outline: 3px solid var(--color-text-blau);
-    outline-offset: 4px;
-  }
-
-  .schalter--klick .schalter__platte {
-    animation: schalter-klick 220ms ease;
-  }
-
-  /* Am Abend: die Platte im warmen Licht, ein Schein um den Schalter */
-  html[data-licht='an'] .schalter__platte {
-    border-color: #4a5a72;
-    background: linear-gradient(155deg, #efe9dc 0%, #d8d0c0 100%);
-    box-shadow:
-      0 0 0 1px rgb(255 210 87 / 0.18),
-      0 0 40px rgb(255 202 36 / 0.22),
-      0 12px 24px -14px rgb(0 0 0 / 0.7);
-  }
-
-  .schalter--klein {
-    --platte: 30px;
-    --wippe: 18px;
-    flex-direction: row;
-  }
-
-  .schalter--klein .schalter__platte {
-    border-radius: 6px;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-  }
-
-  .schalter--klein .schalter__wippe {
-    border-radius: 4px;
-  }
-
-  .schalter--klein .schalter__led {
-    bottom: 3px;
-    width: 4px;
-    height: 4px;
-    margin-left: -2px;
-  }
-
-  /* In der Kontaktleiste: rechts vor den Sprachen */
-  .topbar__rechts {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  @media (max-width: 47.999rem) {
-    .topbar__rechts {
-      gap: 8px;
-    }
-  }
-}
-
-@keyframes schalter-klick {
-  50% {
-    scale: 0.97;
-  }
-}
-
-/* Abendlicht breitet sich vom Schalter aus (src/scripts/licht.ts) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 2;
 }
 
 /* ------------------------------------------------------------------
    Unterseiten im selben Stil
 ------------------------------------------------------------------- */
 @layer components {
-  /* Menü: aktuelle Seite mit gelbem Strich statt dunkler Pille */
-  @media (min-width: 48rem) {
+  /* Menü (ab 1280 px in der Kopfzeile): aktuelle Seite mit gelbem Strich statt dunkler Pille */
+  @media (min-width: 80rem) {
+    .js .nav__unter:not([hidden]) {
+      border-radius: var(--radius-karte);
+    }
+
+    .js .nav__unter .nav__link {
+      border-radius: var(--radius-ui);
+    }
+
     .nav__liste--haupt > li > .nav__link,
     .nav__knopf {
-      border-radius: 8px;
+      border-radius: 4px;
     }
 
     .nav__liste--haupt > li > .nav__link[aria-current='page'],
@@ -1939,18 +705,7 @@ html[data-licht='an'] {
     .nav__liste--haupt > li > .nav__link:hover,
     .nav__knopf:hover,
     .nav__knopf[aria-expanded='true'] {
-      background-color: var(--color-papier);
-    }
-
-    html[data-licht='an'] .nav__liste--haupt > li > .nav__link,
-    html[data-licht='an'] .nav__knopf {
-      color: #f3ebdb;
-    }
-
-    html[data-licht='an'] .nav__liste--haupt > li > .nav__link:hover,
-    html[data-licht='an'] .nav__knopf:hover,
-    html[data-licht='an'] .nav__knopf[aria-expanded='true'] {
-      background-color: rgb(255 255 255 / 0.08);
+      background-color: var(--color-himmel);
     }
   }
 
