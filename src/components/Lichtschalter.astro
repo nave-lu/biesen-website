@@ -1,0 +1,32 @@
+---
+/**
+ * Lichtschalter (Extra, Dezember 2026): ein Wippschalter wie an der Wand. Umlegen stellt die ganze
+ * Seite auf Abend (html[data-licht='an']); im gezeichneten Dorf gehen die Fenster an. Der Zustand
+ * bleibt beim Seitenwechsel (localStorage, nur in diesem Browser). Das kleine Orientierungslicht
+ * auf der Wippe leuchtet, solange das Licht aus ist, wie bei echten Schaltern.
+ *
+ * Ein echter Knopf mit aria-pressed; ohne JavaScript ausgeblendet (er hätte keine Wirkung).
+ * Logik: src/scripts/licht.ts, Aussehen: src/styles/handwerk.css (.schalter).
+ */
+import type { Dict } from '@/i18n';
+
+interface Props {
+  t: Dict;
+  /** gross: Startseite neben der Zeichnung; klein: Kontaktleiste auf allen Seiten */
+  variante?: 'gross' | 'klein';
+  class?: string;
+}
+const { t, variante = 'gross', class: klasse = '' } = Astro.props;
+---
+<button
+  class:list={['schalter', `schalter--${variante}`, klasse]}
+  type="button"
+  aria-pressed="false"
+  title={t.licht.titel}
+  data-lichtschalter
+>
+  <span class="schalter__platte" aria-hidden="true">
+    <span class="schalter__wippe"><span class="schalter__led"></span></span>
+  </span>
+  <span class:list={['schalter__text', variante === 'klein' && 'sr-only']}>{t.licht.label}</span>
+</button>

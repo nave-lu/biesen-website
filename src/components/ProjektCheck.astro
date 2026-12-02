@@ -1,0 +1,104 @@
+---
+/**
+ * Projekt-Check (Extra, Dezember 2026): drei Fragen zum Antippen (Worum geht es, Gebäude, Wann),
+ * danach ein „Auftragszettel“ mit der Auswahl und einer kurzen Liste, was für das Angebot hilft,
+ * und der Weg ins Anfrageformular, vorausgefüllt (?anliegen=…&gebaeude=…&start=…, siehe
+ * src/scripts/formular.ts).
+ *
+ * Ohne JavaScript ist es ein normales GET-Formular mit allen drei Fragen, das auf die Kontaktseite
+ * führt. Mit JavaScript (src/scripts/projektcheck.ts) kommt eine Frage nach der anderen; nach der
+ * Auswahl geht es von selbst weiter, bei Hausgeräten entfällt die Frage nach dem Gebäude (wie im
+ * Formular). Optionen und Beschriftungen kommen aus dem Anfrageformular (t.formular).
+ */
+import Icon from './Icon.astro';
+import { escapeHtml, fmt, type Dict } from '@/i18n';
+import { path, type Lang } from '@/i18n/config';
+import { site, telHref } from '@/lib/site';
+
+interface Props {
+  lang: Lang;
+  t: Dict;
+}
+const { lang, t } = Astro.props;
+const c = t.check;
+const f = t.formular;
+const ANLIEGEN = ['neubau', 'renovierung', 'licht', 'photovoltaik', 'ladestation', 'sicherheit', 'hausgeraet', 'anderes'] as const;
+const GEBAEUDE = ['haus', 'wohnung', 'betrieb', 'landwirtschaft', 'oeffentlich'] as const;
+const START = ['bald', 'dreiMonate', 'spaeter'] as const;
+const fragen = [
+  { name: 'anliegen', legende: f.anliegen.legende, optionen: ANLIEGEN.map((a) => [a, f.anliegen.optionen[a]] as const) },
+  { name: 'gebaeude', legende: f.gebaeude.legende, optionen: GEBAEUDE.map((g) => [g, f.gebaeude.optionen[g]] as const) },
+  { name: 'start', legende: f.start.label, optionen: START.map((s) => [s, f.start.optionen[s]] as const) },
+];
+const anrufen = fmt(escapeHtml(c.anrufen), { tel: `<a href="${telHref}" class="zahl">${escapeHtml(site.telefon.anzeige)}</a>` });
+---
+<section class="sektion check" id="projekt-check" aria-labelledby="check-h">
+  <div class="raster">
+    <div class="check__raster">
+      <div class="check__kopf">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h2 id="check-h">{c.h2}</h2>
+        <p class="lead sektion__lead">{c.intro}</p>
+        <p class="check__anrufen" set:html={anrufen} />
+      </div>
+
+      <form
+        class="zettel"
+        method="get"
+        action={`${path(lang, 'kontakt')}#anfrage`}
+        data-check
+        data-schritt={c.schritt}
+        data-fertig={c.fertig}
+        data-listen={JSON.stringify(c.listen)}
+      >
+        <p class="zettel__kopf">
+          <span class="zettel__marke">{c.zettel}</span>
+          <span class="zettel__stand" data-check-stand aria-live="polite"></span>
+        </p>
+
+        {
+          fragen.map((q, i) => (
+            <fieldset class="zettel__frage" data-frage={q.name} data-index={i}>
+              <legend class="zettel__titel">{q.legende}</legend>
+              <div class="zettel__optionen">
+                {q.optionen.map(([wert, text]) => (
+                  <label class="wahl-knopf">
+                    <input type="radio" name={q.name} value={wert} />
+                    <span>{text}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+
+        <div class="zettel__ergebnis" data-check-ergebnis hidden tabindex="-1">
+          <p class="zettel__titel">{c.ergebnisH}</p>
+          <ul class="zettel__auswahl" data-check-auswahl></ul>
+          <p class="zettel__unter">{c.bereitlegen}</p>
+          <ul class="zettel__liste" data-check-liste></ul>
+        </div>
+
+        <div class="zettel__fuss">
+          <button type="button" class="zettel__zurueck" data-check-zurueck hidden>
+            <Icon name="pfeil" size={18} class="zettel__pfeil-links" />{c.zurueck}
+          </button>
+          <button type="button" class="zettel__zurueck" data-check-neu hidden>{c.neu}</button>
+          <button type="button" class="knopf knopf--hell zettel__weiter" data-check-weiter hidden>
+            {c.naechste}
+            <Icon name="pfeil" size={18} />
+          </button>
+          <button type="submit" class="knopf" data-check-senden>
+            {c.weiter}
+            <Icon name="pfeil" size={20} />
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initProjektCheck } from '@/scripts/projektcheck';
+  initProjektCheck();
+</script>

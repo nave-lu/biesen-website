@@ -1,0 +1,195 @@
+---
+/**
+ * Gezeichneter Blick ins Ösling (Startseite, rechts neben der Überschrift): Hügel, ein Dorf mit
+ * Kirche und Schieferdächern, Tannen, eine Stromleitung ins Dorf, Straßenlaternen und ein kleiner
+ * Bus. Reine Zeichnung (aria-hidden), in Tinte auf Papier.
+ *
+ * Mit dem Lichtschalter (html[data-licht='an']) wird es Abend: Mond statt Sonne, Sterne, die
+ * Laternen leuchten, und die Fenster gehen nacheinander an (nicht alle, wie im echten Dorf).
+ * Farben und Übergänge: src/styles/handwerk.css (.hz-…), Verzögerung je Fenster über --d.
+ */
+interface Props {
+  class?: string;
+}
+const { class: klasse = '' } = Astro.props;
+
+interface Haus {
+  x: number;
+  y: number; // Unterkante
+  b: number; // Breite
+  h: number; // Wandhöhe
+  d: number; // Dachhöhe
+  fenster: [number, number][]; // Fenster relativ zur linken Oberkante der Wand
+  tuer?: number; // x der Tür relativ zur Wand
+}
+
+/** Häuser von hinten nach vorn; Fensterkoordinaten relativ zur Wand */
+const HAEUSER: Haus[] = [
+  { x: 140, y: 238, b: 42, h: 27, d: 19, fenster: [[8, 7], [27, 7]] },
+  { x: 186, y: 234, b: 58, h: 33, d: 24, fenster: [[8, 6], [25, 6], [42, 6], [8, 20], [42, 20]], tuer: 25 },
+  { x: 348, y: 235, b: 40, h: 27, d: 20, fenster: [[8, 7], [25, 7]] },
+  { x: 392, y: 241, b: 52, h: 31, d: 22, fenster: [[8, 6], [22, 6], [36, 6], [8, 19], [36, 19]], tuer: 21 },
+  { x: 452, y: 252, b: 36, h: 25, d: 17, fenster: [[7, 7], [22, 7]] },
+  // vorn links, näher und größer
+  { x: 30, y: 312, b: 66, h: 40, d: 30, fenster: [[10, 8], [30, 8], [50, 8], [10, 24], [50, 24]], tuer: 29 },
+  { x: 104, y: 316, b: 46, h: 32, d: 23, fenster: [[8, 8], [30, 8], [8, 20]] },
+];
+
+/** Welche Fenster bleiben am Abend dunkel (Haus-Index, Fenster-Index) */
+const DUNKEL = new Set(['1-4', '3-1', '5-2', '0-1']);
+
+/** Reihenfolge, in der die Fenster angehen: fest, aber nicht der Reihe nach */
+let n = 0;
+const fenster = HAEUSER.flatMap((h, i) =>
+  h.fenster.map(([fx, fy], j) => {
+    const nr = n++;
+    return {
+      x: h.x + fx,
+      y: h.y - h.h + fy,
+      w: h.b > 50 ? 8 : 7,
+      hoehe: h.b > 50 ? 10 : 9,
+      an: !DUNKEL.has(`${i}-${j}`),
+      d: ((nr * 7) % 23) * 60 + 200,
+    };
+  }),
+);
+
+const dach = (h: Haus) => `M${h.x - 4},${h.y - h.h} L${h.x + h.b / 2},${h.y - h.h - h.d} L${h.x + h.b + 4},${h.y - h.h} Z`;
+
+/** Tannen: Spitze x, Fuß y, Breite */
+const TANNEN: [number, number, number][] = [
+  [402, 190, 14], [416, 186, 16], [431, 191, 13], [446, 184, 17], [462, 189, 14], [478, 186, 16], [494, 192, 13],
+  [560, 288, 22], [582, 282, 26], [604, 288, 22], [626, 283, 24],
+  [236, 300, 16], [252, 304, 14],
+];
+
+const STERNE: [number, number][] = [
+  [60, 40], [128, 82], [196, 28], [262, 64], [338, 30], [402, 78], [452, 22], [618, 44], [96, 128], [300, 112], [596, 118], [20, 96],
+];
+
+const LATERNEN: [number, number][] = [
+  [336, 268],
+  [402, 290],
+  [474, 316],
+];
+---
+<svg
+  class:list={['horizont', klasse]}
+  viewBox="0 0 640 360"
+  aria-hidden="true"
+  focusable="false"
+  preserveAspectRatio="xMidYMax meet"
+>
+  <defs>
+    <filter id="hz-weich" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" />
+    </filter>
+    <radialGradient id="hz-schein">
+      <stop offset="0" stop-color="#ffd86b" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#ffd86b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Himmel: Sonne am Tag, Mond und Sterne am Abend -->
+  <g class="hz-sonne">
+    <circle cx="556" cy="74" r="19" />
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((g) => <line x1="556" y1="46" x2="556" y2="38" transform={`rotate(${g} 556 74)`} />)}
+  </g>
+  <g class="hz-mond">
+    <circle class="hz-mond__scheibe" cx="556" cy="74" r="18" />
+    <circle class="hz-mond__schatten" cx="565" cy="67" r="15" />
+  </g>
+  <g class="hz-sterne">
+    {STERNE.map(([x, y], i) => <path d={`M${x},${y - 4} L${x},${y + 4} M${x - 4},${y} L${x + 4},${y}`} style={`--d:${(i % 5) * 0.7}s`} />)}
+  </g>
+  <path class="hz-wolke" d="M88,92 c4,-12 22,-14 28,-4 c6,-8 22,-6 22,6 c9,0 12,10 4,13 l-58,0 c-8,-2 -6,-15 4,-15 Z" />
+
+  <!-- Hügel hinten mit Wald -->
+  <path class="hz-huegel-fern hz-flaeche" d="M0,212 C60,190 100,176 150,182 C200,188 230,206 280,196 C330,186 360,160 420,166 C480,172 500,198 560,190 C600,184 620,170 640,168 L640,360 L0,360 Z" />
+  <path class="hz-kante" d="M0,212 C60,190 100,176 150,182 C200,188 230,206 280,196 C330,186 360,160 420,166 C480,172 500,198 560,190 C600,184 620,170 640,168" />
+  {TANNEN.slice(0, 7).map(([x, y, b]) => <path class="hz-tanne" d={`M${x},${y - b * 1.6} L${x - b / 2},${y} L${x + b / 2},${y} Z`} />)}
+
+  <!-- Dorfhügel -->
+  <path class="hz-huegel hz-flaeche" d="M0,262 C80,246 150,232 230,229 C310,226 390,236 470,252 C540,266 600,268 640,262 L640,360 L0,360 Z" />
+  <path class="hz-kante" d="M0,262 C80,246 150,232 230,229 C310,226 390,236 470,252 C540,266 600,268 640,262" />
+
+  <!-- Kirche: Schiff und Turm -->
+  <g class="hz-haus">
+    <path class="hz-wand" d="M252,231 h58 v-30 h-58 Z" />
+    <path class="hz-dach" d="M248,201 L281,183 L314,201 Z" />
+    <path class="hz-wand" d="M310,231 h24 v-76 h-24 Z" />
+    <path class="hz-dach" d="M307,155 L322,117 L337,155 Z" />
+    <path class="hz-strich" d="M322,117 v-12 M317,110 h10" />
+  </g>
+
+  <!-- Häuser im Dorf (die ersten fünf) -->
+  {
+    HAEUSER.slice(0, 5).map((h) => (
+      <g class="hz-haus">
+        <path class="hz-wand" d={`M${h.x},${h.y} h${h.b} v-${h.h} h-${h.b} Z`} />
+        <path class="hz-dach" d={dach(h)} />
+        {h.tuer !== undefined && <path class="hz-strich" d={`M${h.x + h.tuer},${h.y} v-11 h7 v11`} />}
+      </g>
+    ))
+  }
+
+  <!-- Straße vom Dorf nach vorn rechts -->
+  <path class="hz-strasse hz-flaeche" d="M292,238 C294,270 348,286 404,304 C452,319 478,338 486,360 L534,360 C522,334 488,314 434,296 C374,278 314,266 306,238 Z" />
+  <path class="hz-kante" d="M292,238 C294,270 348,286 404,304 C452,319 478,338 486,360 M534,360 C522,334 488,314 434,296 C374,278 314,266 306,238" />
+
+  <!-- Vordergrund -->
+  <path class="hz-boden hz-flaeche" d="M0,318 C120,300 260,306 380,314 C470,320 560,306 640,300 L640,360 L0,360 Z" />
+  <path class="hz-kante" d="M0,318 C120,300 260,306 380,314 C470,320 560,306 640,300" />
+  {TANNEN.slice(7).map(([x, y, b]) => <path class="hz-tanne" d={`M${x},${y - b * 1.7} L${x - b / 2},${y} L${x + b / 2},${y} Z M${x},${y} v5`} />)}
+
+  <!-- Häuser vorn links -->
+  {
+    HAEUSER.slice(5).map((h) => (
+      <g class="hz-haus">
+        <path class="hz-wand" d={`M${h.x},${h.y} h${h.b} v-${h.h} h-${h.b} Z`} />
+        <path class="hz-dach" d={dach(h)} />
+        {h.tuer !== undefined && <path class="hz-strich" d={`M${h.x + h.tuer},${h.y} v-14 h9 v14`} />}
+      </g>
+    ))
+  }
+
+  <!-- Fenster: Schein (weich) und Scheibe -->
+  <g class="hz-schein" filter="url(#hz-weich)">
+    {fenster.filter((f) => f.an).map((f) => <rect x={f.x - 2} y={f.y - 2} width={f.w + 4} height={f.hoehe + 4} style={`--d:${f.d}ms`} />)}
+    <circle cx="281" cy="214" r="7" style="--d:1500ms" />
+  </g>
+  <g class="hz-fenster">
+    {fenster.map((f) => <rect class:list={[f.an && 'an']} x={f.x} y={f.y} width={f.w} height={f.hoehe} rx="1" style={`--d:${f.d}ms`} />)}
+    <circle class="an" cx="281" cy="214" r="5" style="--d:1500ms" />
+    <rect class="an" x="318" y="166" width="8" height="12" rx="4" style="--d:900ms" />
+  </g>
+
+  <!-- Stromleitung: zwei Masten, Leitungen ins Dorf -->
+  <g class="hz-leitung">
+    <path class="hz-strich" d="M22,330 v-82 M12,256 h20 M14,264 h16" />
+    <path class="hz-strich" d="M214,318 v-74 M204,252 h20 M206,260 h16" />
+    <path class="hz-draht" d="M12,256 Q113,284 204,252 M32,256 Q123,282 224,252 M224,252 Q250,262 244,234" />
+  </g>
+
+  <!-- Laternen an der Straße -->
+  {
+    LATERNEN.map(([x, y], i) => (
+      <g class="hz-laterne" style={`--d:${600 + i * 350}ms`}>
+        <circle class="hz-laterne__schein" cx={x} cy={y - 24} r="22" fill="url(#hz-schein)" />
+        <path class="hz-strich" d={`M${x},${y} v-24 h-6`} />
+        <path class="hz-laterne__kopf" d={`M${x - 10},${y - 24} h8 l-1,4 h-6 Z`} />
+      </g>
+    ))
+  }
+
+  <!-- Bus des Elektrikers mit Leiter -->
+  <g class="hz-bus">
+    <path class="hz-bus__licht" d="M600,334 L640,322 L640,350 Z" />
+    <path class="hz-wand" d="M540,338 v-24 q0,-4 4,-4 h38 q6,0 10,8 l6,10 q2,4 2,6 v4 Z" />
+    <path class="hz-strich" d="M584,312 l8,12 h-8 Z M546,316 h30 v10 h-30 Z" />
+    <path class="hz-strich" d="M546,306 h40 M550,306 v4 M560,306 v4 M570,306 v4 M580,306 v4" />
+    <path class="hz-blitz" d="M562,328 l-4,6 h4 l-2,5 l6,-7 h-4 l2,-4 Z" />
+    <circle class="hz-rad" cx="552" cy="339" r="5" />
+    <circle class="hz-rad" cx="588" cy="339" r="5" />
+  </g>
+</svg>

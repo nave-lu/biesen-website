@@ -1,31 +1,35 @@
 ---
 /**
- * Startseite (D2). Ziel: In 15 Sekunden ist klar, wer Biesen ist, was der Betrieb macht, wo er
- * arbeitet und wie man ihn erreicht. Reihenfolge:
- * 1. Hero: „Ihr Elektriker im Norden Luxemburgs“, alle Leistungen in einem Satz, Anfrage und
- *    Telefon, darunter die fünf Leistungen als Kacheln (mobil in zwei Spalten), dann zwei Fakten.
- * 2. Laufband mit den Leistungen.
- * 3. Die Leistungen ausführlich (Karten).
- * 4. Über uns: ein Satz, der beim Scrollen Wort für Wort aufleuchtet, Zahlen, offene Stellen.
- * 5. Weg zum Angebot in vier Schritten mit Fortschrittslinie.
- * 6. Projekte (erst, wenn welche freigegeben sind), Marken und Mitgliedschaften (zwei Laufbänder mit
- *    Logos, gegenläufig), Fragen, Kontakt.
+ * Startseite (D2), seit Dezember 2026 im Handwerk-Design (src/styles/handwerk.css). Ziel bleibt:
+ * In 15 Sekunden ist klar, wer Biesen ist, was der Betrieb macht, wo er arbeitet und wie man ihn
+ * erreicht (scripts/dev/erster-bildschirm.mjs prüft das). Reihenfolge:
+ * 1. Hero: Überschrift links, Leistungen in einem Satz, Anfrage und Telefon; rechts der gezeichnete
+ *    Blick ins Ösling mit dem Lichtschalter (Extra: die Seite wird Abend, die Fenster gehen an).
+ *    Darunter Leute und Ort (am Desktop in der Zeile über den Leistungen) und die fünf Leistungen als
+ *    Leiste (mobil in zwei Spalten).
+ * 2. Die Leistungen ausführlich: eine Reihe je Leistung mit Foto, abwechselnd links und rechts.
+ * 3. Projekt-Check (Extra): drei Fragen, danach die Anfrage vorausgefüllt.
+ * 4. Über uns: kleines Foto von Claude Biesen (bis zum echten Foto ein Symbolbild), ein Absatz.
+ * 5. Projekte (erst, wenn welche freigegeben sind), Marken und Mitgliedschaften, Fragen, Kontakt.
  */
 import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Foto from '@/components/Foto.astro';
 import Icon from '@/components/Icon.astro';
-import Leistungskarte from '@/components/Leistungskarte.astro';
+import Horizont from '@/components/Horizont.astro';
+import Lichtschalter from '@/components/Lichtschalter.astro';
+import ProjektCheck from '@/components/ProjektCheck.astro';
 import ProjektEintrag from '@/components/ProjektEintrag.astro';
 import Faq from '@/components/Faq.astro';
 import AnrufenSchreiben from '@/components/AnrufenSchreiben.astro';
+import Markenband from '@/components/Markenband.astro';
 import { rich, stripOpenPoints, typo, useT } from '@/i18n';
 import { path, pathFor, SERVICE_PAGES, type Lang, type ServicePage } from '@/i18n/config';
 import { faqJsonItems, FAQ_KEYS } from '@/lib/faq';
 import { faqPage, leistungsKatalog } from '@/lib/jsonld';
 import { LEISTUNG_ICON } from '@/lib/icons';
 import { kartenPunkte, MARKEN } from '@/lib/leistungen';
-import Markenband from '@/components/Markenband.astro';
 import { heroPaar, startseitenProjekte } from '@/lib/projekte';
 import { projektBild } from '@/lib/bilder';
 import { STOCK, STOCK_FOKUS, STOCK_KARTE } from '@/lib/stock';
@@ -44,39 +48,36 @@ const paar = await heroPaar(lang, testTexte, t.owend.motivStartseite);
 const projekte = await startseitenProjekte();
 const jobs = await offeneJobs();
 
-/** Fotos der Leistungskarten: aus freigegebenen Projekten, sonst ein Symbolbild (src/lib/stock.ts) */
-interface KartenFoto {
+/** Fotos der Leistungen: aus freigegebenen Projekten, sonst ein Symbolbild (src/lib/stock.ts) */
+interface LeistungsFoto {
   bild: ImageMetadata;
   alt: string;
   fokus?: string;
   hinweis?: string;
 }
-async function leistungsFoto(id: string, index = 0): Promise<KartenFoto | null> {
+async function projektFoto(id: string, index = 0): Promise<LeistungsFoto | null> {
   const p = await getEntry('projekte', id);
   if (!p || (!DEV && !p.data.freigabe)) return null;
   const f = p.data.fotos[index];
   const bild = f ? projektBild(f.bild) : null;
   return f && bild ? { bild, alt: f.alt[lang] } : null;
 }
-const projektFotos: Partial<Record<ServicePage, KartenFoto | null>> = {
-  installation: await leistungsFoto('fertighaus-module'),
-  licht: await leistungsFoto('milchviehstall'),
+const projektFotos: Partial<Record<ServicePage, LeistungsFoto | null>> = {
+  installation: await projektFoto('fertighaus-module'),
+  licht: await projektFoto('milchviehstall'),
 };
 const fotos = Object.fromEntries(
   SERVICE_PAGES.map((p) => {
     const s = STOCK_KARTE[p];
-    const symbol: KartenFoto = { bild: STOCK[s], alt: t.stock[s], fokus: STOCK_FOKUS[s], hinweis: t.allgemein.symbolbild };
+    const symbol: LeistungsFoto = { bild: STOCK[s], alt: t.stock[s], fokus: STOCK_FOKUS[s], hinweis: t.allgemein.symbolbild };
     return [p, projektFotos[p] ?? symbol];
   }),
-) as Record<ServicePage, KartenFoto>;
+) as Record<ServicePage, LeistungsFoto>;
 
-/** Der Satz über den Betrieb, Wort für Wort (leuchtet beim Scrollen auf) */
-const woerter = t.home.team.split(' ');
+/** Überschrift: das Wort „Elektriker“ (je Sprache) bekommt den gelben Marker */
+const MARKER = /^(Elektriker|électricien|electrician)$/i;
+const titelWoerter = t.home.h1.split(' ');
 
-/** Laufband: alle Leistungen und was dazugehört, ohne Dopplungen */
-const band = [...new Set(SERVICE_PAGES.flatMap((p) => [t.leistungen[p].name, ...kartenPunkte(t, p).slice(0, 2)]))];
-
-const ablauf = t.seiten.leistungen;
 const jsonld = [
   leistungsKatalog(
     t.home.leistungenH2,
@@ -91,21 +92,21 @@ const ogBild =
 ---
 <Base lang={lang} route={{ page: 'home' }} title={t.seo.home.title} description={t.seo.home.description} ogBild={ogBild} jsonld={jsonld}>
   <section class="hero" aria-labelledby="hero-titel">
-    <div class="hero__licht" aria-hidden="true"></div>
-    <div class="raster">
+    <div class="raster hero__raster">
       <div class="hero__inhalt">
-        <p class="eyebrow eyebrow--pille hero__marke auftritt"><Icon name="blitz" size={16} />{t.meta.ogAlt}</p>
+        <p class="hero__marke">{t.meta.ogAlt}</p>
         <h1 id="hero-titel" class="hero__titel">
           {
-            t.home.h1.split(' ').map((w, i) => (
+            titelWoerter.map((w, i) => (
               <>
-                <span class="hero__wort" style={`--i:${i}`}><span>{w}</span></span>{' '}
+                {MARKER.test(w) ? <span class="marker">{w}</span> : w}
+                {i < titelWoerter.length - 1 ? ' ' : ''}
               </>
             ))
           }
         </h1>
-        <p class="hero__lead auftritt">{t.home.lead}</p>
-        <p class="hero__aktionen auftritt">
+        <p class="hero__lead">{t.home.lead}</p>
+        <p class="hero__aktionen">
           <a class="knopf knopf--gross" href={path(lang, 'kontakt')}>
             {t.allgemein.angebotAnfragen}
             <span class="hero__pfeil"><Icon name="pfeil" size={20} /></span>
@@ -119,19 +120,25 @@ const ogBild =
     </div>
 
     <div class="raster">
-      <nav class="wahl" aria-labelledby="wahl-h">
+      <div class="hero__leiste">
         <p id="wahl-h" class="wahl__titel">{t.home.wahl}</p>
+        <ul class="hero__fakten">
+          <li><Icon name="team" size={18} /><span><strong class="zahl">{site.mitarbeitende}</strong> {t.home.fakten.leute}</span></li>
+          <li><Icon name="ort" size={18} /><span><strong>{t.home.fakten.ortTitel}</strong>, {t.home.fakten.ort}</span></li>
+        </ul>
+      </div>
+      <nav class="wahl" aria-labelledby="wahl-h">
         <ul class="wahl__liste">
           {
             SERVICE_PAGES.map((p, i) => (
-              <li class:list={['kachel', `farbe--${p}`]} style={`--i:${i}`}>
-                <a class="kachel__link" href={path(lang, p)} data-licht>
+              <li class="kachel">
+                <a class="kachel__link" href={path(lang, p)}>
+                  <span class="kachel__nr" aria-hidden="true">{`0${i + 1}`}</span>
                   <span class="kachel__symbol" aria-hidden="true">
-                    <Icon name={LEISTUNG_ICON[p]} size={30} />
+                    <Icon name={LEISTUNG_ICON[p]} size={26} />
                   </span>
                   <span class="kachel__name">{t.leistungen[p].name}</span>
                   <span class="kachel__kurz">{t.leistungen[p].kurz}</span>
-                  <span class="kachel__pfeil" aria-hidden="true"><Icon name="pfeil" size={18} /></span>
                 </a>
               </li>
             ))
@@ -140,61 +147,70 @@ const ogBild =
       </nav>
     </div>
 
-    <div class="raster">
-      <ul class="hero__fakten auftritt">
-        <li><Icon name="team" size={18} /><span><strong class="zahl">{site.mitarbeitende}</strong> {t.home.fakten.leute}</span></li>
-        <li><Icon name="ort" size={18} /><span><strong>{t.home.fakten.ortTitel}</strong>, {t.home.fakten.ort}</span></li>
-      </ul>
+    <!-- Am Desktop rechts neben der Überschrift, mobil unter den Leistungen -->
+    <div class="raster hero__bild-raster">
+      <div class="hero__bild">
+        <Horizont class="hero__horizont" />
+        <Lichtschalter t={t} class="hero__schalter" />
+      </div>
     </div>
   </section>
 
-  <div class="laufband" aria-hidden="true">
-    <div class="laufband__spur">
-      {
-        [0, 1].map(() => (
-          <ul class="laufband__liste">
-            {band.map((x) => (
-              <li>
-                <Icon name="blitz" size={18} />
-                {x}
-              </li>
-            ))}
-          </ul>
-        ))
-      }
-    </div>
-  </div>
-
-  <section class="sektion" id="leistungen" aria-labelledby="leistungen-h">
+  <section class="sektion dienste" id="leistungen" aria-labelledby="leistungen-h">
     <div class="raster">
-      <div class="sektion__kopf sektion__kopf--mitte">
-        <p class="eyebrow"><Icon name="blitz" size={16} />{t.nav.leistungen}</p>
+      <div class="sektion__kopf">
+        <p class="eyebrow">{t.nav.leistungen}</p>
         <h2 id="leistungen-h">{t.home.leistungenH2}</h2>
         <p class="lead sektion__lead">{t.home.leistungenIntro}</p>
       </div>
-      <ul class="karten">
+      <ol class="dienste__liste">
         {
-          SERVICE_PAGES.map((p) => {
+          SERVICE_PAGES.map((p, i) => {
             const foto = fotos[p];
+            const l = t.leistungen[p];
             return (
-              <Leistungskarte lang={lang} t={t} page={p} class="zeigen">
+              <li class:list={['dienst', i % 2 === 1 && 'dienst--rechts']}>
                 <Foto
-                  slot="foto"
-                  class="karte__foto"
+                  class="dienst__foto"
                   bild={foto.bild}
                   alt={foto.alt}
                   folgt={t.allgemein.fotoFolgt}
-                  motiv={t.leistungen[p].name}
+                  motiv={l.name}
                   fokus={foto.fokus}
                   hinweis={foto.hinweis}
-                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  sizes="(min-width: 1024px) 480px, 100vw"
                 />
-              </Leistungskarte>
+                <div class="dienst__text">
+                  <p class="dienst__nr" aria-hidden="true">
+                    {`0${i + 1}`}
+                    <span class="dienst__symbol">
+                      <Icon name={LEISTUNG_ICON[p]} size={22} />
+                    </span>
+                  </p>
+                  <h3 class="dienst__titel">
+                    <a href={path(lang, p)}>{l.name}</a>
+                  </h3>
+                  <p class="dienst__beschreibung" set:html={rich(l.text)} />
+                  <ul class="dienst__punkte">
+                    {kartenPunkte(t, p)
+                      .slice(0, 4)
+                      .map((x) => (
+                        <li>{x}</li>
+                      ))}
+                  </ul>
+                  <p class="dienst__link">
+                    <a class="textlink" href={path(lang, p)}>
+                      {l.link}
+                      <Icon name="pfeil" size={20} />
+                    </a>
+                  </p>
+                </div>
+              </li>
             );
           })
         }
-      </ul>
-      <p class="sektion__fuss sektion__fuss--mitte">
+      </ol>
+      <p class="sektion__fuss">
         <a class="knopf knopf--hell" href={path(lang, 'leistungen')}>
           {t.home.alleLeistungen}
           <Icon name="pfeil" size={20} />
@@ -203,86 +219,60 @@ const ogBild =
     </div>
   </section>
 
-  <section class="sektion flaeche ueber" aria-labelledby="ueber-h">
+  <ProjektCheck lang={lang} t={t} />
+
+  <section class="sektion ueber-start" aria-labelledby="ueber-h">
     <div class="raster">
-      <div class="ueber__inhalt">
-        <p class="eyebrow"><Icon name="blitz" size={16} />{t.nav.ueberUns}</p>
-        <h2 id="ueber-h" class="sr-only">{t.home.teamH2}</h2>
-        <p class="aufleuchten">
+      <div class="ueber-start__inhalt">
+        <figure class="portrait">
+          <div class="portrait__rahmen">
+            <Picture
+              class="portrait__bild"
+              src={STOCK.portrait}
+              alt={t.stock.portrait}
+              formats={['avif', 'webp']}
+              widths={[180, 360]}
+              sizes="180px"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="portrait__text">
+            <span class="portrait__name">{t.home.ueber.name}</span>
+            <span class="portrait__rolle">{t.home.ueber.rolle}</span>
+            <span class="foto__hinweis">{t.allgemein.symbolbild}</span>
+          </figcaption>
+        </figure>
+        <div class="ueber-start__text">
+          <p class="eyebrow">{t.nav.ueberUns}</p>
+          <h2 id="ueber-h">{t.seiten.ueberUns.h1}</h2>
+          <p class="lead">{t.home.team}</p>
+          <p class="ueber-start__links">
+            <a class="textlink" href={path(lang, 'ueberUns')}>
+              {t.home.ueber.mehr}
+              <Icon name="pfeil" size={20} />
+            </a>
+            {
+              jobs.length > 0 && (
+                <span class="ueber-start__jobs">
+                  {t.home.jobs} <a href={path(lang, 'jobs')}>{t.home.jobsLink}</a>
+                </span>
+              )
+            }
+          </p>
           {
-            woerter.map((w) => (
-              <>
-                <span class="aufleuchten__wort">{w}</span>{' '}
-              </>
-            ))
-          }
-        </p>
-        <ul class="zahlen">
-          <li class="zahl-kachel zeigen">
-            <span class="zahl-kachel__wert zaehler" style={`--ziel:${site.mitarbeitende}`}><span class="zaehler__text">{site.mitarbeitende}</span></span>
-            <span class="zahl-kachel__text">{t.home.fakten.leute}</span>
-          </li>
-          <li class="zahl-kachel zeigen">
-            <span class="zahl-kachel__wert zaehler" style={`--ziel:${SERVICE_PAGES.length}`}><span class="zaehler__text">{SERVICE_PAGES.length}</span></span>
-            <span class="zahl-kachel__text">{t.home.fakten.bereiche}</span>
-          </li>
-          <li class="zahl-kachel zeigen">
-            <span class="zahl-kachel__wert">{t.home.fakten.ortTitel}</span>
-            <span class="zahl-kachel__text">{t.home.fakten.ort}</span>
-          </li>
-        </ul>
-        {
-          jobs.length > 0 && (
-            <div class="ueber__jobs">
-              <p class="ueber__jobs-titel">
-                <strong>{t.home.jobs}</strong> <a href={path(lang, 'jobs')}>{t.home.jobsLink}</a>
-              </p>
-              <ul class="jobliste">
+            jobs.length > 0 && (
+              <ul class="ueber-start__stellen">
                 {jobs.map((j) => (
                   <li>
-                    <a class="jobkarte" href={pathFor(lang, jobRoute(j))}>
-                      <span class="symbol symbol--klein" aria-hidden="true">
-                        <Icon name="team" size={20} />
-                      </span>
-                      <span class="jobkarte__text">
-                        <span class="jobkarte__titel">{j.data.titel[lang]}</span>
-                        <span class="jobkarte__kurz">{typo(lang, j.data.kurz[lang])}</span>
-                      </span>
-                      <Icon name="pfeil" size={20} />
-                    </a>
+                    <a href={pathFor(lang, jobRoute(j))}>{j.data.titel[lang]}</a>
+                    <span class="neben"> · {typo(lang, j.data.kurz[lang])}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          )
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sektion weg" aria-labelledby="weg-h">
-    <div class="raster">
-      <div class="weg__inhalt">
-        <div class="weg__kopf">
-          <p class="eyebrow"><Icon name="blitz" size={16} />{t.allgemein.angebotAnfragen}</p>
-          <h2 id="weg-h">{ablauf.ablaufH2}</h2>
-          <p class="klein schritte__hinweis" set:html={rich(ablauf.ablaufHinweis)} />
-          <p class="weg__aktion">
-            <a class="knopf" href={path(lang, 'kontakt')}>
-              {t.allgemein.angebotAnfragen}
-              <Icon name="pfeil" size={20} />
-            </a>
-          </p>
-        </div>
-        <ol class="weg__schritte">
-          {
-            ablauf.ablauf.map((x) => (
-              <li class="weg__schritt">
-                <span>{x}</span>
-              </li>
-            ))
+            )
           }
-        </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -292,10 +282,7 @@ const ogBild =
       <section class="sektion" aria-labelledby="projekte-h">
         <div class="raster">
           <div class="sektion__kopf">
-            <p class="eyebrow">
-              <Icon name="blitz" size={16} />
-              {t.nav.projekte}
-            </p>
+            <p class="eyebrow">{t.nav.projekte}</p>
             <h2 id="projekte-h">{t.home.projekteH2}</h2>
           </div>
         </div>
@@ -318,7 +305,9 @@ const ogBild =
 
   <section class="sektion flaeche marken" aria-labelledby="marken-h">
     <div class="raster">
-      <h2 id="marken-h" class="sektion__kopf sektion__kopf--mitte">{t.home.markenH2}</h2>
+      <div class="sektion__kopf">
+        <h2 id="marken-h">{t.home.markenH2}</h2>
+      </div>
     </div>
     <Markenband marken={MARKEN} titel={t.home.marken} />
     <Markenband
@@ -336,7 +325,7 @@ const ogBild =
   <section class="sektion" aria-labelledby="faq-h">
     <div class="raster">
       <div class="faq-bereich">
-        <h2 id="faq-h" class="sektion__kopf sektion__kopf--mitte">{t.home.faqH2}</h2>
+        <h2 id="faq-h" class="sektion__kopf">{t.home.faqH2}</h2>
         <Faq lang={lang} t={t} keys={FAQ_KEYS} />
       </div>
     </div>

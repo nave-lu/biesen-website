@@ -7,7 +7,9 @@
  */
 import '@/styles/global.css';
 import '@/styles/feinschliff.css';
+import '@/styles/handwerk.css';
 import schriftUrl from '@/assets/fonts/schibsted-grotesk-var.woff2?url';
+import titelSchriftUrl from '@/assets/fonts/fraunces-soft.woff2?url';
 import Kopf from '@/components/Kopf.astro';
 import Fuss from '@/components/Fuss.astro';
 import { useT } from '@/i18n';
@@ -41,6 +43,14 @@ const ld = [
 ];
 /** Live: große Vorschaubilder und volle Snippets erlauben; Vorschau und noindex-Seiten: nicht indexieren */
 const robots = noindex || VORSCHAU ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+/**
+ * Bestätigung für die Google Search Console und Bing Webmaster Tools (Code aus dem jeweiligen
+ * Konto, als Variable PUBLIC_GOOGLE_SITE_VERIFICATION / PUBLIC_BING_SITE_VERIFICATION beim Build).
+ * Besser ist die Bestätigung über DNS (TXT-Eintrag), dann bleiben beide leer. README „Google“.
+ */
+const env = (import.meta as { env?: Record<string, string | undefined> }).env ?? {};
+const googleCode = (env.PUBLIC_GOOGLE_SITE_VERIFICATION ?? '').trim();
+const bingCode = (env.PUBLIC_BING_SITE_VERIFICATION ?? '').trim();
 const json = (d: unknown) => JSON.stringify(d).replace(/\u00AD/g, '').replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -51,15 +61,18 @@ const json = (d: unknown) => JSON.stringify(d).replace(/\u00AD/g, '').replace(/<
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
+    {googleCode && <meta name="google-site-verification" content={googleCode} />}
+    {bingCode && <meta name="msvalidate.01" content={bingCode} />}
     <link rel="canonical" href={canonical} />
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.href)} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={absolute(alternates.find((a) => a.lang === 'fr')!.href)} />}
     <link rel="preload" href={schriftUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={titelSchriftUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={withBase('/favicon-32.png')} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/manifest.webmanifest')} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#ffffff" data-theme-farbe />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.meta.siteName} />
     <meta property="og:title" content={title} />
@@ -76,7 +89,16 @@ const json = (d: unknown) => JSON.stringify(d).replace(/\u00AD/g, '').replace(/<
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={og.alt} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Lichtschalter: Abendmodus vor dem ersten Bild setzen, damit nichts aufblitzt (src/scripts/licht.ts)
+      try {
+        if (localStorage.getItem('biesen-licht') === 'an') {
+          document.documentElement.dataset.licht = 'an';
+          document.querySelector('[data-theme-farbe]').setAttribute('content', '#091321');
+        }
+      } catch (e) {}
+    </script>
     {ld.map((d) => <script type="application/ld+json" set:html={json(d)} />)}
     <slot name="head" />
   </head>
@@ -134,7 +156,9 @@ const json = (d: unknown) => JSON.stringify(d).replace(/\u00AD/g, '').replace(/<
 
 <script>
   import { initEffekte } from '@/scripts/effekte';
+  import { initLicht } from '@/scripts/licht';
   initEffekte();
+  initLicht();
 </script>
 
 <style is:global>

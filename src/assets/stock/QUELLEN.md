@@ -25,10 +25,13 @@ die Unsplash-Lizenz erlaubt Bearbeitungen.
 | `pendelleuchten.jpg` | Leuchtende Pendelleuchten vor dunklem Holz | [XedALFyT6Wc](https://unsplash.com/photos/XedALFyT6Wc) | [Vaibhav Gupta](https://unsplash.com/@skinnyshutter) | [Uttam1910/interior-design-website-demo](https://github.com/Uttam1910/interior-design-website-demo) `public/images/journal-lighting-1600.webp` (672ece9) |
 | `kueche.jpg` | Küchenzeile aus Holz | [f8bKer33m80](https://unsplash.com/photos/f8bKer33m80) | [Jaspinder Singh](https://unsplash.com/@jaspindersingh) | [Uttam1910/interior-design-website-demo](https://github.com/Uttam1910/interior-design-website-demo) `public/images/hillview-kitchen-1600.webp` |
 | `linienlicht.jpg` | Arbeitsplätze unter Linienleuchten | [M3rcCL17_1w](https://unsplash.com/photos/M3rcCL17_1w) | [Pyx Photography](https://unsplash.com/@pyx_photo) | [Uttam1910/interior-design-website-demo](https://github.com/Uttam1910/interior-design-website-demo) `public/images/workspace-desks-1600.webp` |
+| `portrait-platzhalter.jpg` | Porträt eines Mannes, Platzhalter für das Foto von Claude Biesen (Startseite, „Über uns“) | `photo-1500648767791-00dcc994a43e` | in der Quelle nicht genannt | [yangdemos/electrician_design](https://github.com/yangdemos/electrician_design) `assets/david.jpg` |
 
 Die IDs `photo-…` sind die Bildadressen auf `images.unsplash.com`; die Fotoseite auf unsplash.com
 war von hier aus nicht prüfbar. Vor dem Livegang bitte einmal im Browser öffnen und prüfen, dass
 das Foto weiterhin frei unter der Unsplash-Lizenz steht (nicht Unsplash+).
+
+Das Porträt steht nur als Platzhalter für das Foto von Claude Biesen da (Wunsch von Nave, 02.12.2026) und trägt wie alle anderen den Hinweis „Symbolbild“; es wird vor dem Livegang durch das echte Foto ersetzt.
 
 Bewusst nicht verwendet: Porträts als „Team“, ein amerikanischer Verteilerkasten, Fotos mit
 lesbaren Herstellernamen (z. B. ein Handschuh mit Aufdruck), Fotos anderer Nave-Kunden.

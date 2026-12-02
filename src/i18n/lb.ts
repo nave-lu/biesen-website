@@ -66,6 +66,7 @@ const lb: Dict = {
     pendelleuchten: 'Luuchten, déi brennen, virun enger donkeler Mauer aus Holz',
     kueche: 'Kichemiwwel aus Holz, drop Uebst an e Waasserkessel',
     linienlicht: 'Aarbechtsplazen ënner laange Luuchten',
+    portrait: 'Plazhalter fir d’Foto vum Claude Biesen',
   },
   leistungen: {
     installation: {
@@ -114,6 +115,37 @@ const lb: Dict = {
     motivStartseite: 'Wunnhaus mat Liicht dobaussen an am Gaart',
   },
 
+  licht: {
+    label: 'Liicht',
+    titel: 'Liicht un: d’Säit owes',
+  },
+
+  check: {
+    eyebrow: 'Projet-Check',
+    h2: 'An 30 Sekonnen zu Ärer Ufro',
+    intro: 'Dräi kuerz Froen, Dir dréckt just op d’Äntwert. Duerno ass Är Ufro schonn ausgefëllt, an Dir gesitt, wat mir fir eng Offer brauchen.',
+    zettel: 'Projet-Fiche',
+    schritt: 'Fro {n} vun {gesamt}',
+    fertig: 'Fäerdeg',
+    naechste: 'Weider',
+    zurueck: 'Zréck',
+    neu: 'Nei ufänken',
+    ergebnisH: 'Dat hutt Dir gewielt',
+    bereitlegen: 'Dat hëlleft eis fir d’Offer:',
+    weiter: 'Weider zur Ufro',
+    anrufen: 'Léiwer schwätzen? Rufft eis un: {tel}',
+    listen: {
+      neubau: ['Pläng vum Architekt oder e Grondrëss', 'Ongeféier wéini de Bau ufänkt', 'Bei engem Fäerdeghaus: de Fabrikant'],
+      renovierung: ['Eng Foto vun der Sécherungskëscht', 'Wéi eng Raim nei gemaach ginn', 'Ongeféier d’Baujoer vum Haus'],
+      licht: ['Fotoe vun de Raim oder vum Gaart', 'Wat beliicht soll ginn, z. B. Wee, Fassad, Hal'],
+      photovoltaik: ['Form an Ausriichtung vum Daach, ongeféier Fläch', 'Eng Foto vun der Sécherungskëscht'],
+      ladestation: ['Wéi wäit d’Parkplaz vun der Sécherungskëscht ewech ass', 'Eng Foto vun der Sécherungskëscht', 'Ob Dir eng Photovoltaikanlag hutt'],
+      sicherheit: ['E Grondrëss', 'Wat geschützt soll ginn, z. B. Haus, Afaart, Hal'],
+      hausgeraet: ['Wéi en Apparat Dir sicht', 'D’Mooss vun der Nisch, z. B. 60 cm breet'],
+      anderes: ['E puer Sätz, wat gemaach soll ginn a wou', 'Fotoen, wann Dir der hutt'],
+    },
+  },
+
   home: {
     h1: 'Ären Elektriker am Norde vu Lëtzebuerg',
     lead: 'Elektroinstallatioun, Liicht, Photovoltaik, Luedstatiounen, Alarmanlagen an Haushaltsapparater fir Haus, Haff a Betrib. E Familljebetrib mat 26 Leit zu Noutem (Nothum), no bei Wolz.',
@@ -137,6 +169,11 @@ const lb: Dict = {
     teamFoto: 'Equipefoto',
     jobs: 'Mir siche Monteurinnen a Monteuren.',
     jobsLink: 'Fräi Plazen',
+    ueber: {
+      name: 'Claude Biesen',
+      rolle: 'Direktioun',
+      mehr: 'Méi iwwer eis',
+    },
     faqH2: 'Heefeg Froen',
     kontaktH2: 'Uruffen oder schreiwen',
     schreiben: 'Oder schreift eis op {email}. {adresse}.',

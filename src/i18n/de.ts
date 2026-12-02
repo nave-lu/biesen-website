@@ -66,6 +66,7 @@ const de = {
     pendelleuchten: 'Leuchtende Pendelleuchten vor einer dunklen Holzwand',
     kueche: 'Küchenzeile aus Holz mit Steinplatte und Wasserkocher',
     linienlicht: 'Arbeitsplätze unter Linienleuchten an der Decke',
+    portrait: 'Platzhalter für das Foto von Claude Biesen',
   },
   leistungen: {
     installation: {
@@ -115,6 +116,37 @@ const de = {
     motivStartseite: 'Wohnhaus mit Außen- und Gartenbeleuchtung',
   },
 
+  licht: {
+    label: 'Licht',
+    titel: 'Licht an: die Seite am Abend',
+  },
+
+  check: {
+    eyebrow: 'Projekt-Check',
+    h2: 'In 30 Sekunden zu Ihrer Anfrage',
+    intro: 'Drei kurze Fragen, Sie tippen nur die Antwort an. Danach ist Ihre Anfrage vorausgefüllt, und Sie sehen, was wir für ein Angebot brauchen.',
+    zettel: 'Auftragszettel',
+    schritt: 'Frage {n} von {gesamt}',
+    fertig: 'Fertig',
+    naechste: 'Weiter',
+    zurueck: 'Zurück',
+    neu: 'Neu anfangen',
+    ergebnisH: 'Das haben Sie gewählt',
+    bereitlegen: 'Das hilft uns für das Angebot:',
+    weiter: 'Weiter zur Anfrage',
+    anrufen: 'Lieber reden? Rufen Sie an: {tel}',
+    listen: {
+      neubau: ['Pläne vom Architekten oder ein Grundriss', 'Ungefähr, wann der Bau beginnt', 'Bei einem Fertighaus: der Hersteller'],
+      renovierung: ['Ein Foto vom Sicherungskasten', 'Welche Räume erneuert werden', 'Ungefähr das Baujahr des Hauses'],
+      licht: ['Fotos von den Räumen oder vom Garten', 'Was beleuchtet werden soll, z. B. Weg, Fassade, Halle'],
+      photovoltaik: ['Dachform, Ausrichtung und ungefähre Fläche', 'Ein Foto vom Sicherungskasten'],
+      ladestation: ['Wie weit der Stellplatz vom Sicherungskasten entfernt ist', 'Ein Foto vom Sicherungskasten', 'Ob Sie eine Photovoltaikanlage haben'],
+      sicherheit: ['Ein Grundriss', 'Was geschützt werden soll, z. B. Haus, Einfahrt, Halle'],
+      hausgeraet: ['Welches Gerät Sie suchen', 'Die Maße der Nische, z. B. 60 cm breit'],
+      anderes: ['Ein paar Sätze, was gemacht werden soll und wo', 'Fotos, wenn Sie welche haben'],
+    },
+  },
+
   home: {
     h1: 'Ihr Elektriker im Norden Luxemburgs',
     lead: 'Elektroinstallation, Licht, Photovoltaik, Ladestationen, Alarmanlagen und Hausgeräte für Haus, Hof und Betrieb. Ein Familienbetrieb mit 26 Leuten in Noutem (Nothum), nahe Wiltz.',
@@ -138,6 +170,11 @@ const de = {
     teamFoto: 'Teamfoto',
     jobs: 'Wir suchen Monteurinnen und Monteure.',
     jobsLink: 'Offene Stellen',
+    ueber: {
+      name: 'Claude Biesen',
+      rolle: 'Geschäftsleitung',
+      mehr: 'Mehr über uns',
+    },
     faqH2: 'Häufige Fragen',
     kontaktH2: 'Anrufen oder schreiben',
     schreiben: 'Oder schreiben Sie an {email}. {adresse}.',

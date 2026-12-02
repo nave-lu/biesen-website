@@ -30,10 +30,15 @@ export function initFormular(): void {
   const zusammenfassung = form.querySelector<HTMLElement>('[data-zusammenfassung]')!;
   const senden = form.querySelector<HTMLButtonElement>('[data-senden]')!;
 
-  // Vorauswahl aus der Adresse (Knöpfe „Angebot anfragen“ der Leistungsseiten)
-  const vorwahl = new URLSearchParams(location.search).get('anliegen');
-  const passend = radios('anliegen').find((r) => r.value === vorwahl);
-  if (passend) passend.checked = true;
+  // Vorauswahl aus der Adresse: „Angebot anfragen“ der Leistungsseiten (?anliegen=…) und der
+  // Projekt-Check der Startseite (?anliegen=…&gebaeude=…&start=…). Nur bekannte Werte.
+  const adresse = new URLSearchParams(location.search);
+  for (const name of ['anliegen', 'gebaeude', 'fertighaus', 'abstand', 'pv']) {
+    const passend = radios(name).find((r) => r.value === adresse.get(name));
+    if (passend) passend.checked = true;
+  }
+  const start = form.querySelector<HTMLSelectElement>('select[name="start"]');
+  if (start && [...start.options].some((o) => o.value && o.value === adresse.get('start'))) start.value = adresse.get('start')!;
 
   function sichtbarkeit() {
     const a = gewaehlt('anliegen');

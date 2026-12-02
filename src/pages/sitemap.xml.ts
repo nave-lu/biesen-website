@@ -3,19 +3,10 @@
  * Die Danke-Seite (noindex) fehlt bewusst; Job-Seiten nur für offene Stellen.
  */
 import type { APIRoute } from 'astro';
-import { execSync } from 'node:child_process';
 import { LANGS, PAGE_SLUGS, alternates, pathFor, type PageKey, type Route } from '@/i18n/config';
 import { jobRoute, offeneJobs } from '@/lib/jobs';
 import { absolute } from '@/lib/site';
-
-/** Datum der letzten Änderung: Tag des letzten Commits (ehrlicher als der Tag des Builds) */
-const LASTMOD = (() => {
-  try {
-    return execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim() || new Date().toISOString().slice(0, 10);
-  } catch {
-    return new Date().toISOString().slice(0, 10);
-  }
-})();
+import { STAND as LASTMOD } from '@/lib/stand';
 
 export const GET: APIRoute = async () => {
   const routes: Route[] = [

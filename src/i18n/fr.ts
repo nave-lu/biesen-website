@@ -61,6 +61,7 @@ const fr: Dict = {
     pendelleuchten: 'Suspensions allumées devant un mur en bois sombre',
     kueche: 'Meuble de cuisine en bois avec plan en pierre et bouilloire',
     linienlicht: 'Postes de travail sous des luminaires linéaires au plafond',
+    portrait: 'Image provisoire pour la photo de Claude Biesen',
   },
   leistungen: {
     installation: {
@@ -109,6 +110,37 @@ const fr: Dict = {
     motivStartseite: 'maison avec éclairage extérieur et jardin',
   },
 
+  licht: {
+    label: 'Lumière',
+    titel: 'Allumer : le site le soir',
+  },
+
+  check: {
+    eyebrow: 'Votre projet',
+    h2: 'Votre demande en 30 secondes',
+    intro: 'Trois questions courtes, il suffit de toucher la réponse. Votre demande est ensuite préremplie et vous voyez ce dont nous avons besoin pour un devis.',
+    zettel: 'Fiche projet',
+    schritt: 'Question {n} sur {gesamt}',
+    fertig: 'Terminé',
+    naechste: 'Suivant',
+    zurueck: 'Retour',
+    neu: 'Recommencer',
+    ergebnisH: 'Votre choix',
+    bereitlegen: 'Ce qui nous aide pour le devis :',
+    weiter: 'Continuer vers la demande',
+    anrufen: 'Vous préférez en parler ? Appelez-nous : {tel}',
+    listen: {
+      neubau: ['Les plans de l’architecte ou un plan de la maison', 'La date approximative du début des travaux', 'Pour une maison préfabriquée : le fabricant'],
+      renovierung: ['Une photo du tableau électrique', 'Les pièces à rénover', 'L’année de construction approximative'],
+      licht: ['Des photos des pièces ou du jardin', 'Ce qu’il faut éclairer, par ex. allée, façade, hall'],
+      photovoltaik: ['La forme du toit, son orientation et sa surface approximative', 'Une photo du tableau électrique'],
+      ladestation: ['La distance entre la place de stationnement et le tableau électrique', 'Une photo du tableau électrique', 'Si vous avez une installation photovoltaïque'],
+      sicherheit: ['Un plan du bâtiment', 'Ce qu’il faut protéger, par ex. maison, entrée, hall'],
+      hausgeraet: ['L’appareil que vous cherchez', 'Les dimensions de la niche, par ex. 60 cm de large'],
+      anderes: ['Quelques phrases sur ce qu’il faut faire et où', 'Des photos, si vous en avez'],
+    },
+  },
+
   home: {
     h1: 'Votre électricien dans le nord du Luxembourg',
     lead: 'Installation électrique, éclairage, photovoltaïque, bornes de recharge, alarmes et électroménager pour la maison, la ferme et l’entreprise. Une entreprise familiale de 26 personnes à Nothum, près de Wiltz.',
@@ -132,6 +164,11 @@ const fr: Dict = {
     teamFoto: 'photo de l’équipe',
     jobs: 'Nous recrutons des monteuses et des monteurs.',
     jobsLink: 'Offres d’emploi',
+    ueber: {
+      name: 'Claude Biesen',
+      rolle: 'Direction',
+      mehr: 'En savoir plus sur nous',
+    },
     faqH2: 'Questions fréquentes',
     kontaktH2: 'Appeler ou écrire',
     schreiben: 'Ou écrivez-nous à {email}. {adresse}.',

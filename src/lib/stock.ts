@@ -14,6 +14,7 @@ import pvDach from '@/assets/stock/pv-dach.jpg';
 import pendelleuchten from '@/assets/stock/pendelleuchten.jpg';
 import kueche from '@/assets/stock/kueche.jpg';
 import linienlicht from '@/assets/stock/linienlicht.jpg';
+import portrait from '@/assets/stock/portrait-platzhalter.jpg';
 
 export const STOCK = {
   verteiler,
@@ -25,6 +26,8 @@ export const STOCK = {
   pendelleuchten,
   kueche,
   linienlicht,
+  /** Platzhalter für das Foto von Claude Biesen auf der Startseite, bis das echte Foto da ist */
+  portrait,
 } satisfies Record<string, ImageMetadata>;
 
 export type StockId = keyof typeof STOCK;

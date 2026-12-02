@@ -1,8 +1,8 @@
 ---
 /**
  * Kopf (C4) in zwei Teilen:
- * 1. Kontaktleiste in Nachtblau: Telefon, Zeiten kurz, E-Mail und die Sprachen LU, DE, EN, FR.
- *    Sie scrollt mit weg.
+ * 1. Kontaktleiste in Nachtblau: Telefon, Zeiten kurz, E-Mail, der kleine Lichtschalter (Abendmodus,
+ *    src/components/Lichtschalter.astro) und die Sprachen LU, DE, EN, FR. Sie scrollt mit weg.
  * 2. Hauptkopf in Weiß (nie durchscheinend, damit das Logo auf seinem eigenen Weiß steht):
  *    Logo, alle Seiten, Knopf „Angebot anfragen“. Bleibt beim Scrollen oben und wird flacher.
  * Unter 768 px: „Anrufen“ und „Menü“; das Menü öffnet sich als weiße Fläche mit Fokusfalle
@@ -13,6 +13,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Sprachen from './Sprachen.astro';
+import Lichtschalter from './Lichtschalter.astro';
 import type { Dict } from '@/i18n';
 import { path, SERVICE_PAGES, type Lang } from '@/i18n/config';
 import { mailHref, site, telHref } from '@/lib/site';
@@ -51,7 +52,10 @@ const istLeistung = aktuell === 'leistungen' || (SERVICE_PAGES as readonly strin
           </a>
         </li>
       </ul>
-      <Sprachen lang={lang} t={t} alternates={alternates} id="sprache-kopf" />
+      <div class="topbar__rechts">
+        <Lichtschalter t={t} variante="klein" class="topbar__schalter" />
+        <Sprachen lang={lang} t={t} alternates={alternates} id="sprache-kopf" />
+      </div>
     </div>
   </div>
 </div>

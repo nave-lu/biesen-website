@@ -29,6 +29,16 @@
   --color-sonn-rand: #fbe6b0;
   --color-kalkputz: #f2f3f1;
   --color-weiss: #ffffff;
+  /* Seit Dezember 2026 (src/styles/handwerk.css): Flächen, Schrift in Blau und dunkle Bänder als
+     eigene Farben, damit der Abendmodus (Lichtschalter) sie umstellen kann, ohne Weiß als Schrift
+     auf blauem Grund anzufassen */
+  --color-karte: #ffffff;
+  --color-papier: #f6f1e7;
+  --color-text-blau: #0070c0;
+  --color-text-blau-tief: #005a9c;
+  --color-nacht: #0e1a2b;
+  /* Schrift auf Bletz-Giel: bleibt auch im Abendmodus dunkel */
+  --color-auf-giel: #1a1405;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -88,7 +98,7 @@
     radial-gradient(1100px 520px at 88% -10%, rgb(0 112 192 / 0.6), transparent 62%),
     radial-gradient(900px 360px at 70% 100%, rgb(255 166 77 / 0.22), transparent 65%),
     radial-gradient(700px 420px at -5% 105%, rgb(255 202 36 / 0.12), transparent 60%),
-    linear-gradient(170deg, #12386a 0%, var(--color-blo-stonn) 45%, var(--color-nuecht) 100%);
+    linear-gradient(170deg, #12386a 0%, var(--color-blo-stonn) 45%, var(--color-nacht) 100%);
   --sanft: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
@@ -110,7 +120,7 @@
 ------------------------------------------------------------------- */
 @layer base {
   html {
-    background: var(--color-weiss);
+    background: var(--color-karte);
     color: var(--color-lei);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
@@ -126,7 +136,7 @@
 
   body {
     margin: 0;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     font-size: 1.125rem;
     line-height: 1.6;
     font-weight: 400;
@@ -135,7 +145,7 @@
 
   ::selection {
     background: var(--color-bletz-giel);
-    color: var(--color-nuecht);
+    color: var(--color-auf-giel);
   }
 
   h1,
@@ -184,7 +194,7 @@
   }
 
   a {
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
@@ -194,16 +204,16 @@
   }
 
   a:hover {
-    color: var(--color-noutem-blau-tief);
+    color: var(--color-text-blau-tief);
     text-decoration-thickness: 2px;
   }
 
   a:active {
-    color: var(--color-noutem-blau-tief);
+    color: var(--color-text-blau-tief);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-noutem-blau);
+    outline: 3px solid var(--color-text-blau);
     outline-offset: 2px;
     border-radius: var(--radius-ui);
   }
@@ -537,7 +547,7 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 16px;
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
     font-size: 0.8125rem;
     font-weight: 750;
     letter-spacing: 0.1em;
@@ -555,7 +565,7 @@
     border: 1px solid var(--color-himmel-rand);
     border-radius: 999px;
     background: rgb(255 255 255 / 0.85);
-    color: var(--color-noutem-blau-tief);
+    color: var(--color-text-blau-tief);
     letter-spacing: 0.06em;
     box-shadow: var(--schatten-karte);
   }
@@ -596,7 +606,7 @@
     height: 56px;
     border-radius: 16px;
     background: var(--color-himmel);
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
     transition:
       background-color 220ms ease,
       color 220ms ease,
@@ -705,14 +715,14 @@
 
   .knopf--giel {
     background: var(--color-bletz-giel);
-    color: var(--color-nuecht);
+    color: var(--color-auf-giel);
     box-shadow: var(--schatten-giel);
   }
 
   .knopf--giel:hover,
   .knopf--giel:active {
     background: var(--color-bletz-giel-hell);
-    color: var(--color-nuecht);
+    color: var(--color-auf-giel);
     box-shadow: 0 16px 36px -10px rgb(255 202 36 / 0.8);
   }
 
@@ -747,16 +757,16 @@
 
   .knopf--hell {
     border-color: var(--color-himmel-rand);
-    background: var(--color-weiss);
-    color: var(--color-noutem-blau-tief);
+    background: var(--color-karte);
+    color: var(--color-text-blau-tief);
     box-shadow: var(--schatten-karte);
   }
 
   .knopf--hell:hover,
   .knopf--hell:active {
     border-color: var(--color-noutem-blau);
-    background: var(--color-weiss);
-    color: var(--color-noutem-blau-tief);
+    background: var(--color-karte);
+    color: var(--color-text-blau-tief);
     box-shadow: var(--schatten-hoch);
   }
 
@@ -813,7 +823,7 @@
     padding: 8px 16px 8px 12px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: 999px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     color: var(--color-nuecht);
     font-size: 0.9375rem;
     font-weight: 650;
@@ -827,7 +837,7 @@
   }
 
   .chip svg {
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
   }
 
   .chip:hover {
@@ -862,7 +872,7 @@
   .topbar {
     position: relative;
     z-index: 59;
-    background: var(--color-nuecht);
+    background: var(--color-nacht);
     color: var(--color-mound);
     font-size: 0.875rem;
     line-height: 1.3;
@@ -949,7 +959,7 @@
 
   .topbar .sprachen__link[aria-current='page'] {
     background: var(--color-bletz-giel);
-    color: var(--color-nuecht);
+    color: var(--color-auf-giel);
     text-decoration: none;
   }
 
@@ -964,7 +974,7 @@
     z-index: 60;
     padding-block: 10px;
     border-bottom: 1px solid #e6edf5;
-    background: var(--color-weiss);
+    background: var(--color-karte);
   }
 
   .kopf__zeile {
@@ -1040,7 +1050,7 @@
     padding: 0 10px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: var(--radius-ui);
-    background: var(--color-weiss);
+    background: var(--color-karte);
     color: var(--color-nuecht);
     font: inherit;
     font-size: 1rem;
@@ -1114,7 +1124,7 @@
     padding: 8px 16px;
     border-radius: 999px;
     background: var(--color-himmel);
-    color: var(--color-noutem-blau-tief);
+    color: var(--color-text-blau-tief);
     font-weight: 750;
     text-decoration: none;
     white-space: nowrap;
@@ -1155,7 +1165,7 @@
   }
 
   .sprachen__link[aria-current='page'] {
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-decoration-color: var(--color-bletz-giel);
@@ -1213,7 +1223,7 @@
       z-index: 50;
       margin: 0;
       padding: 12px var(--rand) 48px;
-      background: var(--color-weiss);
+      background: var(--color-karte);
       overflow-y: auto;
       opacity: 0;
       transition:
@@ -1296,11 +1306,11 @@
     }
 
     .js .nav__unter .symbol {
-      background: var(--color-weiss);
+      background: var(--color-karte);
     }
 
     .js .nav__alle .nav__link {
-      color: var(--color-noutem-blau-tief);
+      color: var(--color-text-blau-tief);
     }
 
     .js .nav__extra {
@@ -1379,7 +1389,7 @@
 
     .nav__liste--haupt > li > .nav__link[aria-current='page'],
     .nav__knopf[data-aktiv] {
-      background-color: var(--color-nuecht);
+      background-color: var(--color-nacht);
       color: var(--color-weiss);
     }
 
@@ -1404,7 +1414,7 @@
       padding: 10px;
       border: 1px solid rgb(7 26 51 / 0.06);
       border-radius: 18px;
-      background: var(--color-weiss);
+      background: var(--color-karte);
       box-shadow: var(--schatten-hoch);
       opacity: 1;
       transform: none;
@@ -1450,7 +1460,7 @@
 
     .js .nav__alle .nav__link {
       justify-content: space-between;
-      color: var(--color-noutem-blau-tief);
+      color: var(--color-text-blau-tief);
       font-weight: 700;
     }
   }
@@ -1539,7 +1549,7 @@
   }
 
   .pfad__liste a:hover {
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
   }
 
   .pfad__liste [aria-current='page'] {
@@ -1620,576 +1630,6 @@
   .seitenkopf .lead {
     margin-top: 20px;
     max-width: 54ch;
-  }
-
-  /* ---------------- Hero: in 15 Sekunden klar ---------------- */
-  .hero {
-    padding-block: 36px 40px;
-  }
-
-  @media (min-width: 64rem) {
-    .hero {
-      padding-block: 48px 64px;
-    }
-  }
-
-  /* Weiches Licht in den Farben des Logos, das langsam wandert */
-  .hero__licht {
-    position: absolute;
-    inset: -25% -10% auto;
-    height: 90%;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(38% 50% at 28% 42%, rgb(0 112 192 / 0.2), transparent 70%),
-      radial-gradient(34% 46% at 72% 32%, rgb(255 202 36 / 0.26), transparent 70%),
-      radial-gradient(28% 40% at 52% 72%, rgb(31 157 85 / 0.1), transparent 70%);
-    /* Kein Weichzeichner: die Verläufe sind schon weich, ein Filter auf der großen Fläche kostet
-       bei jedem Bild Rechenzeit. Nur transform wird animiert (läuft auf der Grafikkarte). */
-    will-change: transform;
-    animation: licht-wandern 18s ease-in-out infinite alternate;
-  }
-
-  .hero__inhalt {
-    display: grid;
-    justify-items: center;
-    max-width: 62rem;
-    margin-inline: auto;
-    text-align: center;
-  }
-
-  .hero__titel {
-    margin-top: 4px;
-    max-width: 24ch;
-    font-size: clamp(2.5rem, 1.3rem + 4.6vw, 5.25rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-  }
-
-  /* Die Überschrift baut sich Wort für Wort auf: jedes Wort fährt aus einer Maske hoch (wie bei
-     Nave). Abgeschnitten wird nur unten, damit Akzente auf Großbuchstaben (É, Ä) ganz bleiben;
-     Polster und negativer Rand lassen den Unterlängen Platz, ohne den Zeilenabstand zu ändern. */
-  .hero__wort {
-    display: inline-block;
-    clip-path: inset(-0.5em -0.25em 0 -0.25em);
-    padding-bottom: 0.1em;
-    margin-bottom: -0.1em;
-    vertical-align: bottom;
-  }
-
-  .hero__wort > span {
-    display: inline-block;
-    animation: wort-auf 1s var(--sanft) both;
-    animation-delay: calc(var(--i, 0) * 70ms + 100ms);
-  }
-
-  .hero__lead {
-    margin-top: 20px;
-    max-width: 52ch;
-    color: var(--color-leiendaach);
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-    line-height: 1.5;
-  }
-
-  .hero__aktionen {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .hero__fakten {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 28px;
-    list-style: none;
-    margin: 24px 0 0;
-    padding: 0;
-    color: var(--color-leiendaach);
-    font-size: 0.9375rem;
-    line-height: 1.35;
-  }
-
-  .hero__fakten li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hero__fakten svg {
-    color: var(--color-noutem-blau);
-  }
-
-  .hero__fakten strong {
-    color: var(--color-nuecht);
-  }
-
-  /* Auftritt beim Laden: kurz von unten, nacheinander */
-  .auftritt {
-    animation: auftritt 700ms var(--sanft) both;
-    animation-delay: 380ms;
-  }
-
-  .hero__aktionen.auftritt {
-    animation-delay: 480ms;
-  }
-
-  .hero__fakten.auftritt {
-    animation-delay: 580ms;
-  }
-
-  .hero__pfeil {
-    display: contents;
-  }
-
-  /* Mobil: Knöpfe nebeneinander, damit die Leistungen noch in den ersten Bildschirm passen */
-  @media (max-width: 47.999rem) {
-    .hero__aktionen {
-      margin-top: 24px;
-      gap: 10px;
-    }
-
-    .hero__aktionen .knopf--gross {
-      min-height: 52px;
-      padding: 14px 20px;
-      font-size: 1rem;
-    }
-  }
-
-  /* Schmale Handys: Logo und Kopfleiste nennen den Betrieb schon, die Pille würde zweizeilig.
-     Der Pfeil fällt weg, damit beide Knöpfe in eine Reihe passen. */
-  @media (max-width: 29.999rem) {
-    .hero {
-      padding-top: 28px;
-    }
-
-    .hero__marke,
-    .hero__pfeil {
-      display: none;
-    }
-
-    .hero__aktionen {
-      gap: 8px;
-    }
-
-    .hero__aktionen .knopf--gross {
-      padding-inline: 12px;
-    }
-  }
-
-  /* Sehr schmale Handys (360 px): Überschrift und Einleitung etwas kleiner, damit alle fünf
-     Kacheln noch im ersten Bildschirm stehen */
-  @media (max-width: 23.999rem) {
-    .hero__titel {
-      font-size: 2.125rem;
-    }
-
-    .hero__lead {
-      margin-top: 14px;
-      font-size: 1.0625rem;
-      line-height: 1.45;
-    }
-
-    .hero__aktionen {
-      margin-top: 18px;
-    }
-  }
-
-  /* ---------------- Fünf Kacheln: was wir machen, auf einen Blick ---------------- */
-  .wahl {
-    margin-top: 40px;
-  }
-
-  @media (min-width: 64rem) {
-    .wahl {
-      margin-top: 44px;
-    }
-  }
-
-  .wahl__titel {
-    margin-bottom: 16px;
-    color: var(--color-leiendaach);
-    font-size: 0.8125rem;
-    font-weight: 750;
-    letter-spacing: 0.1em;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
-  .wahl__liste {
-    display: grid;
-    gap: 12px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Mobil: alle fünf Kacheln auf einen Blick, zwei Spalten, die letzte über die ganze Breite.
-     (Eine Wischreihe zeigte nur zweieinhalb Kacheln; im Test konnte niemand „Ladestation“ lesen.) */
-  @media (max-width: 47.999rem) {
-    .wahl {
-      margin-top: 22px;
-    }
-
-    .wahl__titel {
-      margin-bottom: 8px;
-      text-align: left;
-    }
-
-    .wahl__liste {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .wahl__liste > :last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .wahl__liste {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .wahl__liste > :nth-child(-n + 3) {
-      grid-column: span 2;
-    }
-
-    .wahl__liste > :nth-child(n + 4) {
-      grid-column: span 3;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .wahl__liste {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .wahl__liste > * {
-      grid-column: auto !important;
-    }
-  }
-
-  .kachel {
-    display: flex;
-    animation: kachel-auf 700ms var(--sanft) both;
-    animation-delay: calc(560ms + var(--i, 0) * 80ms);
-  }
-
-  .kachel__link {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    flex: 1;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'symbol name pfeil'
-      'symbol kurz pfeil';
-    align-items: center;
-    column-gap: 14px;
-    row-gap: 2px;
-    padding: 14px 18px 14px 14px;
-    border: 1px solid var(--color-himmel-rand);
-    border-radius: 22px;
-    background: var(--color-weiss);
-    color: var(--color-nuecht);
-    box-shadow: var(--schatten-karte);
-    text-decoration: none;
-    overflow: hidden;
-    transition:
-      transform 380ms var(--sanft),
-      box-shadow 380ms var(--sanft),
-      border-color 220ms ease;
-  }
-
-  /* Lichtpunkt, der dem Mauszeiger folgt */
-  .kachel__link::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--akzent) 18%, transparent), transparent 65%);
-    opacity: 0;
-    transition: opacity 300ms ease;
-  }
-
-  .kachel__link:hover {
-    transform: translateY(-6px);
-    border-color: color-mix(in srgb, var(--akzent) 45%, white);
-    color: var(--color-nuecht);
-    box-shadow: var(--schatten-hoch);
-  }
-
-  .kachel__link:hover::before {
-    opacity: 1;
-  }
-
-  .kachel__link:focus-visible {
-    outline-offset: 3px;
-  }
-
-  .kachel__symbol {
-    grid-area: symbol;
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    background: var(--akzent-hell);
-    color: var(--akzent-text);
-    transition:
-      background-color 260ms ease,
-      color 260ms ease,
-      transform 380ms var(--sanft);
-  }
-
-  .kachel__link:hover .kachel__symbol {
-    background: var(--akzent);
-    color: var(--color-weiss);
-    transform: scale(1.08) rotate(-6deg);
-  }
-
-  .kachel__name {
-    grid-area: name;
-    hyphens: manual;
-    overflow-wrap: normal;
-    font-family: var(--font-display);
-    font-size: 1.0625rem;
-    font-weight: 750;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .kachel__kurz {
-    grid-area: kurz;
-    color: var(--color-leiendaach);
-    font-size: 0.875rem;
-    line-height: 1.35;
-  }
-
-  .kachel__pfeil {
-    grid-area: pfeil;
-    color: var(--akzent-text);
-    transition: transform 300ms var(--sanft);
-  }
-
-  .kachel__link:hover .kachel__pfeil {
-    transform: translateX(4px);
-  }
-
-  @media (min-width: 48rem) {
-    .kachel__link {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'symbol' 'name' 'kurz' 'pfeil';
-      align-content: start;
-      row-gap: 0;
-      min-height: 200px;
-      padding: 22px 22px 20px;
-      border-radius: 28px;
-    }
-
-    .kachel__symbol {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-    }
-
-    .kachel__name {
-      font-size: 1.25rem;
-    }
-
-    .kachel__kurz {
-      margin-top: 6px;
-      font-size: 0.9375rem;
-    }
-
-    .kachel__pfeil {
-      align-self: end;
-      margin-top: 16px;
-    }
-  }
-
-  /* Handys: kompakte Kachel, Symbol links, Name rechts. Steht hinter den Grundregeln, damit es
-     sie überschreibt. Lange Wörter (Photovoltaïque, Luedstatiounen) dürfen getrennt werden. */
-  @media (max-width: 47.999rem) {
-    .kachel__link {
-      grid-template-columns: auto minmax(0, 1fr);
-      grid-template-areas: 'symbol name';
-      column-gap: 8px;
-      min-height: 56px;
-      padding: 10px 8px;
-      border-radius: 16px;
-    }
-
-    .kachel__symbol {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-    }
-
-    .kachel__symbol svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .kachel__name {
-      hyphens: auto;
-      font-size: clamp(0.8125rem, 0.1rem + 3.3vw, 0.9375rem);
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .kachel__kurz,
-    .kachel__pfeil {
-      display: none;
-    }
-  }
-
-  /* Tablets hochkant: zwei Reihen Kacheln, deshalb kürzer, damit beide Reihen sichtbar sind */
-  @media (min-width: 48rem) and (max-width: 63.999rem) {
-    .kachel__link {
-      min-height: 0;
-      padding: 18px 18px 16px;
-    }
-
-    .kachel__symbol {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      margin-bottom: 12px;
-    }
-
-    .kachel__name {
-      font-size: 1.0625rem;
-    }
-
-    .kachel__kurz {
-      font-size: 0.875rem;
-    }
-
-    /* aus dem Grid-Bereich lösen, sonst bezieht sich top auf die Pfeil-Zeile statt auf die Kachel */
-    .kachel__pfeil {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      grid-area: auto;
-      margin: 0;
-    }
-  }
-
-  /* Laptops mit wenig Höhe (1366 × 768, 1280 × 720 …): Hero kompakter, damit die Kacheln im
-     ersten Bildschirm stehen. Steht hinter den Kachel-Regeln, damit es sie überschreibt. Die Schrift richtet sich hier nach der Höhe, nicht nach der Breite. */
-  @media (min-width: 64rem) and (max-height: 880px) {
-    .hero {
-      padding-top: 22px;
-    }
-
-    .hero__titel {
-      font-size: clamp(2.5rem, 7.6vh, 4.25rem);
-    }
-
-    .hero__lead {
-      max-width: 46rem;
-      margin-top: 12px;
-      font-size: 1.125rem;
-    }
-
-    .hero__aktionen {
-      margin-top: 18px;
-    }
-
-    .hero__aktionen .knopf--gross {
-      min-height: 50px;
-      padding: 12px 24px;
-    }
-
-    .wahl {
-      margin-top: 24px;
-    }
-
-    .wahl__titel {
-      margin-bottom: 10px;
-    }
-
-    .kachel__link {
-      min-height: 0;
-      padding: 16px 18px;
-    }
-
-    .kachel__symbol {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      margin-bottom: 10px;
-    }
-
-    .kachel__name {
-      font-size: 1rem;
-    }
-
-    .kachel__kurz {
-      margin-top: 2px;
-      font-size: 0.8125rem;
-    }
-
-    /* aus dem Grid-Bereich lösen, sonst bezieht sich top auf die Pfeil-Zeile statt auf die Kachel */
-    .kachel__pfeil {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      grid-area: auto;
-      margin: 0;
-    }
-  }
-
-  /* ---------------- Laufband mit den Leistungen ---------------- */
-  .laufband {
-    overflow: hidden;
-    padding-block: 20px;
-    background: var(--color-nuecht);
-    color: var(--color-weiss);
-  }
-
-  .laufband__spur {
-    display: flex;
-    width: max-content;
-    animation: laufband 48s linear infinite;
-  }
-
-  .laufband:hover .laufband__spur {
-    animation-play-state: paused;
-  }
-
-  .laufband__liste {
-    display: flex;
-    gap: 44px;
-    list-style: none;
-    margin: 0;
-    padding: 0 44px 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.125rem, 1rem + 0.9vw, 1.75rem);
-    font-weight: 750;
-    letter-spacing: -0.015em;
-    white-space: nowrap;
-  }
-
-  .laufband__liste li {
-    display: inline-flex;
-    align-items: center;
-    gap: 44px;
-  }
-
-  .laufband__liste li::after {
-    content: '';
-  }
-
-  .laufband__liste svg {
-    color: var(--color-bletz-giel);
-    order: -1;
   }
 
   /* ---------------- Markenband: Marken als Laufband mit Lichtstrahl ---------------- */
@@ -2382,180 +1822,6 @@
     }
   }
 
-  /* ---------------- Über uns: Satz, der beim Scrollen aufleuchtet ---------------- */
-  .ueber__inhalt {
-    max-width: 64rem;
-    margin-inline: auto;
-    text-align: center;
-  }
-
-  .aufleuchten {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 1.05rem + 2.8vw, 3.5rem);
-    font-weight: 780;
-    line-height: 1.16;
-    letter-spacing: -0.03em;
-    color: var(--color-nuecht);
-    text-wrap: balance;
-  }
-
-  .zahlen {
-    display: grid;
-    gap: 16px;
-    list-style: none;
-    margin: 56px 0 0;
-    padding: 0;
-  }
-
-  @media (min-width: 48rem) {
-    .zahlen {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-  }
-
-  .zahl-kachel {
-    display: grid;
-    gap: 8px;
-    align-content: start;
-    padding: 32px 24px;
-    border-radius: 28px;
-    background: var(--color-weiss);
-    box-shadow: var(--schatten-karte);
-  }
-
-  .zahl-kachel__wert {
-    background: linear-gradient(135deg, var(--color-noutem-blau) 10%, var(--color-blo-stonn) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-family: var(--font-display);
-    font-size: clamp(2.75rem, 2rem + 2.4vw, 4.25rem);
-    font-weight: 850;
-    line-height: 1;
-    letter-spacing: -0.045em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .zahl-kachel__text {
-    color: var(--color-leiendaach);
-    font-weight: 550;
-    line-height: 1.4;
-  }
-
-  .ueber__jobs {
-    max-width: 46rem;
-    margin: 48px auto 0;
-    text-align: left;
-  }
-
-  .ueber__jobs-titel {
-    margin-bottom: 14px;
-    text-align: center;
-  }
-
-  .ueber__jobs-titel a {
-    font-weight: 700;
-  }
-
-  /* ---------------- Weg zum Angebot: Kopf steht, Schritte mit Fortschrittslinie ---------------- */
-  .weg__inhalt {
-    display: grid;
-    gap: 36px;
-  }
-
-  .weg__kopf h2 {
-    max-width: 16ch;
-  }
-
-  .weg__kopf .schritte__hinweis {
-    margin-top: 16px;
-  }
-
-  .weg__aktion {
-    margin-top: 28px;
-  }
-
-  @media (min-width: 64rem) {
-    .weg__inhalt {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 72px;
-      align-items: start;
-    }
-
-    .weg__kopf {
-      position: sticky;
-      top: calc(var(--kopf-hoehe) + 48px);
-    }
-  }
-
-  .weg__schritte {
-    position: relative;
-    display: grid;
-    gap: 20px;
-    list-style: none;
-    counter-reset: schritt;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Linie hinter den Nummern, darüber die farbige Linie, die beim Scrollen wächst */
-  .weg__schritte::before,
-  .weg__schritte::after {
-    content: '';
-    position: absolute;
-    left: 25px;
-    top: 30px;
-    bottom: 30px;
-    width: 4px;
-    border-radius: 2px;
-    background: var(--color-himmel-rand);
-  }
-
-  .weg__schritte::after {
-    background: linear-gradient(var(--color-noutem-blau), var(--color-bletz-giel));
-    transform-origin: top;
-  }
-
-  .weg__schritt {
-    position: relative;
-    counter-increment: schritt;
-    padding-left: 76px;
-  }
-
-  .weg__schritt::before {
-    content: counter(schritt);
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    top: 50%;
-    translate: 0 -50%;
-    display: grid;
-    place-items: center;
-    width: 54px;
-    height: 54px;
-    border: 4px solid var(--color-weiss);
-    border-radius: 50%;
-    background: var(--color-noutem-blau);
-    color: var(--color-weiss);
-    font-size: 1.25rem;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    box-shadow: var(--schatten-karte);
-  }
-
-  .weg__schritt > span {
-    display: block;
-    padding: 22px 26px;
-    border-radius: 22px;
-    background: var(--color-weiss);
-    border: 1px solid var(--color-himmel-rand);
-    box-shadow: var(--schatten-karte);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
   .faq-bereich {
     max-width: 54rem;
     margin-inline: auto;
@@ -2602,7 +1868,7 @@
     width: 44px;
     height: 44px;
     border-radius: 14px;
-    background-color: var(--color-weiss);
+    background-color: var(--color-karte);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230070c0' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5h3l1.5-2.5h7L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E");
     background-position: center;
     background-repeat: no-repeat;
@@ -2617,7 +1883,7 @@
     z-index: 2;
     padding: 4px 8px;
     border-radius: 6px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     color: var(--color-lei);
     font-size: var(--klein);
     font-weight: 650;
@@ -2884,7 +2150,7 @@
     padding: 28px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: var(--radius-karte);
-    background: var(--color-weiss);
+    background: var(--color-karte);
     box-shadow: var(--schatten-karte);
     overflow: hidden;
     transition:
@@ -2930,7 +2196,7 @@
   }
 
   .karte:has(a:focus-visible) {
-    outline: 3px solid var(--color-noutem-blau);
+    outline: 3px solid var(--color-text-blau);
     outline-offset: 3px;
   }
 
@@ -3109,7 +2375,7 @@
     padding: 28px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: 24px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     box-shadow: var(--schatten-karte);
     transition:
       box-shadow 320ms var(--sanft),
@@ -3256,7 +2522,7 @@
     }
 
     .seitenkarte .symbol {
-      background: var(--color-weiss);
+      background: var(--color-karte);
       box-shadow: var(--schatten-karte);
     }
 
@@ -3344,7 +2610,7 @@
     padding: 8px 16px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: 999px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     font-weight: 650;
     text-decoration: none;
     transition:
@@ -3445,12 +2711,12 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     box-shadow: inset 0 0 0 3px var(--color-noutem-blau);
   }
 
   .zeitleiste__jahr {
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
     font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -3548,7 +2814,7 @@
     padding: 24px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: var(--radius-karte);
-    background: var(--color-weiss);
+    background: var(--color-karte);
     box-shadow: var(--schatten-karte);
     transition:
       transform 320ms var(--sanft),
@@ -3614,7 +2880,7 @@
     padding: 14px 18px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: 16px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     color: var(--color-nuecht);
     text-decoration: none;
     box-shadow: var(--schatten-karte);
@@ -3633,7 +2899,7 @@
 
   .jobkarte > svg:last-child {
     margin-left: auto;
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
   }
 
   .jobkarte__text {
@@ -3667,7 +2933,7 @@
   /* Hausgeräte: das Band direkt unter dem Seitenkopf */
   .markenband-sektion {
     border-bottom: 1px solid var(--color-himmel-rand);
-    background: var(--color-weiss);
+    background: var(--color-karte);
   }
 
   .leistungsblock .markenband {
@@ -3698,7 +2964,7 @@
     padding: 0 24px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: 16px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     transition:
       background-color 220ms ease,
       border-color 220ms ease,
@@ -3780,7 +3046,7 @@
 
   .faq__eintrag[open] .faq__zeichen::before,
   .faq__eintrag[open] .faq__zeichen::after {
-    background: var(--color-weiss);
+    background: var(--color-karte);
   }
 
   .faq__eintrag[open] .faq__zeichen::after {
@@ -3829,7 +3095,7 @@
   }
 
   .grosse-nummer:hover {
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
   }
 
   .grosse-nummer__symbol {
@@ -3838,7 +3104,7 @@
     padding: 0.12em;
     border-radius: 0.2em;
     background: var(--color-bletz-giel);
-    color: var(--color-nuecht);
+    color: var(--color-auf-giel);
     stroke-width: 2;
     transition: transform 300ms var(--sanft);
   }
@@ -3963,9 +3229,7 @@
   /* ---------------- Fuß ---------------- */
   .fuss {
     padding-block: 0 28px;
-    background:
-      radial-gradient(800px 360px at 100% 0%, rgb(0 112 192 / 0.25), transparent 60%),
-      var(--color-nuecht);
+    background: var(--color-nacht);
     color: var(--color-mound);
     font-size: var(--klein);
     line-height: 1.6;
@@ -3994,7 +3258,7 @@
 
   /* Weißes Band mit dem Logo auf seinem eigenen Weiß */
   .fuss__band {
-    background: var(--color-weiss);
+    background: var(--color-karte);
     color: var(--color-nuecht);
     border-top: 1px solid #e6edf5;
   }
@@ -4219,7 +3483,7 @@
     counter-increment: schritt;
     padding: 72px 24px 24px;
     border-radius: var(--radius-karte);
-    background: var(--color-weiss);
+    background: var(--color-karte);
     box-shadow: var(--schatten-karte);
     font-weight: 550;
     line-height: 1.45;
@@ -4236,7 +3500,7 @@
     height: 40px;
     border-radius: 50%;
     background: var(--color-bletz-giel);
-    color: var(--color-nuecht);
+    color: var(--color-auf-giel);
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
@@ -4320,7 +3584,7 @@
   }
 
   .sprungleiste .chip[aria-current='true'] {
-    background: var(--color-nuecht);
+    background: var(--color-nacht);
     color: var(--color-weiss);
   }
 
@@ -4363,7 +3627,7 @@
     border-radius: 28px;
     background:
       radial-gradient(90% 120% at 100% 0%, rgb(0 112 192 / 0.5), transparent 55%),
-      linear-gradient(160deg, #12386a, var(--color-nuecht) 70%);
+      linear-gradient(160deg, #12386a, var(--color-nacht) 70%);
     color: var(--color-weiss);
     box-shadow:
       0 -12px 40px rgb(7 26 51 / 0.14),
@@ -4376,7 +3640,7 @@
   .stapel__karte:nth-child(even) {
     background:
       radial-gradient(90% 120% at 0% 0%, rgb(255 202 36 / 0.3), transparent 55%),
-      linear-gradient(160deg, #12386a, var(--color-nuecht) 70%);
+      linear-gradient(160deg, #12386a, var(--color-nacht) 70%);
   }
 
   .stapel__karte > * {
@@ -4391,7 +3655,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--color-bletz-giel);
-    color: var(--color-nuecht);
+    color: var(--color-auf-giel);
     box-shadow: var(--schatten-giel);
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
@@ -4447,7 +3711,7 @@
   }
 
   .liste > li::marker {
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
   }
 
   /* Leistungsseiten: „Was wir machen“ als Kacheln mit Haken */
@@ -4592,7 +3856,7 @@
     padding: 10px 14px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: 12px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     cursor: pointer;
     line-height: 1.3;
     transition:
@@ -4620,7 +3884,7 @@
   }
 
   .option:has(input:focus-visible) {
-    outline: 3px solid var(--color-noutem-blau);
+    outline: 3px solid var(--color-text-blau);
     outline-offset: 2px;
   }
 
@@ -4635,7 +3899,7 @@
     padding: 12px 14px;
     border: 1px solid #b9cbe0;
     border-radius: 12px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     color: var(--color-lei);
     font: inherit;
     font-size: 1.125rem;
@@ -4659,7 +3923,7 @@
   }
 
   .eingabe:focus-visible {
-    outline: 3px solid var(--color-noutem-blau);
+    outline: 3px solid var(--color-text-blau);
     outline-offset: 2px;
   }
 
@@ -4682,7 +3946,7 @@
     border: 0;
     border-radius: 8px;
     background: var(--color-himmel);
-    color: var(--color-noutem-blau-tief);
+    color: var(--color-text-blau-tief);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -4720,7 +3984,7 @@
   }
 
   .bedingt .option {
-    background: var(--color-weiss);
+    background: var(--color-karte);
   }
 
   .js .bedingt[data-nur]:not(.ist-aktiv) {
@@ -4870,7 +4134,7 @@
     padding: 24px 20px;
     border: 1px solid var(--color-himmel-rand);
     border-radius: 28px;
-    background: var(--color-weiss);
+    background: var(--color-karte);
     box-shadow: var(--schatten-karte);
   }
 
@@ -4957,7 +4221,7 @@
     height: 46px;
     border-radius: 14px;
     background: var(--color-himmel);
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
     transition:
       background-color 180ms ease,
       color 180ms ease;
@@ -4999,7 +4263,7 @@
   }
 
   .ablage:has(input:focus-visible) {
-    outline: 3px solid var(--color-noutem-blau);
+    outline: 3px solid var(--color-text-blau);
     outline-offset: 2px;
   }
 
@@ -5009,8 +4273,8 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: var(--color-weiss);
-    color: var(--color-noutem-blau);
+    background: var(--color-karte);
+    color: var(--color-text-blau);
     box-shadow: var(--schatten-karte);
   }
 
@@ -5071,7 +4335,7 @@
 
   .formular__vertrauen svg {
     margin-top: 2px;
-    color: var(--color-noutem-blau);
+    color: var(--color-text-blau);
   }
 
   /* Die Einwilligung ist ein Label im Feld, aber keine Feldüberschrift */
@@ -5128,11 +4392,6 @@
    nach 4 bis 60 vh Scrollweg (scroll(root)). Rückwärts scrollen macht wieder Tag.
 ------------------------------------------------------------------- */
 /* Zahl für den Zähler (registriert, damit sie sich animieren lässt) */
-@property --zahl {
-  syntax: '<integer>';
-  inherits: false;
-  initial-value: 0;
-}
 
 /* Einzel-Eigenschaften statt der Kurzschreibweise `animation`: der CSS-Optimierer zieht sonst
    animation-timeline in die Kurzschreibweise, und Chrome verwirft die ganze Angabe. */
@@ -5159,68 +4418,6 @@
         animation-timeline: scroll(root block);
         animation-range: 0 120px;
       }
-    }
-
-    /* Hero: beim Scrollen fährt der Inhalt etwas hoch, wird kleiner und blendet aus (wie bei Nave
-       und Apple). Gemessen am Scrollweg der Seite, fertig nach 80 % der Bildschirmhöhe. */
-    .hero__inhalt {
-      animation-name: hero-weg;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 80vh;
-    }
-
-    /* Der Satz über den Betrieb leuchtet beim Scrollen Wort für Wort auf */
-    /* Alle vier Effekte nur mit forwards: was noch unter dem Bildschirm liegt, steht im Endzustand
-       (Druck, Ganzseiten-Screenshots, Suchmaschinen) und startet erst beim Hereinscrollen. */
-    .aufleuchten__wort {
-      animation-name: aufleuchten;
-      animation-timing-function: linear;
-      animation-fill-mode: forwards;
-      animation-timeline: view(block);
-      animation-range: cover 0% cover 40%;
-    }
-
-    /* Die farbige Linie im Weg zum Angebot wächst mit dem Scrollen, die Nummern gehen an */
-    .weg__schritte::after {
-      animation-name: linie-wachsen;
-      animation-timing-function: linear;
-      animation-fill-mode: forwards;
-      animation-timeline: view(block);
-      animation-range: cover 0% cover 60%;
-    }
-
-    .weg__schritt::before {
-      animation-name: schritt-an;
-      animation-timing-function: ease-out;
-      animation-fill-mode: forwards;
-      animation-timeline: view(block);
-      animation-range: cover 0% cover 45%;
-    }
-
-    /* Zahlen zählen beim Hereinscrollen hoch; der Text daneben bleibt für Screenreader */
-    .zaehler {
-      --zahl: var(--ziel);
-      counter-reset: zahl var(--zahl);
-      animation-name: zaehlen;
-      animation-timing-function: ease-out;
-      animation-fill-mode: forwards;
-      animation-timeline: view(block);
-      animation-range: entry 0% cover 45%;
-    }
-
-    .zaehler::after {
-      content: counter(zahl);
-    }
-
-    .zaehler__text {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
     }
 
     /* Inhalte kommen beim Scrollen leicht von unten. Nur forwards: Was noch unterhalb des
@@ -5290,16 +4487,6 @@
   }
 }
 
-@keyframes licht-wandern {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-
-  to {
-    transform: translate(-6%, 4%) scale(1.12);
-  }
-}
-
 @keyframes strahl {
   0% {
     transform: translateX(-120%) skewX(-20deg);
@@ -5311,77 +4498,9 @@
   }
 }
 
-@keyframes wort-auf {
-  from {
-    translate: 0 135%;
-  }
-
-  to {
-    translate: none;
-  }
-}
-
-@keyframes hero-weg {
-  to {
-    opacity: 0;
-    translate: 0 -64px;
-    scale: 0.94;
-  }
-}
-
-@keyframes kachel-auf {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-  }
-
-  to {
-    opacity: 1;
-    translate: none;
-  }
-}
-
 @keyframes laufband {
   to {
     transform: translateX(-50%);
-  }
-}
-
-@keyframes aufleuchten {
-  from {
-    color: #c3cedb;
-  }
-
-  to {
-    color: var(--color-nuecht);
-  }
-}
-
-@keyframes linie-wachsen {
-  from {
-    transform: scaleY(0);
-  }
-
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes schritt-an {
-  from {
-    background-color: #c3cedb;
-    scale: 0.85;
-  }
-
-  to {
-    background-color: var(--color-noutem-blau);
-    scale: 1;
-  }
-}
-
-@keyframes zaehlen {
-  from {
-    --zahl: 0;
   }
 }
 

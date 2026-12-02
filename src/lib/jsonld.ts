@@ -5,6 +5,7 @@
 import { withBase } from '@/i18n/config';
 import { absolute, ORG_ID, site } from './site.ts';
 import { openingHoursSpecification } from './zeiten.ts';
+import { STAND } from './stand.ts';
 
 export const LOGO_URL = absolute(withBase('/logo.png'));
 
@@ -39,6 +40,13 @@ export function firma() {
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
     hasMap: site.googleProfil,
     knowsLanguage: site.sprachenKunden,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: site.telefon.international,
+      email: site.email,
+      availableLanguage: site.sprachenKunden,
+    },
     sameAs,
     openingHoursSpecification: openingHoursSpecification(),
   };
@@ -174,5 +182,6 @@ export function webseiteSeite(opts: {
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORG_ID },
     primaryImageOfPage: { '@type': 'ImageObject', url: opts.bild },
+    dateModified: STAND,
   };
 }

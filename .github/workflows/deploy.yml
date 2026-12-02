@@ -54,6 +54,9 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PUBLIC_FORM_URL: ${{ vars.PUBLIC_FORM_URL }}
+          # Bestätigung für Google Search Console und Bing (nur nötig ohne DNS-Bestätigung)
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
           # Vorschau (noindex, robots.txt sperrt), bis die Repository-Variable LIVE auf true steht
           PUBLIC_VORSCHAU: ${{ vars.LIVE == 'true' && '0' || '1' }}
         run: npm run build

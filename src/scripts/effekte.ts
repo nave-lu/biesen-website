@@ -33,6 +33,9 @@ const AUFTRITT = [
   '.ueber__jobs',
   '.aufruf__inhalt > *',
   '.zeigen',
+  '.dienst',
+  '.check__raster > *',
+  '.ueber-start__inhalt > *',
 ].join(',');
 
 export function initEffekte(): void {

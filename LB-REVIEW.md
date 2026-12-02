@@ -3,7 +3,7 @@
 Jeder luxemburgische Text ist ein Entwurf und trägt das Flag `review: "lb-native"`, bis er in `src/i18n/lb-geprueft.json` eingetragen ist.
 Diese Datei schreibt `npm run lb-review`; bitte nicht von Hand ändern. Korrekturen direkt in `src/i18n/lb.ts` bzw. in den YAML-Dateien, danach den Schlüssel in `lb-geprueft.json` eintragen.
 
-Stand: 531 Texte offen, 0 geprüft.
+Stand: 569 Texte offen, 0 geprüft.
 
 ## Übersetzungsdatei src/i18n/lb.ts
 
@@ -51,6 +51,7 @@ Stand: 531 Texte offen, 0 geprüft.
 | `stock.pendelleuchten` | Leuchtende Pendelleuchten vor einer dunklen Holzwand | Luuchten, déi brennen, virun enger donkeler Mauer aus Holz |
 | `stock.kueche` | Küchenzeile aus Holz mit Steinplatte und Wasserkocher | Kichemiwwel aus Holz, drop Uebst an e Waasserkessel |
 | `stock.linienlicht` | Arbeitsplätze unter Linienleuchten an der Decke | Aarbechtsplazen ënner laange Luuchten |
+| `stock.portrait` | Platzhalter für das Foto von Claude Biesen | Plazhalter fir d’Foto vum Claude Biesen |
 | `leistungen.installation.name` | Neubau und Renovierung | Neibau a Renovatioun |
 | `leistungen.installation.kurz` | Elektrik für neue und alte Häuser | Elektresch fir nei an al Haiser |
 | `leistungen.installation.text` | Wir planen und verlegen die Elektrik für neue Häuser, auch für Fertighäuser, und bringen alte Anlagen auf den heutigen Stand: Verteiler, Leitungen, Steckdosen, Gemeinschaftsantennen und Gebäudesteuerung mit KNX. | Mir plangen a leeën d’Elektresch fir nei Haiser, och fir Fäerdeghaiser, a bréngen al Installatiounen op den aktuelle Stand: Verdeeler, Leedungen, Steckdousen, Gemeinschaftsantennen a Gebaisteierung mat KNX. |
@@ -81,6 +82,40 @@ Stand: 531 Texte offen, 0 geprüft.
 | `owend.testTag` | Test Tag | Test Dag |
 | `owend.testAbend` | Test Abend | Test Owend |
 | `owend.motivStartseite` | Wohnhaus mit Außen- und Gartenbeleuchtung | Wunnhaus mat Liicht dobaussen an am Gaart |
+| `licht.label` | Licht | Liicht |
+| `licht.titel` | Licht an: die Seite am Abend | Liicht un: d’Säit owes |
+| `check.eyebrow` | Projekt-Check | Projet-Check |
+| `check.h2` | In 30 Sekunden zu Ihrer Anfrage | An 30 Sekonnen zu Ärer Ufro |
+| `check.intro` | Drei kurze Fragen, Sie tippen nur die Antwort an. Danach ist Ihre Anfrage vorausgefüllt, und Sie sehen, was wir für ein Angebot brauchen. | Dräi kuerz Froen, Dir dréckt just op d’Äntwert. Duerno ass Är Ufro schonn ausgefëllt, an Dir gesitt, wat mir fir eng Offer brauchen. |
+| `check.zettel` | Auftragszettel | Projet-Fiche |
+| `check.schritt` | Frage {n} von {gesamt} | Fro {n} vun {gesamt} |
+| `check.fertig` | Fertig | Fäerdeg |
+| `check.naechste` | Weiter | Weider |
+| `check.zurueck` | Zurück | Zréck |
+| `check.neu` | Neu anfangen | Nei ufänken |
+| `check.ergebnisH` | Das haben Sie gewählt | Dat hutt Dir gewielt |
+| `check.bereitlegen` | Das hilft uns für das Angebot: | Dat hëlleft eis fir d’Offer: |
+| `check.weiter` | Weiter zur Anfrage | Weider zur Ufro |
+| `check.anrufen` | Lieber reden? Rufen Sie an: {tel} | Léiwer schwätzen? Rufft eis un: {tel} |
+| `check.listen.neubau[0]` | Pläne vom Architekten oder ein Grundriss | Pläng vum Architekt oder e Grondrëss |
+| `check.listen.neubau[1]` | Ungefähr, wann der Bau beginnt | Ongeféier wéini de Bau ufänkt |
+| `check.listen.neubau[2]` | Bei einem Fertighaus: der Hersteller | Bei engem Fäerdeghaus: de Fabrikant |
+| `check.listen.renovierung[0]` | Ein Foto vom Sicherungskasten | Eng Foto vun der Sécherungskëscht |
+| `check.listen.renovierung[1]` | Welche Räume erneuert werden | Wéi eng Raim nei gemaach ginn |
+| `check.listen.renovierung[2]` | Ungefähr das Baujahr des Hauses | Ongeféier d’Baujoer vum Haus |
+| `check.listen.licht[0]` | Fotos von den Räumen oder vom Garten | Fotoe vun de Raim oder vum Gaart |
+| `check.listen.licht[1]` | Was beleuchtet werden soll, z. B. Weg, Fassade, Halle | Wat beliicht soll ginn, z. B. Wee, Fassad, Hal |
+| `check.listen.photovoltaik[0]` | Dachform, Ausrichtung und ungefähre Fläche | Form an Ausriichtung vum Daach, ongeféier Fläch |
+| `check.listen.photovoltaik[1]` | Ein Foto vom Sicherungskasten | Eng Foto vun der Sécherungskëscht |
+| `check.listen.ladestation[0]` | Wie weit der Stellplatz vom Sicherungskasten entfernt ist | Wéi wäit d’Parkplaz vun der Sécherungskëscht ewech ass |
+| `check.listen.ladestation[1]` | Ein Foto vom Sicherungskasten | Eng Foto vun der Sécherungskëscht |
+| `check.listen.ladestation[2]` | Ob Sie eine Photovoltaikanlage haben | Ob Dir eng Photovoltaikanlag hutt |
+| `check.listen.sicherheit[0]` | Ein Grundriss | E Grondrëss |
+| `check.listen.sicherheit[1]` | Was geschützt werden soll, z. B. Haus, Einfahrt, Halle | Wat geschützt soll ginn, z. B. Haus, Afaart, Hal |
+| `check.listen.hausgeraet[0]` | Welches Gerät Sie suchen | Wéi en Apparat Dir sicht |
+| `check.listen.hausgeraet[1]` | Die Maße der Nische, z. B. 60 cm breit | D’Mooss vun der Nisch, z. B. 60 cm breet |
+| `check.listen.anderes[0]` | Ein paar Sätze, was gemacht werden soll und wo | E puer Sätz, wat gemaach soll ginn a wou |
+| `check.listen.anderes[1]` | Fotos, wenn Sie welche haben | Fotoen, wann Dir der hutt |
 | `home.h1` | Ihr Elektriker im Norden Luxemburgs | Ären Elektriker am Norde vu Lëtzebuerg |
 | `home.lead` | Elektroinstallation, Licht, Photovoltaik, Ladestationen, Alarmanlagen und Hausgeräte für Haus, Hof und Betrieb. Ein Familienbetrieb mit 26 Leuten in Noutem (Nothum), nahe Wiltz. | Elektroinstallatioun, Liicht, Photovoltaik, Luedstatiounen, Alarmanlagen an Haushaltsapparater fir Haus, Haff a Betrib. E Familljebetrib mat 26 Leit zu Noutem (Nothum), no bei Wolz. |
 | `home.leistungenH2` | Elektriker für Haus, Hof und Betrieb | Elektriker fir Haus, Haff a Betrib |
@@ -100,6 +135,9 @@ Stand: 531 Texte offen, 0 geprüft.
 | `home.teamFoto` | Teamfoto | Equipefoto |
 | `home.jobs` | Wir suchen Monteurinnen und Monteure. | Mir siche Monteurinnen a Monteuren. |
 | `home.jobsLink` | Offene Stellen | Fräi Plazen |
+| `home.ueber.name` | Claude Biesen | Claude Biesen |
+| `home.ueber.rolle` | Geschäftsleitung | Direktioun |
+| `home.ueber.mehr` | Mehr über uns | Méi iwwer eis |
 | `home.faqH2` | Häufige Fragen | Heefeg Froen |
 | `home.kontaktH2` | Anrufen oder schreiben | Uruffen oder schreiwen |
 | `home.schreiben` | Oder schreiben Sie an {email}. {adresse}. | Oder schreift eis op {email}. {adresse}. |

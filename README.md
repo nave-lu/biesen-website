@@ -8,7 +8,7 @@ Die Besonderheit ist **„Owend“**: Ein Biesen-Projekt wird vom selben Stativ 
 - Luxemburgische Texte zur Prüfung durch einen Muttersprachler: [`LB-REVIEW.md`](LB-REVIEW.md)
 - Maschinelle Sprachprüfung aller vier Sprachen (Werkzeuge, Funde, Korrekturen): [`SPRACHPRUEFUNG.md`](SPRACHPRUEFUNG.md)
 
-**Stand 09.10.2026:** Dritte Runde der Gestaltung (siehe „Gestaltung“): helle Startseite, die in 15 Sekunden sagt, wer Biesen ist, was der Betrieb macht und wie man ihn erreicht; Kontaktformular in drei Schritten. Es ist noch kein Projekt freigegeben und es gibt noch kein Fotopaar. Fotostellen zeigen eine helle Fläche mit Kamerasymbol („Foto folgt: …“), offene Angaben eine kleine Marke „Fehlt“ oder „Offen“ (Wortlaut über den Schalter „Offene Punkte zeigen“). So nicht live schalten.
+**Stand 02.12.2026:** Handwerk-Design (siehe „Gestaltung: Handwerk“): Papier und Tinte statt Vorlage, Überschriften in Fraunces, ein gezeichneter Blick ins Ösling auf der Startseite. Zwei Extras: der **Lichtschalter** (die ganze Seite wird Abend, im gezeichneten Dorf gehen die Fenster an) und der **Projekt-Check** (drei Fragen, danach ist die Anfrage vorausgefüllt). Kurzes „Über uns“ mit kleinem Foto von Claude Biesen auf der Startseite (bis zum echten Foto ein Symbolbild). SEO: Search-Console-Bestätigung vorbereitet, Kontaktpunkt und Änderungsdatum im JSON-LD, neues Vorschaubild. Es ist noch kein Projekt freigegeben und es gibt noch kein Fotopaar. Fotostellen zeigen eine helle Fläche mit Kamerasymbol („Foto folgt: …“), offene Angaben eine kleine Marke „Fehlt“ oder „Offen“ (Wortlaut über den Schalter „Offene Punkte zeigen“). So nicht live schalten.
 
 ## Technik
 
@@ -19,7 +19,7 @@ Die Besonderheit ist **„Owend“**: Ein Biesen-Projekt wird vom selben Stativ 
 | Styling | Tailwind CSS 4 mit eigenen Tokens (`src/styles/global.css`), Standardfarben und -schatten von Tailwind entfernt |
 | Symbole | eigene SVG-Pfade in `src/lib/icons.ts` (`Icon.astro`), keine Icon-Bibliothek |
 | Animation | CSS Scroll-Driven Animations (Owend, Kopf, Einblenden), Fallback per Intersection Observer; ohne Unterstützung steht alles still und sichtbar |
-| Schrift | Schibsted Grotesk, variabel 400–900, selbst gehostet (46 KB WOFF2) |
+| Schrift | Schibsted Grotesk für Text (46 KB), Fraunces für Überschriften (54 KB, weiche Fassung), beide variabel und selbst gehostet |
 | Formular | Supabase Edge Function `anfrage` (EU), privater Bucket `anfragen`, Mail über einen EU-Anbieter |
 | Hosting | GitHub Pages über GitHub Actions |
 
@@ -145,7 +145,7 @@ Bis eigene Fotos da sind, füllen Stockfotos die leeren Stellen: die fünf Leist
 - Dateien in `src/assets/stock/`, Herkunft und Lizenz je Datei in [`src/assets/stock/QUELLEN.md`](src/assets/stock/QUELLEN.md) (alle Unsplash-Lizenz; bezogen über öffentliche Demo-Repositories, weil Unsplash, Pexels, Pixabay und Wikimedia aus der Arbeitsumgebung gesperrt sind). Lesbare Herstellernamen (Schütze im Verteiler, Bohrmaschine, Handschuh) sind weichgezeichnet; ein Foto mit Markenhandschuh ist wieder rausgeflogen.
 - Zuordnung in `src/lib/stock.ts` (`STOCK_KARTE`, `STOCK_SEITE`, `STOCK_PAAR`, Ausschnitt in `STOCK_FOKUS`), Alt-Texte unter `stock.*` in den vier Sprachen.
 - Ein freigegebenes Projektfoto geht auf der Startseite automatisch vor. Für die übrigen Stellen: Datei in `src/assets/stock/` durch ein eigenes Foto ersetzen (oder die Zuordnung entfernen) und den Alt-Text anpassen; das Wort „Symbolbild“ gehört dann weg (`hinweis` in `Home.astro`, `LeistungsSeite.astro`, `UeberUns.astro`, `OwendRegler.astro`).
-- Bewusst nicht: Porträts als „Team“, Paare aus zwei Stockfotos, Fotos anderer Nave-Kunden. Für Milchviehstall und Treppenhaus gab es kein passendes freies Foto, dort bleibt der Platzhalter. Offener Punkt 7a.
+- Bewusst nicht: Porträts als „Team“ (Ausnahme seit 02.12.2026: der Platzhalter für das Foto von Claude Biesen auf der Startseite, als Symbolbild markiert), Paare aus zwei Stockfotos, Fotos anderer Nave-Kunden. Für Milchviehstall und Treppenhaus gab es kein passendes freies Foto, dort bleibt der Platzhalter. Offener Punkt 7a.
 
 ### Stellen
 
@@ -294,13 +294,22 @@ python3 scripts/fonts/build-font.py
 - **Fehlende Zeichen:** U+202F (schmales geschütztes Leerzeichen, französische Typografie) und U+2011 (geschützter Bindestrich, Faxnummer) zeigen auf vorhandene Glyphen.
 - **Ausweichschrift:** Arial bzw. Arial Bold, vermessen mit `size-adjust` 104,57 % / 103,78 %, `ascent-override` und `descent-override` (`scripts/fonts/fallback.json`). Beim Laden springt nichts (CLS 0).
 
+### Fraunces (Überschriften, seit 02.12.2026)
+
+Fraunces (Undercase Type, Lizenz SIL OFL 1.1 in `public/fonts/OFL-Fraunces.txt`) aus dem npm-Paket `@fontsource-variable/fraunces` (Datei `fraunces-latin-full-normal.woff2`), mit fontTools auf die weiche Fassung festgelegt (`SOFT` 100, `WONK` 0), Gewicht 500–800, optische Größe 24–144, nur Latein-1 und Satzzeichen: 54 KB WOFF2 in `src/assets/fonts/fraunces-soft.woff2`, wird vorgeladen. Ausweichschrift: Times New Roman Bold (unter Linux Liberation Serif), vermessen mit `size-adjust` 106,49 %, `ascent-override` 91,84 %, `descent-override` 23,95 % (in `src/styles/handwerk.css`).
+
 ## Favicon und Open-Graph-Bild
 
 ```bash
 python3 scripts/assets/favicon.py && node scripts/assets/build-assets.mjs
 ```
 
-Bis die Vektordatei des Logos da ist: ein „B“ in Weiß auf Noutem-Blau (Favicon) und eine Fläche in Kalkputz mit „Electricité Biesen, Noutem“ und dem Logo auf einem weißen Streifen (OG-Bild). Danach das Favicon aus dem gelben Blitz auf Noutem-Blau ableiten und `Logo.astro` auf die SVG umstellen. Das Logo wird nie nachgezeichnet oder verändert; bis dahin wird das Original-PNG nur verkleinert.
+```bash
+npm run build && npm run preview     # zweites Terminal
+node scripts/assets/og-bild.mjs      # CHROME_PATH=… nötig, falls Chrome nicht am Standardort liegt
+```
+
+Favicon: bis die Vektordatei des Logos da ist, ein „B“ in Weiß auf Noutem-Blau. Vorschaubild (`public/og/biesen.png`, 1200 × 630, seit 02.12.2026): das gezeichnete Dorf am Abend mit erleuchteten Fenstern, daneben „Electricité Biesen“, Ort, „Elektriker · Électricien · Electrician“ und das Logo auf seinem Weiß. `og-bild.mjs` nimmt die gebaute Startseite als Vorlage, damit Schrift und Zeichnung genau wie auf der Website aussehen. Sobald das Startseiten-Fotopaar freigegeben ist, gilt `og/startseite.png` aus dem Abendfoto. Danach das Favicon aus dem gelben Blitz auf Noutem-Blau ableiten und `Logo.astro` auf die SVG umstellen. Das Logo wird nie nachgezeichnet oder verändert; bis dahin wird das Original-PNG nur verkleinert.
 
 ## Google-Unternehmensprofil (G4, Aufgabe für Nave und den Kunden)
 
@@ -312,7 +321,34 @@ Bis die Vektordatei des Logos da ist: ein „B“ in Weiß auf Noutem-Blau (Favi
 - Zufriedene Kunden um eine Bewertung bitten (z. B. QR-Code auf der Rechnung), ohne Gegenleistung, nur echte Bewertungen.
 - Editus, Yellow und maison.lu auf dieselben NAP-Daten und Zeiten bringen.
 
-## Gestaltung (seit 09.10.2026)
+## Gestaltung: Handwerk (seit 02.12.2026)
+
+Wunsch von Nave: weniger Vorlage, menschlicher, mit etwas, das begeistert. Die neue Ebene `src/styles/handwerk.css` liegt über `global.css` und `feinschliff.css`; was dort steht, gilt weiter, wo handwerk.css es nicht ändert.
+
+- **Papier und Tinte:** warmer Papiergrund (`#f6f1e7`) mit feinem Korn (SVG-Rauschen, 1 KB), Karten in Creme, Linien statt Schatten, Radien 12–16 px statt Pillen. Eine Akzentfarbe: Noutem-Blau für Links und Knöpfe; Bletz-Giel als Marker (das Wort „Elektriker“ in der Überschrift, aktueller Menüpunkt, Unterstreichung beim Überfahren). Die bunten Akzentfarben je Leistung, die Leuchtflecken, das Raster und die Glanzstreifen auf den Knöpfen sind weg; Knöpfe haben eine feste Kante unten.
+- **Schrift:** Überschriften in Fraunces (weich, mit Charakter), Text bleibt Schibsted Grotesk. Überschriften links statt mittig; Überzeilen als schlichte Zeile mit Strich statt Pille mit Blitz.
+- **Symbole:** Linienzeichnung im Kreis statt Pastellkachel.
+- **Startseite** (`src/views/Home.astro`): Überschrift links, rechts ein **gezeichneter Blick ins Ösling** (`src/components/Horizont.astro`: Hügel, Dorf mit Kirche, Schieferdächer, Tannen, Stromleitung, Straßenlaternen, der Bus des Elektrikers; reine SVG, 3 KB, `aria-hidden`). Darunter die fünf Leistungen wie die Beschriftung in einem Verteiler (Nummer, Symbol, Name, Kurztext, getrennt durch Linien), daneben Leute und Ort. Die Leistungen ausführlich als Reihen mit Foto, abwechselnd links und rechts; beim Überfahren zieht der gelbe Marker unter den Titel. Laufband, aufleuchtender Satz, Zahlen-Kacheln und der Weg zum Angebot sind von der Startseite entfernt (der Weg steht weiter auf „Leistungen“).
+- **Über uns auf der Startseite:** ein Absatz und ein **kleines Foto von Claude Biesen** wie ein Polaroid (180 px, leicht schräg, beim Überfahren gerade), mit Name und Rolle „Geschäftsleitung“. Bis das echte Foto da ist, steht dort ein Symbolbild (Unsplash-Porträt, siehe `src/assets/stock/QUELLEN.md`) mit dem Hinweis „Symbolbild“; Alt-Text „Platzhalter für das Foto von Claude Biesen“. Echtes Foto: Datei `src/assets/stock/portrait-platzhalter.jpg` ersetzen (quadratisch, mindestens 360 px) und den Hinweis in `Home.astro` entfernen. Name und Rolle sind noch zu bestätigen (offener Punkt).
+- **Unterseiten im selben Stil:** Seitenköpfe auf Papier, Fragen als Linien statt Kästen, Ablauf auf „Leistungen“ als Blätter auf einem Stapel (das erste mit gelber Nummer), Formular-Kacheln und Zeitleiste im selben Stil, Menü mit gelbem Strich unter der aktuellen Seite.
+
+### Extra 1: der Lichtschalter
+
+Ein Wippschalter wie an der Wand (`src/components/Lichtschalter.astro`, groß neben der Zeichnung auf der Startseite, klein in der Kontaktleiste auf allen Seiten). Umlegen: Die ganze Website wird Abend (`html[data-licht='an']`), das Abendlicht breitet sich kreisförmig vom Schalter aus (View Transition), in der Zeichnung gehen Mond, Sterne, Laternen und nacheinander die Fenster an (nicht alle, wie in einem echten Dorf); das Wort „Elektriker“ leuchtet. Das kleine Orientierungslicht auf der Wippe brennt, solange das Licht aus ist, wie bei echten Schaltern.
+
+- Die Wahl bleibt beim Seitenwechsel (`localStorage`, nur im Browser des Besuchers, kein Cookie) und wird vor dem ersten Bild gesetzt, damit nichts aufblitzt; offene Tabs ziehen mit.
+- Ein echter Knopf mit `aria-pressed`; ohne JavaScript ausgeblendet. Bei „Bewegung reduzieren“ wechselt es sofort, ohne Kreis und ohne Funkeln.
+- Farben: Flächen, Schrift und Linien sind Variablen (`--color-papier`, `--color-karte`, `--color-text-blau`, `--color-nacht` …), die der Abendmodus umstellt. Schrift auf Gelb bleibt immer dunkel (`--color-auf-giel`). Kontraste im Abendmodus mit axe geprüft (siehe Prüfprotokoll). Das Logo steht auch am Abend auf seinem Weiß, wie ein beleuchtetes Schild.
+- Warum: Es passt zu dem, was Biesen macht (Licht), zu „Owend“ und zu den Tag-und-Abend-Fotos der Lichtseite, und es lädt zum Spielen ein, ohne etwas zu verstecken.
+
+### Extra 2: der Projekt-Check
+
+Auf der Startseite ein „Auftragszettel“ (`src/components/ProjektCheck.astro`, `src/scripts/projektcheck.ts`): drei Fragen zum Antippen (Worum geht es? Was für ein Gebäude? Wann soll es losgehen?), eine nach der anderen; mit Maus oder Finger geht es nach der Auswahl von selbst weiter, mit der Tastatur über „Weiter“. Danach: die Auswahl und eine kurze Liste, was für das Angebot hilft (je Anliegen, z. B. bei der Ladestation Abstand zum Sicherungskasten, Foto vom Sicherungskasten, ob es eine Photovoltaikanlage gibt), und der Knopf „Weiter zur Anfrage“. Er öffnet das Formular mit Anliegen, Gebäude und Start schon ausgewählt (`/de/kontakt/?anliegen=…&gebaeude=…&start=…#anfrage`); die passenden Zusatzfragen sind gleich offen. Bei Hausgeräten entfällt die Frage nach dem Gebäude, wie im Formular.
+
+- Ohne JavaScript ist es ein normales Formular mit allen drei Fragen, das auf die Kontaktseite führt.
+- Es wird nichts gespeichert oder verschickt: Der Check füllt nur das Formular vor. Optionen und Beschriftungen kommen aus dem Anfrageformular, die Listen aus `check.listen` in den vier Sprachen.
+
+## Gestaltung (09.10. bis 31.10.2026, in Teilen ersetzt durch „Handwerk“)
 
 Die erste Fassung war sehr zurückhaltend (Weiß und Kalkputz, keine Symbole, keine Schatten). Nach drei Runden mit Nave ist sie hell, klar und an der Formsprache von Apple orientiert: große, enge Überschriften, viel Luft, runde Kacheln, sanfte Bewegung, Abschnitte, die beim Scrollen stehen bleiben, während daneben etwas abläuft. Die Inhaltsregeln (keine Werbewörter, keine erfundenen Angaben, offene Punkte markiert) gelten unverändert.
 
@@ -355,13 +391,15 @@ Die erste Fassung war sehr zurückhaltend (Weiß und Kalkputz, keine Symbole, ke
   - **Kleinigkeiten:** Uhrzeiten brechen nie am Strich um (Wortverbinder um „–“), die Anliegen-Kacheln im Formular trennen keine Wörter mitten im Wort, der Schalter „Offene Punkte zeigen“ ist kleiner und zeigt am Handy nur die Zahl, die Logos im Markenband haben ihre Adresse in Anführungszeichen (im Dev-Server mit Leerzeichen im Pfad standen sie als graue Balken).
 - **SEO (31.10.2026):** Jede Seite trägt zusätzlich `WebSite` (mit `@id`, Sprachen, Herausgeber) und `WebPage` im JSON-LD, mit passendem Typ (`ContactPage`, `AboutPage`, `CollectionPage`), Sprache, Bild und Bezug zur Firma; Live-Seiten erlauben große Vorschaubilder und volle Snippets (`max-image-preview:large, max-snippet:-1`); `og:locale:alternate` für die anderen Sprachen; die Sitemap nennt `lastmod` (Tag des letzten Commits); `manifest.webmanifest` mit Symbolen in 192 und 512 px.
 
+- **SEO (02.12.2026):** Bestätigung für Google Search Console und Bing Webmaster Tools vorbereitet: Repository-Variablen `GOOGLE_SITE_VERIFICATION` und `BING_SITE_VERIFICATION` (nur der Code aus dem Konto) werden beim Build zu `<meta name="google-site-verification">` bzw. `msvalidate.01`; leer bleibt nichts im HTML. Lieber per DNS bestätigen, dann bleiben beide leer. Im JSON-LD der Firma ein `contactPoint` (Telefon, E-Mail, Sprachen), jede Seite mit `dateModified` (Tag des letzten Commits, `src/lib/stand.ts`, dieselbe Quelle wie `lastmod` in der Sitemap). Fotos, die sofort geladen werden (das breite Foto der Leistungsseiten), mit `fetchpriority="high"`. Neues Vorschaubild für WhatsApp, Facebook und Co. (siehe „Favicon und Open-Graph-Bild“). Geprüft: strukturierte Daten aller 64 Seiten nach Google-Regeln ohne Fehler, Lighthouse SEO 100.
+
 ### SEO: was nach dem Livegang zählt (Aufgabe für Nave und den Kunden)
 
 Die Website ist technisch fertig für Google (Lighthouse SEO 100, strukturierte Daten, hreflang, Sitemap). Gefunden wird sie aber erst, wenn sie live ist:
 
 1. **Vorschau beenden:** Solange `LIVE` nicht `true` ist, steht auf jeder Seite `noindex` und `robots.txt` sperrt alles. Das ist Absicht, solange Platzhalter auf der Seite stehen.
 2. **Eigene Domain** `electricite-biesen.lu` auf GitHub Pages umstellen (DNS, siehe oben) und die Weiterleitungen der alten Adressen prüfen.
-3. **Google Search Console:** Domain bestätigen (DNS-TXT-Eintrag), `https://electricite-biesen.lu/sitemap.xml` einreichen, die Startseiten der vier Sprachen zur Indexierung anfordern.
+3. **Google Search Console:** Domain bestätigen (am besten als „Domain-Property“ über einen DNS-TXT-Eintrag; sonst den Code der „URL-Präfix“-Bestätigung als Repository-Variable `GOOGLE_SITE_VERIFICATION` eintragen und neu bauen), `https://electricite-biesen.lu/sitemap.xml` einreichen, die Startseiten der vier Sprachen zur Indexierung anfordern. Danach unter „Seiten“ prüfen, dass alle vier Sprachen indexiert sind und keine alte Adresse als Fehler auftaucht. **Bing Webmaster Tools:** Website aus der Search Console importieren (ein Klick) oder `BING_SITE_VERIFICATION` setzen; Bing liefert auch die Ergebnisse von DuckDuckGo und Ecosia.
 4. **Google-Unternehmensprofil** übernehmen und mit Website, Zeiten und Fotos füllen (Abschnitt G4). Für die Suche „Elektriker in der Nähe“ zählt das Profil mehr als jede Seite.
 5. **Echte Fotos und freigegebene Projekte** einsetzen: Projektseiten mit Ort („Licht für einen Milchviehstall in …“) sind das stärkste Mittel für Suchen nach Ort und Leistung.
 6. **Einsatzgebiet bestätigen:** Dann kommt `areaServed` ins JSON-LD und die Frage „In welchen Orten arbeiten Sie?“ nennt Orte.
@@ -375,6 +413,7 @@ Die Website ist technisch fertig für Google (Lighthouse SEO 100, strukturierte 
 - **JobPosting erst mit Datum:** `datePosted` fehlt [FEHLT]; ohne Datum wären die strukturierten Daten ungültig. Die Job-Seiten stehen, das `JobPosting` erscheint, sobald `veroeffentlicht` eingetragen ist.
 - **FAQPage nur mit bestätigten Antworten:** Fragen mit `[UNBESTÄTIGT]`/`[FEHLT]` stehen sichtbar auf der Seite, aber nicht im JSON-LD. Heute sind es zwei (Angebot, Fertighaus).
 - **Kein `areaServed`, kein Zitat, keine Sterne, kein `foundingDate`** (B4, B5, G3).
+- **Porträt als Platzhalter (Wunsch von Nave am 02.12.2026):** Auf der Startseite steht ein kleines Foto neben dem Namen Claude Biesen. Bis das echte Foto da ist, ist es ein Stock-Porträt, klar als „Symbolbild“ markiert und im Alt-Text „Platzhalter für das Foto von Claude Biesen“. Eigentlich gilt für Symbolbilder „keine Porträts als Team“; hier ausdrücklich gewünscht, damit die Gestaltung schon stimmt. Vor dem Livegang ersetzen; Name und Rolle bestätigt der Kunde (offener Punkt 7b).
 - **Hersteller-Logos statt nur Namen (Wunsch von Nave am 10.10.2026):** Bis dahin standen die Marken nur als Schrift. Jetzt zeigt das Markenband die Logos, einfarbig und erst beim Überfahren in Markenfarbe, damit die Seite ruhig bleibt und Biesen vorne steht. Die Namen bleiben im Text und für Screenreader. Ob die Hersteller einverstanden sind, klärt der Kunde (offener Punkt 4); bis dahin genügt es, einen Eintrag in `src/lib/marken.ts` zu löschen, dann steht wieder der Name.
 - **Geschichte mit Jahreszahlen (Abweichung von B4, Wunsch von Nave am 10.10.2026):** Das Briefing wollte bis zum freigegebenen Absatz keine Jahreszahlen. Auf Wunsch von Nave steht auf „Über uns“ jetzt ein recherchierter Entwurf als Zeitleiste (1976 · 2020 · heute), markiert `[UNBESTÄTIGT …]` bis zur Freigabe. Quellen: die heutige Website [electricite-biesen.lu/uber-uns](https://electricite-biesen.lu/uber-uns/), [wedo.lu](https://wedo.lu/en/company/entreprise-d-electricite-biesen), Handelsregister über [pappers.lu](https://www.pappers.lu/en/company/entreprise-delectricite-biesen-sa-B243775) und [northdata.com](https://www.northdata.com/Entreprise%20d'%C3%89lectricit%C3%A9%20Biesen%20SA,%20Nothum/B243775) (Entreprise d’électricité Biesen S.A., RCS B243775, gegründet 27.04.2020, 14 Duerfstrooss, Nothum). Weiter gilt aus B4: **keine Vorgängerfirma beim Namen** (die heutige Website nennt sie; ein Betrieb gleichen Namensteils besteht weiter, Verwechslungsgefahr), deshalb „ein Biesen gründet mit Partnern …“; die Trennung im Jahr 2000 steht nicht da; kein „seit …“, keine „Jahre Erfahrung“, kein `foundingDate`. Widerspruch zum Klären: ein Verzeichnis nennt Erfahrung seit 1965. Der Test (`tests/inhalt.test.ts`) erlaubt die Jahreszahlen nur in `geschichteSchritte` und nur, solange davor die Marke `[UNBESTÄTIGT …]` steht.
 - **Fehlerseite der Function:** siehe „Formular“ (HTML nur mit eigener Supabase-Domain).
@@ -388,6 +427,19 @@ Die Website ist technisch fertig für Google (Lighthouse SEO 100, strukturierte 
 - **TypeScript 6 statt 7:** `astro check` unterstützt TypeScript 7 noch nicht.
 
 ## Prüfprotokoll
+
+**02.12.2026, Handwerk-Design, Lichtschalter, Projekt-Check, SEO:**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Vitest, `astro check`, Build-Prüfung | 103 Tests grün; 0 Fehler, 0 Warnungen; 73 HTML-Dateien ohne Befund |
+| Extras von Anfang bis Ende (Chromium) | 22 von 22: Schalter macht Abend (`data-licht`, beide Schalter `aria-pressed`, Zustand gespeichert, Statusleiste dunkel, alle 20 leuchtenden Fenster an), Kontaktseite startet im Abend ohne Aufblitzen, kleiner Schalter macht wieder Tag; Projekt-Check: Frage 1 → 2 → 3 beim Antippen, Ergebnis mit drei Punkten für die Ladestation und Fokus darauf, „Weiter zur Anfrage“ öffnet `/de/kontakt/?anliegen=ladestation&gebaeude=haus&start=bald#anfrage` mit allen drei Feldern ausgewählt und den Zusatzfragen offen; Pfeiltasten wählen nur aus, Hausgerät hat zwei Fragen, die Gebäudefrage wird dann nicht mitgeschickt |
+| Erster Bildschirm (15-Sekunden-Test) | `scripts/dev/erster-bildschirm.mjs`: 40 von 40 (vier Sprachen, zehn Größen). Zwischendurch nur 17 von 40, weil die neuen Leistungsfelder höher sind; danach Leute und Ort in die Zeile über den Leistungen, Symbol und Nummer in eine Zeile, Laptops bis 940 px Höhe kompakter, auf schmalen Handys die Frage über den Leistungen nur für Vorleser |
+| Barrierefreiheit (axe-core 4) | 13 Seiten, 1440 und 390 px, Tag und Abend (52 Läufe), WCAG 2.1 AA und Best Practices: **0 Verstöße**. Gefunden und behoben: Sprachkürzel auf Gelb am Abend (Schrift wurde hell, jetzt immer dunkel auf Gelb), blaue Links auf Beige 4,22 : 1 (Textblau jetzt `#0064ac`, mindestens 4,8 : 1), große Schmuckziffern im Ablauf (jetzt als Pseudo-Element) |
+| Lighthouse 13 | `/de/`, `/fr/`, `/de/kontakt/`, `/de/leistungen/`, `/de/elektroinstallation/`, `/lb/iwwer-eis/`, mobil und Desktop: Desktop überall 100 / 100 / 100 / 100; mobil Performance 98–100, sonst 100; LCP mobil 0,8–2,0 s, CLS überall 0 |
+| Strukturierte Daten | `structured-data-testing-tool` 4 mit den Vorgaben „Google“ und „SocialMedia“: **64 von 64 Seiten ohne Fehler**; übrig bleibt der Hinweis auf ein X/Twitter-Konto (Biesen hat keins) |
+| Layout | 16 Seiten (vier Sprachen) bei 360, 390, 768, 1024, 1280, 1440 und 1920 px, Tag und Abend (224 Aufrufe): kein waagerechtes Scrollen, keine Konsolenfehler. Dabei gefunden (älter): Auf der Kontaktseite ragte „Samstag und Sonntag“ bei 360 und 1024 px 6–9 px aus der Karte; die Tage dürfen jetzt umbrechen |
+| Sprache | neue Texte (Lichtschalter, Projekt-Check, Über uns, Alt-Text) mit Hunspell in vier Sprachen und der n-Regel: LB „Daachform“ und „Zettel“ ersetzt („Form vum Daach“, „Fiche“), FR „Check-projet“ ersetzt („Votre projet“); übrig nur der Eigenname Biesen. In `LB-REVIEW.md` zur muttersprachlichen Durchsicht |
 
 **31.10.2026, Feinschliff, Bewegung, SEO:** Vitest 103 grün, `astro check` 0 Fehler, Build-Prüfung 73 Dateien ohne Befund. Lighthouse 13.5 mobil `/de/`, `/fr/services/`, `/de/licht/`, `/fr/contact/`, `/de/elektroinstallation/`: fünfmal 100 / 100 / 100 / 100, LCP 0,9–1,8 s, CLS 0, TBT 0 ms. Auftritte in Chromium gemessen: Karten erscheinen nacheinander (Staffel 0, 1, 2), nichts bleibt halb transparent; Browser ohne Scroll-Timelines (simuliert): 39 Elemente warten unter dem Bildschirm und erscheinen alle beim Scrollen; „Bewegung reduzieren“: nichts versteckt, keine Animation, keine Fortschrittsleiste. Screenshots Startseite, Leistungsseite, Über uns und Kontakt bei 390 und 1440 px.
 

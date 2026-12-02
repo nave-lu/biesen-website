@@ -58,6 +58,7 @@ const en: Dict = {
     pendelleuchten: 'Glowing pendant lights against a dark timber wall',
     kueche: 'Timber kitchen unit with a stone worktop and a kettle',
     linienlicht: 'Workstations under linear ceiling lights',
+    portrait: 'Placeholder for the photo of Claude Biesen',
   },
   leistungen: {
     installation: {
@@ -106,6 +107,37 @@ const en: Dict = {
     motivStartseite: 'house with outdoor and garden lighting',
   },
 
+  licht: {
+    label: 'Lights',
+    titel: 'Lights on: the site in the evening',
+  },
+
+  check: {
+    eyebrow: 'Project check',
+    h2: 'Your enquiry in 30 seconds',
+    intro: 'Three short questions, just tap an answer. Your enquiry is then pre-filled, and you can see what we need for a quote.',
+    zettel: 'Job sheet',
+    schritt: 'Question {n} of {gesamt}',
+    fertig: 'Done',
+    naechste: 'Next',
+    zurueck: 'Back',
+    neu: 'Start again',
+    ergebnisH: 'Your answers',
+    bereitlegen: 'This helps us with the quote:',
+    weiter: 'Continue to the enquiry',
+    anrufen: 'Rather talk? Call us: {tel}',
+    listen: {
+      neubau: ['Plans from the architect or a floor plan', 'Roughly when building starts', 'For a prefab house: the manufacturer'],
+      renovierung: ['A photo of the fuse box', 'Which rooms are being renewed', 'Roughly when the house was built'],
+      licht: ['Photos of the rooms or the garden', 'What should be lit, e.g. path, facade, hall'],
+      photovoltaik: ['Roof shape, orientation and rough area', 'A photo of the fuse box'],
+      ladestation: ['How far the parking space is from the fuse box', 'A photo of the fuse box', 'Whether you have solar panels'],
+      sicherheit: ['A floor plan', 'What should be protected, e.g. house, driveway, hall'],
+      hausgeraet: ['Which appliance you are looking for', 'The size of the recess, e.g. 60 cm wide'],
+      anderes: ['A few sentences on what needs doing and where', 'Photos, if you have any'],
+    },
+  },
+
   home: {
     h1: 'Your electrician in the north of Luxembourg',
     lead: 'Electrical installation, lighting, solar power, EV charging, alarms and home appliances for homes, farms and businesses. A family business of 26 people in Nothum, near Wiltz.',
@@ -129,6 +161,11 @@ const en: Dict = {
     teamFoto: 'team photo',
     jobs: 'We are looking for electricians.',
     jobsLink: 'Open positions',
+    ueber: {
+      name: 'Claude Biesen',
+      rolle: 'Management',
+      mehr: 'More about us',
+    },
     faqH2: 'Frequently asked questions',
     kontaktH2: 'Call or write',
     schreiben: 'Or write to {email}. {adresse}.',
