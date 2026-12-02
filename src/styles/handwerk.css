@@ -49,8 +49,11 @@
   --color-lei: #26303c;
   --color-leiendaach: #556173;
   --color-nuecht: #0b1f3a;
-  --color-nacht: #0b1f3a;
-  --color-nacht-tief: #071528;
+  /* Nachtblau mit einem Stich Petrol wie der Kopf bei Krombach (#063e5d), etwas dunkler */
+  --color-nacht: #08304f;
+  --color-nacht-tief: #05223a;
+  /* Titel grau wie „Nos offres d’emplois“ bei Krombach, mit 5 : 1 auch bei kleiner Schrift */
+  --color-titel: #61676f;
   --color-mound: #b9c7d8;
   --linie: #dfe5ed;
   --linie-stark: #b3bfcd;
@@ -82,24 +85,27 @@
     font-family: var(--font-display);
   }
 
-  /* Überschriften in breiten Versalien; lange Wörter dürfen trennen, statt aus dem Bild zu ragen */
+  /* Überschriften wie bei Krombach: breite Versalien, dünn, weit gesperrt, in Grau. Lange Wörter
+     dürfen trennen, statt aus dem Bild zu ragen. Das große „ELEKTRIKER“ im Hero bleibt fett. */
   h1,
   h2 {
+    color: var(--color-titel);
+    font-weight: 400;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    letter-spacing: var(--sperrung);
     hyphens: auto;
+    /* nur sehr lange Wörter trennen (nicht „Electri-cité“) */
+    hyphenate-limit-chars: 14 6 6;
   }
 
   h1 {
-    font-weight: 750;
-    font-size: clamp(1.875rem, 1.2rem + 2.5vw, 3.375rem);
-    line-height: 1.06;
+    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.125rem);
+    line-height: 1.12;
   }
 
   h2 {
-    font-weight: 750;
-    font-size: clamp(1.4375rem, 1.1rem + 1.25vw, 2.25rem);
-    line-height: 1.12;
+    font-size: clamp(1.375rem, 1.05rem + 1.2vw, 2.125rem);
+    line-height: 1.18;
   }
 
   h3,
@@ -138,17 +144,17 @@
   .eyebrow--hell {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-bottom: 10px;
     padding: 0;
     border: 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
-    color: var(--color-nuecht);
+    color: #3a3f46;
     font-family: var(--font-display);
-    font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
-    font-weight: 350;
+    font-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+    font-weight: 500;
     letter-spacing: 0.14em;
     line-height: 1.25;
     text-transform: uppercase;
@@ -161,8 +167,8 @@
   .eyebrow::before {
     content: '';
     flex: none;
-    width: 28px;
-    height: 3px;
+    width: 22px;
+    height: 2px;
     background: var(--color-bletz-giel);
   }
 
@@ -578,8 +584,9 @@
   }
 
   .seitenkopf h1 {
-    max-width: 24ch;
-    font-size: clamp(1.875rem, 1.2rem + 2.5vw, 3.375rem);
+    max-width: 26ch;
+    color: var(--color-titel);
+    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.125rem);
   }
 
   .seitenkopf .lead {
@@ -659,6 +666,12 @@
   .fuss__band {
     background: #ffffff;
     border-top: 1px solid var(--linie);
+  }
+
+  /* Zwischentitel in Impressum und Datenschutz: so dünn und gesperrt wie die übrigen Titel */
+  .recht h2 {
+    font-weight: 500;
+    letter-spacing: 0.08em;
   }
 
   /* Namen im Markenband: dunkel genug für 3 : 1 auf Hellgrau (große Schrift) */

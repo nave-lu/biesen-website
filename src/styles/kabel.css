@@ -503,20 +503,33 @@
     }
   }
 
-  .leistungskarte__link {
+  /* Karte wie bei Krombach: feiner Rahmen um Foto und Text; beim Überfahren legt sich Gold über das
+     Foto und ein Pfeil erscheint in der Mitte (gilt für Leistungen und Stellen) */
+  .leistungskarte__link,
+  .stellenkarte__link {
     display: flex;
     flex-direction: column;
     height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--linie);
+    border-radius: var(--radius-karte);
+    background: #ffffff;
     color: inherit;
     text-decoration: none;
+    transition: border-color 240ms ease;
   }
 
-  .leistungskarte__bild {
+  .leistungskarte__link:hover,
+  .stellenkarte__link:hover {
+    border-color: var(--linie-stark);
+  }
+
+  .leistungskarte__bild,
+  .stellenkarte__bild {
     position: relative;
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: var(--radius-karte);
     background: var(--color-himmel);
   }
 
@@ -527,32 +540,35 @@
   }
 
   .leistungskarte__bild picture,
-  .leistungskarte__bild img {
+  .leistungskarte__bild img,
+  .stellenkarte__bild picture,
+  .stellenkarte__bild img {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .leistungskarte__bild img {
+  .leistungskarte__bild img,
+  .stellenkarte__bild img {
     object-fit: cover;
     transition: scale 700ms var(--sanft);
   }
 
-  /* Beim Überfahren: gelber Ton über dem Foto, wie bei Krombach */
   .leistungskarte__bild::after,
   .stellenkarte__bild::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--color-bletz-giel);
-    mix-blend-mode: multiply;
+    background: rgb(236 199 112 / 0.9);
     opacity: 0;
-    transition: opacity 300ms ease;
+    transition: opacity 320ms ease;
   }
 
   .leistungskarte__link:hover .leistungskarte__bild::after,
-  .stellenkarte__link:hover .stellenkarte__bild::after {
-    opacity: 0.6;
+  .stellenkarte__link:hover .stellenkarte__bild::after,
+  .leistungskarte__link:focus-visible .leistungskarte__bild::after,
+  .stellenkarte__link:focus-visible .stellenkarte__bild::after {
+    opacity: 1;
   }
 
   .leistungskarte__link:hover .leistungskarte__bild img,
@@ -563,71 +579,77 @@
   .leistungskarte__pfeil,
   .stellenkarte__pfeil {
     position: absolute;
-    top: 0;
-    right: 0;
+    inset: 0;
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    border-bottom-left-radius: var(--radius-karte);
-    background: var(--color-bletz-giel);
-    color: var(--color-nuecht);
+    color: var(--color-nacht);
+    opacity: 0;
+    transition: opacity 320ms ease;
   }
 
   .leistungskarte__pfeil svg,
   .stellenkarte__pfeil svg {
-    transition: transform 240ms var(--sanft);
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.4;
+    transform: translate(-6px, 6px);
+    transition: transform 420ms var(--sanft);
+  }
+
+  .leistungskarte__link:hover .leistungskarte__pfeil,
+  .stellenkarte__link:hover .stellenkarte__pfeil,
+  .leistungskarte__link:focus-visible .leistungskarte__pfeil,
+  .stellenkarte__link:focus-visible .stellenkarte__pfeil {
+    opacity: 1;
   }
 
   .leistungskarte__link:hover .leistungskarte__pfeil svg,
   .stellenkarte__link:hover .stellenkarte__pfeil svg {
-    transform: translate(3px, -3px);
+    transform: none;
   }
 
   .leistungskarte__hinweis {
     position: absolute;
     left: 10px;
     bottom: 10px;
-    z-index: 1;
+    z-index: 2;
     padding: 3px 8px;
     border-radius: 3px;
-    background: rgb(11 31 58 / 0.78);
+    background: rgb(8 48 79 / 0.8);
     color: #ffffff;
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.4;
   }
 
-  .leistungskarte__text {
-    display: grid;
-    gap: 6px;
-    padding-top: 18px;
+  .leistungskarte__text,
+  .stellenkarte__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 24px 24px;
   }
 
   .leistungskarte__nr {
     color: var(--color-leiendaach);
     font-family: var(--font-display);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.14em;
   }
 
-  .leistungskarte__titel {
-    color: var(--color-nuecht);
-    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
-    font-weight: 750;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
+  /* Titel wie „Maçon/Coffreur B3“ bei Krombach: breite Versalien, gesperrt, nicht fett */
+  .leistungskarte__titel,
+  .stellenkarte__titel {
+    color: #2d3238;
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
     text-transform: uppercase;
     hyphens: auto;
-  }
-
-  .leistungskarte__link:hover .leistungskarte__titel {
-    text-decoration: underline;
-    text-decoration-color: var(--color-bletz-giel);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
   }
 
   .leistungskarte__kurz {
@@ -1112,58 +1134,6 @@
     }
   }
 
-  .stellenkarte__link {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .stellenkarte__bild {
-    position: relative;
-    display: block;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: var(--radius-karte);
-    background: var(--color-himmel);
-  }
-
-  .stellenkarte__bild picture,
-  .stellenkarte__bild img {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .stellenkarte__bild img {
-    object-fit: cover;
-    transition: scale 700ms var(--sanft);
-  }
-
-  /* Die Fotos der Stellen stehen immer leicht im gelben Ton, beim Überfahren kräftiger */
-  .stellenkarte__bild::after {
-    opacity: 0.28;
-  }
-
-  .stellenkarte__text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 8px;
-    padding-top: 20px;
-  }
-
-  .stellenkarte__titel {
-    color: var(--color-nuecht);
-    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
-    font-weight: 750;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    hyphens: auto;
-  }
-
   .stellenkarte__meta {
     color: var(--color-leiendaach);
     font-size: 0.9375rem;
@@ -1176,30 +1146,27 @@
     line-height: 1.5;
   }
 
+  /* „Mehr lesen“ in Gold wie „Lire plus“ bei Krombach (dunkles Gold, 4,6 : 1 auf Weiß) */
   .stellenkarte__mehr {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     margin-top: auto;
-    padding-top: 10px;
-    color: var(--color-nuecht);
-    font-family: var(--font-display);
-    font-size: 0.8125rem;
-    font-weight: 650;
-    letter-spacing: 0.12em;
+    padding-top: 6px;
+    color: #946f00;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
   .stellenkarte__mehr svg {
-    color: var(--color-text-blau);
+    color: currentColor;
     transition: transform 220ms var(--sanft);
   }
 
   .stellenkarte__link:hover .stellenkarte__mehr {
-    text-decoration: underline;
-    text-decoration-color: var(--color-bletz-giel);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 6px;
+    color: var(--color-nuecht);
   }
 
   .stellenkarte__link:hover .stellenkarte__mehr svg {
@@ -1210,35 +1177,34 @@
   .stellenkarte--initiativ .stellenkarte__link {
     justify-content: flex-end;
     min-height: 260px;
-    padding: 28px;
-    border-radius: var(--radius-karte);
+    padding-top: 28px;
+    border-color: var(--color-nacht);
     background: var(--color-nacht);
     color: var(--color-mound);
   }
 
-  .stellenkarte--initiativ .stellenkarte__titel,
-  .stellenkarte--initiativ .stellenkarte__mehr {
+  .stellenkarte--initiativ .stellenkarte__titel {
     color: #ffffff;
+  }
+
+  .stellenkarte--initiativ .stellenkarte__mehr,
+  .stellenkarte--initiativ .stellenkarte__link:hover .stellenkarte__mehr {
+    color: var(--color-bletz-giel);
   }
 
   .stellenkarte--initiativ .stellenkarte__kurz {
     color: var(--color-mound);
   }
 
-  .stellenkarte--initiativ .stellenkarte__mehr svg {
-    color: var(--color-bletz-giel);
-  }
-
   .stellenkarte--initiativ .stellenkarte__text {
     flex: 0;
-    padding-top: 0;
   }
 
   .stellenkarte--initiativ .stellenkarte__link::before {
     content: '';
     width: 44px;
-    height: 4px;
-    margin-bottom: auto;
+    height: 3px;
+    margin: 0 24px auto;
     background: var(--color-bletz-giel);
   }
 
